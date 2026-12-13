@@ -1,0 +1,6 @@
+/target
+.DS_Store
+/.idea
+SolaceClient.iml
+
+/packages/solace_app/icons/generated/
