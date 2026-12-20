@@ -1,5 +1,5 @@
 {
-  description = "SolaceClient (Polyfrost SolaceClient) pour NixOS";
+  description = "Solace Client for NixOS";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

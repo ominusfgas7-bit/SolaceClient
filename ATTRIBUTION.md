@@ -4,6 +4,8 @@ The source code of this repository is licensed under the GNU General Public Lice
 
 ## SolaceClient
 
+Copyright © 2026 Solace Mission. Based on OneLauncher / OneClient © Polyfrost and contributors, licensed under GPL-3.0.
+
 ```txt
 SolaceClient - Open source Rust-based Minecraft Launcher
 Copyright (C) 2023~CURRENT  Polyfrost and Contributors

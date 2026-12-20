@@ -4,7 +4,7 @@ use solace_net::RequestClient;
 use solace_net::{EtagPolicy, fetch_cached};
 
 const CHANGELOG_URL: &str =
-    "https://github.com/Polyfrost/OneLauncher/releases/latest/download/changelog.json";
+    "https://github.com/ominusfgas7-bit/SolaceClient/releases/latest/download/changelog.json";
 
 #[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
 pub struct ChangelogEntry {

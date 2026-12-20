@@ -9,7 +9,7 @@ Release:        1%{?dist}
 Summary:        Next-generation open source Minecraft launcher (prebuilt)
 
 License:        GPL-3.0-only
-URL:            https://github.com/Polyfrost/OneLauncher
+URL:            https://github.com/ominusfgas7-bit/SolaceClient
 Source0:        %{url}/releases/download/solace-%{version}/%{_rpmfile}
 
 ExclusiveArch:  x86_64
@@ -39,5 +39,5 @@ ln -s solace_app %{buildroot}%{_bindir}/solace
 %{_datadir}/icons/hicolor/*/apps/*
 
 %changelog
-* Wed Sep 09 2026 Polyfrost <contact@atmofrost.org> - 2.0.1-1
+* Wed Sep 09 2026 Solace Mission <ominusfgas7-bit@users.noreply.github.com> - 2.0.1-1
 - See upstream release notes.

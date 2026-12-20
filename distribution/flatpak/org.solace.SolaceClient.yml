@@ -1,3 +1,4 @@
+# NOT READY: needs a published Solace release. Update the url and sha256 below to your release .deb first.
 id: org.solace.SolaceClient
 runtime: org.gnome.Platform
 runtime-version: '51'
@@ -30,7 +31,7 @@ modules:
       - x86_64
     sources:
       - type: file
-        url: https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-2.8.0/OneClient_2.8.0_linux_x86_64.deb
+        url: https://github.com/ominusfgas7-bit/SolaceClient/releases/download/solace-2.14.1/Solace.Client_2.14.1_linux_x86_64.deb
         sha256: 8ac0ea645b78bcd2a9e13cb14e4ab22cc732ddf33b7bea88375cfcba4114d536
         dest-filename: oneclient.deb
       - type: file

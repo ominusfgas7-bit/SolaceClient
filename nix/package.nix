@@ -1,3 +1,4 @@
+# NOT READY: needs a published Solace release; update the url and hash below to your release AppImage first.
 { lib
 , appimageTools
 , fetchurl
@@ -10,7 +11,7 @@ let
   version = "2.14.1";
 
   src = fetchurl {
-    url = "https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-${version}/OneClient_${version}_linux_x86_64.AppImage";
+    url = "https://github.com/ominusfgas7-bit/SolaceClient/releases/download/solace-${version}/Solace.Client_${version}_linux_x86_64.AppImage";
     hash = "sha256-D58IkvzbUjs9MGRLgfGAjf0OXviXy+bWMw0E+6o6thI=";
   };
 
@@ -19,7 +20,7 @@ let
   desktopItem = makeDesktopItem {
     name = pname;
     desktopName = "SolaceClient";
-    comment = "Minecraft launcher by Polyfrost";
+    comment = "Minecraft client and launcher by Solace Mission";
     exec = "${pname} %U";
     icon = pname;
     terminal = false;
@@ -61,8 +62,8 @@ appimageTools.wrapType2 {
   '';
 
   meta = {
-    description = "SolaceClient, Minecraft launcher by Polyfrost";
-    homepage = "https://github.com/Polyfrost/OneLauncher";
+    description = "SolaceClient, Minecraft client and launcher by Solace Mission";
+    homepage = "https://github.com/ominusfgas7-bit/SolaceClient";
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     platforms = [ "x86_64-linux" ];
     mainProgram = pname;

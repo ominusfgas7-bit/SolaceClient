@@ -1,8 +1,7 @@
 name: Publish COPR Package
 
+# Manual only: needs publishing secrets and a finished Solace release first.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
@@ -57,4 +56,4 @@ jobs:
           mkdir -p ~/.config
           printf '%s' "$COPR_CONFIG_CONTENT" > ~/.config/copr
           chmod 600 ~/.config/copr
-          copr-cli build polyfrost/SolaceClient ~/rpmbuild/SRPMS/solace-bin-*.src.rpm
+          copr-cli build ominusfgas7-bit/SolaceClient ~/rpmbuild/SRPMS/solace-bin-*.src.rpm

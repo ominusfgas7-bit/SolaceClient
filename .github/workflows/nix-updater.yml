@@ -1,8 +1,7 @@
 name: Nix Updater
 
+# Manual only until Solace has its own releases.
 on:
-  schedule:
-    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           latest=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/Polyfrost/OneLauncher/releases?per_page=30" \
+            "https://api.github.com/repos/ominusfgas7-bit/SolaceClient/releases?per_page=30" \
             | jq -r '[.[] | select((.tag_name | startswith("solace-")) and (.prerelease | not) and (.draft | not))][0].tag_name | ltrimstr("solace-")')
           current=$(sed -n 's/^  version = "\(.*\)";$/\1/p' nix/package.nix | head -1)
           echo "latest=${latest} current=${current}"
@@ -35,7 +34,7 @@ jobs:
             exit 0
           fi
 
-          url="https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-${latest}/OneClient_${latest}_linux_x86_64.AppImage"
+          url="https://github.com/ominusfgas7-bit/SolaceClient/releases/download/solace-${latest}/Solace.Client_${latest}_linux_x86_64.AppImage"
           curl -fsSL -o /tmp/solace.AppImage "$url"
           hash="sha256-$(openssl dgst -sha256 -binary /tmp/solace.AppImage | base64 -w0)"
 

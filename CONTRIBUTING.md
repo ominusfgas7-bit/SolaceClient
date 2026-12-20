@@ -37,7 +37,7 @@ is via [rustup].
 
 To make changes locally, follow these steps:
 
-1. Clone the repository: `git clone https://github.com/Polyfrost/OneLauncher`
+1. Clone the repository: `git clone https://github.com/ominusfgas7-bit/SolaceClient`
 2. Navigate to the project directory: `cd SolaceClient`
 3. Configure your system environment for SolaceClient/SolaceClient development:
    1. Install a Rust toolchain that supports edition 2024: `rustup toolchain install stable`
@@ -91,7 +91,7 @@ Once you have finished making your changes, create a pull request (PR) to submit
 
 ### Your PR is Merged!
 
-Congratulations! 🎉🎉 Polyfrost thanks you for your contribution! ✨
+Congratulations! 🎉🎉 Solace Mission thanks you for your contribution! ✨
 Once your PR is merged, your changes will be included in the next release.
 
 ### Common Errors
@@ -111,7 +111,7 @@ This CONTRIBUTING.md file was inspired by the [`github/docs` CONTRIBUTING.md] fi
 [Freya setup guide]: https://book.freyaui.dev/setup.html
 [`cargo`]: https://doc.rust-lang.org/cargo/getting-started/installation.html
 [rustup]: https://rustup.rs/
-[Labels]: https://github.com/Polyfrost/OneLauncher/labels
+[Labels]: https://github.com/ominusfgas7-bit/SolaceClient/labels
 [The Rust Book]: https://doc.rust-lang.org/book/
 [The `cargo` CLI]: https://doc.rust-lang.org/cargo/
 [Collaborating with pull requests]: https://docs.github.com/en/github/collaborating-with-pull-requests
@@ -121,8 +121,8 @@ This CONTRIBUTING.md file was inspired by the [`github/docs` CONTRIBUTING.md] fi
 [Code of Conduct]: ./CODE_OF_CONDUCT.md
 [README]: ./README.md
 [search if a related issue has already been reported]: https://docs.github.com/en/github/searching-for-information-on-github/searching-on-github/searching-issues-and-pull-requests#search-by-the-title-body-or-comments
-[issue form]: https://github.com/Polyfrost/OneLauncher/issues/new/choose
-[existing issues]: https://github.com/Polyfrost/OneLauncher/issues
+[issue form]: https://github.com/ominusfgas7-bit/SolaceClient/issues/new/choose
+[existing issues]: https://github.com/ominusfgas7-bit/SolaceClient/issues
 [`github/docs` CONTRIBUTING.md]: https://github.com/github/docs/blob/main/CONTRIBUTING.md
 [link your PR to the issue]: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue
 [allow maintainer edits]: https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/allowing-changes-to-a-pull-request-branch-created-from-a-fork
