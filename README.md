@@ -29,6 +29,10 @@ cargo build -p solace_app --release
 Installers use [cargo-packager](https://github.com/crabnebula-dev/cargo-packager);
 the config is in `packages/solace_app/Cargo.toml` under `[package.metadata.packager]`.
 
+## Server
+
+`server/` is the small Node.js server that hosts the Terms, Privacy Policy, version list, bundle catalog and status page the launcher reads. See [server/README.md](./server/README.md).
+
 ## License
 
 **GPL-3.0-only.** See [LICENSE](./LICENSE) and [ATTRIBUTION.md](./ATTRIBUTION.md).

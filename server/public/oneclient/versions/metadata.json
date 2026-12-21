@@ -1,0 +1,79 @@
+{
+  "clusters": [
+    {
+      "major_version": 8,
+      "entries": [
+        {
+          "minor_version": 9,
+          "loader": "ornithe"
+        }
+      ]
+    },
+    {
+      "major_version": 16,
+      "entries": [
+        {
+          "minor_version": 5,
+          "loader": "fabric"
+        }
+      ]
+    },
+    {
+      "major_version": 18,
+      "entries": [
+        {
+          "minor_version": 2,
+          "loader": "fabric"
+        }
+      ]
+    },
+    {
+      "major_version": 19,
+      "entries": [
+        {
+          "minor_version": 4,
+          "loader": "fabric"
+        }
+      ]
+    },
+    {
+      "major_version": 20,
+      "entries": [
+        {
+          "minor_version": 1,
+          "loader": "fabric"
+        },
+        {
+          "minor_version": 4,
+          "loader": "fabric"
+        },
+        {
+          "minor_version": 6,
+          "loader": "fabric"
+        }
+      ]
+    },
+    {
+      "major_version": 21,
+      "entries": [
+        {
+          "minor_version": 1,
+          "loader": "fabric"
+        },
+        {
+          "minor_version": 4,
+          "loader": "fabric"
+        },
+        {
+          "minor_version": 5,
+          "loader": "fabric"
+        },
+        {
+          "minor_version": 8,
+          "loader": "fabric"
+        }
+      ]
+    }
+  ],
+  "migrations": []
+}

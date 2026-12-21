@@ -674,4 +674,12 @@ mod tests {
         );
         assert!(manifest.migrations[0].allow_without_bundles);
     }
+
+    #[test]
+    fn shipped_server_versions_parse() {
+        let raw = include_str!("../../../../server/public/oneclient/versions/metadata.json");
+        let manifest: VersionsManifest = serde_json::from_str(raw).expect("server versions parse");
+        assert!(!manifest.clusters.is_empty());
+        assert!(!manifest.metadata("https://example.test").is_empty());
+    }
 }

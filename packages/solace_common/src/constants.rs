@@ -9,14 +9,20 @@ pub const MODRINTH_API_URL: &str = "https://api.modrinth.com";
 pub const MODRINTH_CDN_PREFIX: &str = "https://cdn.modrinth.com/data/";
 pub const CURSEFORGE_API_URL: &str = "https://api.curseforge.com/v1";
 pub const CURSEFORGE_GAME_ID: u32 = 432;
+/// Minecraft and mod loader version manifests (`/<loader>/v<N>/manifest.json`).
+/// Still Polyfrost's mirror: the Solace server in `server/` does not host these
+/// yet, and Fabric/Forge/NeoForge installs need them.
 pub const METADATA_API_URL: &str = "https://meta.polyfrost.org";
 pub const MCLOGS_API_URL: &str = "https://api.mclo.gs/1";
 pub const SKYCLIENT_BASE_URL: &str =
     "https://raw.githubusercontent.com/SkyblockClient/SkyblockClient-REPO/refs/heads/main/v1";
-pub const META_URL_BASE: &str = "https://data-v2.polyfrost.org";
-pub const TOS_URL: &str = "https://polyfrost.org/legal/terms";
-pub const PRIVACY_URL: &str = "https://polyfrost.org/legal/privacy";
-pub const PLUS_BACKEND_URL: &str = "https://plus.polyfrost.org";
+/// Solace Mission content server (see `server/`). If you move it, also update
+/// `TOS_URL`, `PRIVACY_URL`, `PLUS_BACKEND_URL`, `consent.rs`, `translations.rs`
+/// and `status.rs`.
+pub const META_URL_BASE: &str = "https://solace.auracloud.dpdns.org";
+pub const TOS_URL: &str = "https://solace.auracloud.dpdns.org/legal/terms";
+pub const PRIVACY_URL: &str = "https://solace.auracloud.dpdns.org/legal/privacy";
+pub const PLUS_BACKEND_URL: &str = "https://solace.auracloud.dpdns.org";
 pub const CRASH_DATA_URL: &str =
     "https://raw.githubusercontent.com/Polyfrost/CrashData/refs/heads/main/crashes.json";
 

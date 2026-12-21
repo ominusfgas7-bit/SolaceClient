@@ -112,4 +112,13 @@ mod tests {
         assert_eq!(document.terms_url(), "https://example.com/tos");
         assert_eq!(document.privacy_url(), constants::PRIVACY_URL);
     }
+
+    #[test]
+    fn shipped_server_terms_parse() {
+        let raw = include_str!("../../../server/public/oneclient/tos.json");
+        let document: TermsDocument = serde_json::from_str(raw).expect("server tos.json parses");
+        assert!(document.version >= 1);
+        assert!(document.terms.len() > 100);
+        assert!(document.privacy_body().is_some());
+    }
 }
