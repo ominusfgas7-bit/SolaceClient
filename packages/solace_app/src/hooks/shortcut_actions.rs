@@ -55,9 +55,9 @@ impl Actions {
     }
 
     pub fn report_missing_shortcut_target(&self, folder: &str) {
-        self.notify(t("oneclient.shortcut_actions.out_of_date.title"))
+        self.notify(t("solace.shortcut_actions.out_of_date.title"))
             .body(tf(
-                "oneclient.shortcut_actions.out_of_date.body",
+                "solace.shortcut_actions.out_of_date.body",
                 &[&folder],
             ))
             .error()
@@ -97,9 +97,9 @@ impl Actions {
                         .unwrap_or_else(|| cluster.name.clone());
 
                     actions
-                        .notify(t("oneclient.shortcut_actions.created.title"))
+                        .notify(t("solace.shortcut_actions.created.title"))
                         .body(tf(
-                            "oneclient.shortcut_actions.created.body",
+                            "solace.shortcut_actions.created.body",
                             &[&name, &dir.display()],
                         ))
                         .icon(IconType::LinkExternal01)
@@ -113,7 +113,7 @@ impl Actions {
 
     fn report_shortcut_failure(&self, reason: &str) {
         tracing::error!("could not create a cluster shortcut: {reason}");
-        self.notify(t("oneclient.shortcut_actions.failed"))
+        self.notify(t("solace.shortcut_actions.failed"))
             .body(reason.to_string())
             .error()
             .send();
@@ -122,7 +122,7 @@ impl Actions {
 
 async fn pick_shortcut_dir() -> Option<std::path::PathBuf> {
     let mut dialog =
-        rfd::AsyncFileDialog::new().set_title(t("oneclient.shortcut_actions.pick_dir"));
+        rfd::AsyncFileDialog::new().set_title(t("solace.shortcut_actions.pick_dir"));
     if let Some(desktop) = shortcut::default_dir() {
         dialog = dialog.set_directory(desktop);
     }

@@ -93,7 +93,7 @@ impl Component for BundleChoicesPopup {
                             .border(border_all_color(1., colors::component_border()))
                             .child(
                                 label()
-                                    .text(t("oneclient.components.bundle_choices_popup.title"))
+                                    .text(t("solace.components.bundle_choices_popup.title"))
                                     .font_size(text_size(17.))
                                     .font_weight(FontWeight::SEMI_BOLD)
                                     .color(colors::fg_primary()),
@@ -101,7 +101,7 @@ impl Component for BundleChoicesPopup {
                             .child(
                                 label()
                                     .text(tf(
-                                        "oneclient.components.bundle_choices_popup.description",
+                                        "solace.components.bundle_choices_popup.description",
                                         &[&choices.cluster_name],
                                     ))
                                     .font_size(text_size(12.5))
@@ -129,7 +129,7 @@ impl Component for BundleChoicesPopup {
                                                 later.close_bundle_choices(None);
                                             })
                                             .text(t(
-                                                "oneclient.components.bundle_choices_popup.later",
+                                                "solace.components.bundle_choices_popup.later",
                                             )),
                                     )
                                     .child(
@@ -150,7 +150,7 @@ impl Component for BundleChoicesPopup {
                                             })
                                             .child(Icon::new(IconType::Check).size(15.))
                                             .text(t(
-                                                "oneclient.components.bundle_choices_popup.confirm",
+                                                "solace.components.bundle_choices_popup.confirm",
                                             )),
                                     ),
                             ),

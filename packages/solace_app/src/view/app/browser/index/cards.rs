@@ -222,7 +222,7 @@ impl Component for PackageCard {
                                     .child(
                                         label()
                                             .text(tf(
-                                                "oneclient.browser.index.card.author_downloads",
+                                                "solace.browser.index.card.author_downloads",
                                                 &[
                                                     &self.item.author,
                                                     &abbreviate_number(self.item.downloads),
@@ -348,7 +348,7 @@ impl Component for ListRow {
                             .child(
                                 label()
                                     .text(tf(
-                                        "oneclient.browser.index.card.author",
+                                        "solace.browser.index.card.author",
                                         &[&item.author],
                                     ))
                                     .font_size(text_size(10.))
@@ -565,16 +565,16 @@ impl Component for InstallButton {
                     .child(
                         label()
                             .text(match (installing, add_to_cluster) {
-                                (true, true) => t("oneclient.browser.index.card.adding"),
-                                (true, false) => t("oneclient.browser.index.card.installing"),
+                                (true, true) => t("solace.browser.index.card.adding"),
+                                (true, false) => t("solace.browser.index.card.installing"),
                                 (false, true) if checking => {
-                                    t("oneclient.browser.index.card.checking")
+                                    t("solace.browser.index.card.checking")
                                 }
                                 (false, _) if incompatible => {
-                                    t("oneclient.browser.index.card.incompatible")
+                                    t("solace.browser.index.card.incompatible")
                                 }
-                                (false, true) => t("oneclient.common.add"),
-                                (false, false) => t("oneclient.common.install"),
+                                (false, true) => t("solace.common.add"),
+                                (false, false) => t("solace.common.install"),
                             })
                             .font_size(text_size(11.))
                             .font_weight(FontWeight::SEMI_BOLD)
@@ -624,7 +624,7 @@ pub(super) fn empty_state() -> impl IntoElement {
         .center()
         .child(
             label()
-                .text(t("oneclient.browser.index.no_results"))
+                .text(t("solace.browser.index.no_results"))
                 .font_size(text_size(14.))
                 .color(colors::fg_secondary()),
         )

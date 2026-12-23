@@ -410,7 +410,7 @@ impl Component for TextInput {
         if self.expandable {
             input = input.trailing(trailing_button(
                 IconType::Maximize01,
-                t("oneclient.components.text_input.expand"),
+                t("solace.components.text_input.expand"),
                 move |_| expanded.set(true),
             ));
         }
@@ -419,7 +419,7 @@ impl Component for TextInput {
             let mut value = self.value.clone();
             input = input.trailing(trailing_button(
                 IconType::XClose,
-                t("oneclient.common.clear"),
+                t("solace.common.clear"),
                 move |_| {
                     value.write().clear();
                     field_id.request_focus();

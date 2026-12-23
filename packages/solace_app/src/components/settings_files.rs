@@ -182,9 +182,9 @@ pub fn note(text: impl Into<String>, size: f32) -> Element {
 
 pub fn settings_file_picker(choice: FileChoice, fill: bool) -> Vec<Element> {
     let files = match choice.files.read().clone() {
-        None => return vec![note(t("oneclient.components.settings_files.loading"), 12.5)],
+        None => return vec![note(t("solace.components.settings_files.loading"), 12.5)],
         Some(files) if files.is_empty() => {
-            return vec![note(t("oneclient.components.settings_files.empty"), 12.5)];
+            return vec![note(t("solace.components.settings_files.empty"), 12.5)];
         }
         Some(files) => files,
     };
@@ -192,7 +192,7 @@ pub fn settings_file_picker(choice: FileChoice, fill: bool) -> Vec<Element> {
         .search()
         .clearable()
         .width(Size::fill())
-        .placeholder(t("oneclient.components.settings_files.search"))
+        .placeholder(t("solace.components.settings_files.search"))
         .leading(
             Icon::new(IconType::SearchMd)
                 .size(16.)
@@ -222,7 +222,7 @@ pub fn file_choice_header(choice: FileChoice) -> Element {
         .child(
             label()
                 .text(tf(
-                    "oneclient.components.settings_files.chosen",
+                    "solace.components.settings_files.chosen",
                     &[&count, &total],
                 ))
                 .width(Size::flex(1.))
@@ -235,14 +235,14 @@ pub fn file_choice_header(choice: FileChoice) -> Element {
                 .ghost()
                 .small()
                 .on_press(move |_| chosen.set(Some(BTreeSet::new())))
-                .text(t("oneclient.components.settings_files.select_none")),
+                .text(t("solace.components.settings_files.select_none")),
         )
         .child(
             Button::new()
                 .primary()
                 .small()
                 .on_press(move |_| chosen.set(None))
-                .text(t("oneclient.components.settings_files.select_all")),
+                .text(t("solace.components.settings_files.select_all")),
         )
         .into_element()
 }
@@ -252,7 +252,7 @@ fn file_list(choice: FileChoice, files: Vec<SettingFile>, fill: bool) -> Element
     let searching = !query.trim().is_empty();
     let groups = group_files(&files, &query);
     if groups.is_empty() {
-        return note(t("oneclient.components.settings_files.no_match"), 12.5);
+        return note(t("solace.components.settings_files.no_match"), 12.5);
     }
     let expanded = choice.expanded.read().clone();
     let mut rows = Vec::new();
@@ -334,12 +334,12 @@ fn group_row(group: &Group, files: &[SettingFile], choice: FileChoice, expanded:
     let count = if picked == total {
         count_label(
             total,
-            t("oneclient.components.settings_files.group.one"),
-            t("oneclient.components.settings_files.group.other"),
+            t("solace.components.settings_files.group.one"),
+            t("solace.components.settings_files.group.other"),
         )
     } else {
         tf(
-            "oneclient.components.settings_files.group.some",
+            "solace.components.settings_files.group.some",
             &[&picked, &total],
         )
     };

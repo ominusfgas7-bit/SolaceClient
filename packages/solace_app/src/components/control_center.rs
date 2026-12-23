@@ -56,17 +56,17 @@ impl Component for ControlPanel {
                     .spacing(2.)
                     .child(NavRow {
                         icon: IconType::BarChartSquare02,
-                        row_label: t("oneclient.components.control_center.stats"),
+                        row_label: t("solace.components.control_center.stats"),
                         target: Route::Stats {},
                     })
                     .child(NavRow {
                         icon: IconType::Settings02,
-                        row_label: t("oneclient.components.control_center.settings"),
+                        row_label: t("solace.components.control_center.settings"),
                         target: Route::SettingsLauncher {},
                     }),
             )
             .child(section_label(t(
-                "oneclient.components.control_center.quick_settings",
+                "solace.components.control_center.quick_settings",
             )))
             .child(QuickSettings)
             .child(divider())
@@ -112,17 +112,17 @@ impl Component for AccountHeader {
             .unwrap_or_else(|| uuid::Uuid::nil().to_string());
         let username = match account.as_ref() {
             Some(account) => account.username.clone(),
-            None if loading => t("oneclient.components.control_center.loading").to_string(),
-            None => t("oneclient.components.control_center.not_signed_in").to_string(),
+            None if loading => t("solace.components.control_center.loading").to_string(),
+            None => t("solace.components.control_center.not_signed_in").to_string(),
         };
         let subtitle = match (account.as_ref(), unusable) {
-            (_, true) => t("oneclient.components.control_center.microsoft_required"),
+            (_, true) => t("solace.components.control_center.microsoft_required"),
             (Some(account), false) if account.is_microsoft() => {
-                t("oneclient.components.control_center.microsoft_account")
+                t("solace.components.control_center.microsoft_account")
             }
-            (Some(_), false) => t("oneclient.components.control_center.offline_account"),
-            (None, false) if loading => t("oneclient.components.control_center.checking_accounts"),
-            (None, false) => t("oneclient.components.control_center.no_account"),
+            (Some(_), false) => t("solace.components.control_center.offline_account"),
+            (None, false) if loading => t("solace.components.control_center.checking_accounts"),
+            (None, false) => t("solace.components.control_center.no_account"),
         };
         let subtitle_color = if unusable {
             colors::danger()
@@ -132,9 +132,9 @@ impl Component for AccountHeader {
 
         let signed_out = account.is_none() && !loading;
         let action_label = if signed_out {
-            t("oneclient.components.control_center.sign_in")
+            t("solace.components.control_center.sign_in")
         } else {
-            t("oneclient.components.control_center.switch")
+            t("solace.components.control_center.switch")
         };
         let open_switcher = move |_| {
             dispatch.close_control_center();
@@ -289,7 +289,7 @@ impl Component for QuickSettings {
                     enabled: flipped.is_some(),
                     ..QuickTile::new(
                         IconType::Moon01,
-                        t("oneclient.components.control_center.dark_mode"),
+                        t("solace.components.control_center.dark_mode"),
                         dark_on,
                     )
                 }
@@ -302,7 +302,7 @@ impl Component for QuickSettings {
             .child(
                 QuickTile::new(
                     IconType::Discord,
-                    t("oneclient.components.control_center.discord_rpc"),
+                    t("solace.components.control_center.discord_rpc"),
                     discord_on,
                 )
                 .on_press(toggle_discord),
@@ -424,9 +424,9 @@ impl Component for QuickTile {
                     .child(
                         label()
                             .text(if on {
-                                t("oneclient.common.on")
+                                t("solace.common.on")
                             } else {
-                                t("oneclient.common.off")
+                                t("solace.common.off")
                             })
                             .font_size(text_size(11.))
                             .color(sub_color),
@@ -477,7 +477,7 @@ impl Component for PanelFooter {
                     .child(
                         footer_action(
                             IconType::Folder,
-                            t("oneclient.components.control_center.open_folder"),
+                            t("solace.components.control_center.open_folder"),
                             colors::fg_primary(),
                         )
                         .on_press(move |_| {
@@ -492,7 +492,7 @@ impl Component for PanelFooter {
                         el.child(
                             footer_action(
                                 IconType::LogOut01,
-                                t("oneclient.components.control_center.sign_out"),
+                                t("solace.components.control_center.sign_out"),
                                 colors::fg_primary(),
                             )
                             .on_press(move |_| confirming.set(true)),
@@ -535,7 +535,7 @@ impl Component for PanelFooter {
                                                 .child(
                                                     label()
                                                         .text(t(
-                                                            "oneclient.components.control_center.sign_out_confirm.title",
+                                                            "solace.components.control_center.sign_out_confirm.title",
                                                         ))
                                                         .font_size(text_size(16.))
                                                         .font_weight(FontWeight::SEMI_BOLD)
@@ -545,7 +545,7 @@ impl Component for PanelFooter {
                                         .child(
                                             label()
                                                 .text(tf(
-                                                    "oneclient.components.control_center.sign_out_confirm.body",
+                                                    "solace.components.control_center.sign_out_confirm.body",
                                                     &[&username],
                                                 ))
                                                 .font_size(text_size(12.))
@@ -562,7 +562,7 @@ impl Component for PanelFooter {
                                                 .child(
                                                     Button::new()
                                                         .secondary()
-                                                        .text(t("oneclient.common.cancel"))
+                                                        .text(t("solace.common.cancel"))
                                                         .on_press(move |_| {
                                                             confirming.set(false)
                                                         }),
@@ -571,7 +571,7 @@ impl Component for PanelFooter {
                                                     Button::new()
                                                         .danger()
                                                         .text(t(
-                                                            "oneclient.components.control_center.sign_out",
+                                                            "solace.components.control_center.sign_out",
                                                         ))
                                                         .on_press(confirm_sign_out),
                                                 ),

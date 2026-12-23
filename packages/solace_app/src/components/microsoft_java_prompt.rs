@@ -38,15 +38,15 @@ impl Component for MicrosoftJavaPromptOverlay {
         let dismiss_label = prompt
             .dismiss
             .clone()
-            .unwrap_or_else(|| t("oneclient.common.cancel").to_string());
+            .unwrap_or_else(|| t("solace.common.cancel").to_string());
         let never_label = prompt
             .choice(MICROSOFT_JAVA_CHOICE_NEVER)
             .map(|choice| choice.label.clone())
-            .unwrap_or_else(|| t("oneclient.components.microsoft_java_prompt.never").to_string());
+            .unwrap_or_else(|| t("solace.components.microsoft_java_prompt.never").to_string());
         let install_label = prompt
             .choice(MICROSOFT_JAVA_CHOICE_INSTALL)
             .map(|choice| choice.label.clone())
-            .unwrap_or_else(|| t("oneclient.components.microsoft_java_prompt.proceed").to_string());
+            .unwrap_or_else(|| t("solace.components.microsoft_java_prompt.proceed").to_string());
 
         let close = dispatch.clone();
         let cancel = dispatch.clone();

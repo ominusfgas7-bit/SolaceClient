@@ -49,8 +49,8 @@ mod tests {
     #[test]
     fn shipped_server_bundle_catalogs_parse() {
         for raw in [
-            include_str!("../../../../server/public/oneclient/bundles/stable/metadata.json"),
-            include_str!("../../../../server/public/oneclient/bundles/nightly/metadata.json"),
+            include_str!("../../../../server/public/solace/bundles/stable/metadata.json"),
+            include_str!("../../../../server/public/solace/bundles/nightly/metadata.json"),
         ] {
             let manifest: BundleManifest = serde_json::from_str(raw).expect("catalog parses");
             assert_eq!(manifest.remote_paths().len(), manifest.versions.values().flat_map(|l| l.values()).map(Vec::len).sum::<usize>());

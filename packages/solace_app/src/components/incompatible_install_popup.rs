@@ -21,9 +21,9 @@ impl Component for IncompatibleInstallPopup {
         let cancel = dispatch.clone();
 
         dialog(
-            t("oneclient.components.incompatible_install.title").to_string(),
+            t("solace.components.incompatible_install.title").to_string(),
             tf(
-                "oneclient.components.incompatible_install.body",
+                "solace.components.incompatible_install.body",
                 &[&prompt.name],
             ),
             None,
@@ -32,12 +32,12 @@ impl Component for IncompatibleInstallPopup {
                 Button::new()
                     .secondary()
                     .on_press(move |_| dispatch.install_incompatible_anyway(prompt.clone()))
-                    .text(t("oneclient.components.incompatible_install.install"))
+                    .text(t("solace.components.incompatible_install.install"))
                     .into_element(),
                 Button::new()
                     .primary()
                     .on_press(move |_| cancel.dismiss_incompatible_install())
-                    .text(t("oneclient.common.close"))
+                    .text(t("solace.common.close"))
                     .into_element(),
             ],
         )

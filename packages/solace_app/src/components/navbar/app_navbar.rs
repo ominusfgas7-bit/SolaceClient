@@ -159,13 +159,13 @@ fn navbar_center(is_small: bool) -> impl IntoElement {
         .child(NavLink {
             active: over_art,
             target: NavTarget::Home,
-            nav_label: t("oneclient.components.navbar.home"),
+            nav_label: t("solace.components.navbar.home"),
             over_art,
         })
         .child(NavLink {
             active: on_versions,
             target: NavTarget::Versions,
-            nav_label: t("oneclient.components.navbar.versions"),
+            nav_label: t("solace.components.navbar.versions"),
             over_art,
         })
         .child(NavLink {
@@ -177,13 +177,13 @@ fn navbar_center(is_small: bool) -> impl IntoElement {
                 }
             ),
             target: NavTarget::Route(browse_target),
-            nav_label: t("oneclient.components.navbar.browse"),
+            nav_label: t("solace.components.navbar.browse"),
             over_art,
         })
         .child(NavLink {
             active: route == Route::Wardrobe {},
             target: NavTarget::Route(Route::Wardrobe {}),
-            nav_label: t("oneclient.components.navbar.wardrobe"),
+            nav_label: t("solace.components.navbar.wardrobe"),
             over_art,
         })
 }
@@ -358,21 +358,21 @@ impl Component for NavbarRight {
             .spacing(8.)
             .maybe_child(chat_allowed.then(|| {
                 super::navbar_button(foreground)
-                    .tooltip(t("oneclient.components.navbar.social"))
+                    .tooltip(t("solace.components.navbar.social"))
                     .enabled(has_account)
                     .child(social_icon(unread_chats))
                     .on_press(toggle_social)
             }))
             .child(
                 super::navbar_button(foreground)
-                    .tooltip(t("oneclient.components.navbar.notifications"))
+                    .tooltip(t("solace.components.navbar.notifications"))
                     .child(notification_bell(unread))
                     .on_press(open_notifications),
             )
             .child(
                 super::navbar_button(foreground)
                     .overflow(Overflow::None)
-                    .tooltip(t("oneclient.components.navbar.control_center"))
+                    .tooltip(t("solace.components.navbar.control_center"))
                     .padding(0.0)
                     .on_press(open_control_center)
                     .child(avatar_with_gear(account_uuid)),

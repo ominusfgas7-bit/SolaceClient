@@ -51,10 +51,10 @@ pub(super) fn summary_view(
             summary_line(
                 &cb.cluster.mc_version,
                 &if count == 1 {
-                    tf("oneclient.onboarding.summary.packages.count.one", &[&count])
+                    tf("solace.onboarding.summary.packages.count.one", &[&count])
                 } else {
                     tf(
-                        "oneclient.onboarding.summary.packages.count.other",
+                        "solace.onboarding.summary.packages.count.other",
                         &[&count],
                     )
                 },
@@ -65,17 +65,17 @@ pub(super) fn summary_view(
     let migration_section: Element = match migration {
         Some((source, folder, target)) => {
             let mut rows = vec![
-                summary_line(t("oneclient.onboarding.summary.migration.from"), &source),
-                summary_line(t("oneclient.onboarding.summary.migration.files"), &folder),
+                summary_line(t("solace.onboarding.summary.migration.from"), &source),
+                summary_line(t("solace.onboarding.summary.migration.files"), &folder),
             ];
             if !target.is_empty() {
                 rows.push(summary_line(
-                    t("oneclient.onboarding.summary.migration.destination"),
+                    t("solace.onboarding.summary.migration.destination"),
                     &target,
                 ));
             }
             summary_section(
-                t("oneclient.onboarding.summary.migration.title"),
+                t("solace.onboarding.summary.migration.title"),
                 None,
                 rows,
             )
@@ -93,8 +93,8 @@ pub(super) fn summary_view(
         .content(Content::Flex)
         .spacing(20.)
         .child(step_heading(
-            t("oneclient.onboarding.summary.title"),
-            t("oneclient.onboarding.summary.subtitle"),
+            t("solace.onboarding.summary.title"),
+            t("solace.onboarding.summary.subtitle"),
         ))
         .child(
             ScrollArea::new()
@@ -102,49 +102,49 @@ pub(super) fn summary_view(
                 .height(Size::flex(1.0))
                 .spacing(20.)
                 .child(summary_section(
-                    t("oneclient.onboarding.summary.general.title"),
+                    t("solace.onboarding.summary.general.title"),
                     None,
                     vec![
-                        summary_line(t("oneclient.onboarding.summary.general.language"), language),
+                        summary_line(t("solace.onboarding.summary.general.language"), language),
                         summary_line(
-                            t("oneclient.onboarding.summary.general.account"),
+                            t("solace.onboarding.summary.general.account"),
                             &account_name,
                         ),
                     ],
                 ))
                 .child(migration_section)
                 .child(summary_section(
-                    t("oneclient.onboarding.summary.accessibility.title"),
+                    t("solace.onboarding.summary.accessibility.title"),
                     None,
                     vec![
                         summary_line(
-                            t("oneclient.onboarding.summary.accessibility.theme"),
+                            t("solace.onboarding.summary.accessibility.theme"),
                             &theme,
                         ),
                         summary_line(
-                            t("oneclient.onboarding.summary.accessibility.animations"),
+                            t("solace.onboarding.summary.accessibility.animations"),
                             if reduce_motion {
-                                t("oneclient.common.off")
+                                t("solace.common.off")
                             } else {
-                                t("oneclient.common.on")
+                                t("solace.common.on")
                             },
                         ),
                         summary_line(
-                            t("oneclient.onboarding.summary.accessibility.parallax"),
+                            t("solace.onboarding.summary.accessibility.parallax"),
                             if parallax {
-                                t("oneclient.common.on")
+                                t("solace.common.on")
                             } else {
-                                t("oneclient.common.off")
+                                t("solace.common.off")
                             },
                         ),
                     ],
                 ))
                 .child(summary_section(
-                    t("oneclient.onboarding.summary.packages.title"),
-                    Some(t("oneclient.onboarding.summary.packages.note")),
+                    t("solace.onboarding.summary.packages.title"),
+                    Some(t("solace.onboarding.summary.packages.note")),
                     if version_rows.is_empty() {
                         vec![summary_line(
-                            t("oneclient.onboarding.summary.packages.empty"),
+                            t("solace.onboarding.summary.packages.empty"),
                             "",
                         )]
                     } else {
@@ -197,7 +197,7 @@ pub(super) fn summary_view(
                         .width(Size::px(180.))
                         .enabled(ready && !finishing)
                         .on_press(on_continue)
-                        .text(t("oneclient.onboarding.summary.continue_anyway"))
+                        .text(t("solace.onboarding.summary.continue_anyway"))
                         .into_element()
                 } else {
                     Button::new()
@@ -207,7 +207,7 @@ pub(super) fn summary_view(
                         .on_press(move |_| {
                             let _ = RouterContext::get().replace(Route::OnboardingPreferences {});
                         })
-                        .text(t("oneclient.common.back"))
+                        .text(t("solace.common.back"))
                         .into_element()
                 })
                 .child(
@@ -217,9 +217,9 @@ pub(super) fn summary_view(
                         .enabled(ready && !finishing)
                         .on_press(on_finish)
                         .text(if failed {
-                            t("oneclient.common.try_again")
+                            t("solace.common.try_again")
                         } else {
-                            t("oneclient.onboarding.summary.finish")
+                            t("solace.onboarding.summary.finish")
                         })
                         .child(Icon::new(IconType::Check).size(16.)),
                 ),
@@ -238,7 +238,7 @@ fn failure_notice(reason: &str) -> Element {
         .border(border_all_color(1., colors::danger().with_a(128)))
         .child(
             label()
-                .text(t("oneclient.onboarding.summary.failure.title"))
+                .text(t("solace.onboarding.summary.failure.title"))
                 .font_size(text_size(14.))
                 .font_weight(FontWeight::SEMI_BOLD)
                 .color(colors::fg_primary()),
@@ -246,7 +246,7 @@ fn failure_notice(reason: &str) -> Element {
         .child(
             label()
                 .text(tf(
-                    "oneclient.onboarding.summary.failure.description",
+                    "solace.onboarding.summary.failure.description",
                     &[&reason.trim_end_matches('.')],
                 ))
                 .font_size(text_size(11.))

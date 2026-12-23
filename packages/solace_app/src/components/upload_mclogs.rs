@@ -60,14 +60,14 @@ impl Component for UploadToMclogs {
                 });
             })
             .child(Icon::new(IconType::LinkExternal01).size(15.))
-            .text(t("oneclient.components.upload_mclogs.upload"))
+            .text(t("solace.components.upload_mclogs.upload"))
     }
 }
 
 pub fn notify_log_truncated(dispatch: &crate::Actions) {
     dispatch
-        .notify(t("oneclient.components.upload_mclogs.truncated.title"))
-        .body(t("oneclient.components.upload_mclogs.truncated.body"))
+        .notify(t("solace.components.upload_mclogs.truncated.title"))
+        .body(t("solace.components.upload_mclogs.truncated.body"))
         .info()
         .icon(IconType::AlertTriangle)
         .send();
@@ -105,9 +105,9 @@ pub fn use_mclogs_feedback(upload: UseUploadLog) {
                 }
 
                 dispatch
-                    .notify(t("oneclient.components.upload_mclogs.uploaded.title"))
+                    .notify(t("solace.components.upload_mclogs.uploaded.title"))
                     .body(tf(
-                        "oneclient.components.upload_mclogs.uploaded.body",
+                        "solace.components.upload_mclogs.uploaded.body",
                         &[&result.url],
                     ))
                     .info()
@@ -120,7 +120,7 @@ pub fn use_mclogs_feedback(upload: UseUploadLog) {
             }
             Err(err) => {
                 dispatch
-                    .notify(t("oneclient.components.upload_mclogs.failed"))
+                    .notify(t("solace.components.upload_mclogs.failed"))
                     .body(err.to_string())
                     .error()
                     .send();

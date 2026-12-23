@@ -72,7 +72,7 @@ impl Component for ServersSection {
         let mut labels: Vec<String> = top.iter().map(server_label).collect();
         if !rest.is_empty() {
             values.push(rest.iter().map(|s| m.of(s)).sum());
-            labels.push(t("oneclient.analytics.servers.other").to_string());
+            labels.push(t("solace.analytics.servers.other").to_string());
         }
 
         let details = (!self.servers.is_empty()).then(|| {
@@ -85,11 +85,11 @@ impl Component for ServersSection {
                         .height(30.)
                         .segment(
                             Segment::new(ServerMetric::Playtime)
-                                .label(t("oneclient.analytics.servers.playtime")),
+                                .label(t("solace.analytics.servers.playtime")),
                         )
                         .segment(
                             Segment::new(ServerMetric::Joins)
-                                .label(t("oneclient.analytics.servers.joins")),
+                                .label(t("solace.analytics.servers.joins")),
                         ),
                 )
                 .child(
@@ -98,7 +98,7 @@ impl Component for ServersSection {
                         .small()
                         .on_press(move |_| show_all.set(true))
                         .child(Icon::new(IconType::Eye).size(12.))
-                        .text(t("oneclient.analytics.servers.details")),
+                        .text(t("solace.analytics.servers.details")),
                 )
                 .into_element()
         });
@@ -107,28 +107,28 @@ impl Component for ServersSection {
             .width(Size::fill())
             .spacing(14.)
             .child(card_header(
-                t("oneclient.analytics.servers.title"),
+                t("solace.analytics.servers.title"),
                 format!(
                     "{} · {}",
                     if self.servers.len() == 1 {
                         tf(
-                            "oneclient.analytics.servers.count.one",
+                            "solace.analytics.servers.count.one",
                             &[&self.servers.len()],
                         )
                     } else {
                         tf(
-                            "oneclient.analytics.servers.count.other",
+                            "solace.analytics.servers.count.other",
                             &[&self.servers.len()],
                         )
                     },
                     if total_joins == 1 {
                         tf(
-                            "oneclient.analytics.servers.join_count.one",
+                            "solace.analytics.servers.join_count.one",
                             &[&total_joins],
                         )
                     } else {
                         tf(
-                            "oneclient.analytics.servers.join_count.other",
+                            "solace.analytics.servers.join_count.other",
                             &[&total_joins],
                         )
                     },
@@ -282,7 +282,7 @@ impl Component for ServerDetailsPopup {
                             .spacing(2.)
                             .child(
                                 label()
-                                    .text(t("oneclient.analytics.servers.all.title"))
+                                    .text(t("solace.analytics.servers.all.title"))
                                     .font_size(text_size(16.))
                                     .font_weight(FontWeight::SEMI_BOLD)
                                     .color(colors::fg_primary()),
@@ -291,12 +291,12 @@ impl Component for ServerDetailsPopup {
                                 label()
                                     .text(if servers.len() == 1 {
                                         tf(
-                                            "oneclient.analytics.servers.all.subtitle.one",
+                                            "solace.analytics.servers.all.subtitle.one",
                                             &[&servers.len()],
                                         )
                                     } else {
                                         tf(
-                                            "oneclient.analytics.servers.all.subtitle.other",
+                                            "solace.analytics.servers.all.subtitle.other",
                                             &[&servers.len()],
                                         )
                                     })
@@ -324,7 +324,7 @@ impl Component for ServerDetailsPopup {
 /// IPs stay masked in the always-visible legend the details popup reveals them on hover
 fn server_label(s: &ServerStat) -> String {
     if s.is_ip {
-        return t("oneclient.analytics.servers.direct_ip").to_string();
+        return t("solace.analytics.servers.direct_ip").to_string();
     }
     display_address(s)
 }

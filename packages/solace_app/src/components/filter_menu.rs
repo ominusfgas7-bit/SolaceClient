@@ -81,7 +81,7 @@ impl Component for FilterMenu {
                 Button::new()
                     .secondary()
                     .icon()
-                    .tooltip(t("oneclient.components.filter_menu.tooltip"))
+                    .tooltip(t("solace.components.filter_menu.tooltip"))
                     .width(Size::px(BUTTON_W))
                     .height(Size::px(34.))
                     .on_press(move |e: Event<PressEventData>| {

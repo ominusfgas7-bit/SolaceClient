@@ -45,7 +45,7 @@ impl Component for EmbedCard {
         let hot = hovered() || focus() == Focus::Keyboard;
 
         let provider = self.embed.provider.name();
-        let watch = tf("oneclient.components.markdown.watch_on", &[&provider]);
+        let watch = tf("solace.components.markdown.watch_on", &[&provider]);
         let open_url = self.embed.open_url.clone();
         let image_query = use_cached_image(self.embed.thumbnail.clone(), 768);
         let image = loaded_image(self.embed.thumbnail.as_deref(), &image_query);

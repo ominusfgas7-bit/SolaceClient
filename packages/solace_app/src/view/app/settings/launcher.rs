@@ -90,9 +90,9 @@ impl Component for SettingsLauncher {
 
         // The only way back for someone who declined during onboarding
         let consent_summary = if settings.declined_tos {
-            t("oneclient.settings.launcher.terms.declined")
+            t("solace.settings.launcher.terms.declined")
         } else {
-            t("oneclient.settings.launcher.terms.accepted")
+            t("solace.settings.launcher.terms.accepted")
         };
         let review_terms = Button::new()
             .secondary()
@@ -100,22 +100,22 @@ impl Component for SettingsLauncher {
             .on_press(|_| {
                 let _ = RouterContext::get().replace(Route::OnboardingTerms {});
             })
-            .text(t("oneclient.settings.launcher.terms.review"));
+            .text(t("solace.settings.launcher.terms.review"));
 
         settings_page()
             .child(section_header(t(
-                "oneclient.settings.launcher.section.general",
+                "solace.settings.launcher.section.general",
             )))
             .child(settings_row(
                 IconType::Link03,
-                t("oneclient.settings.launcher.discord_rpc.title"),
-                t("oneclient.settings.launcher.discord_rpc.description"),
+                t("solace.settings.launcher.discord_rpc.title"),
+                t("solace.settings.launcher.discord_rpc.description"),
                 resettable(toggle(discord_rpc), discord_rpc, defaults.discord_enabled),
             ))
             .child(settings_row(
                 IconType::AlertTriangle,
-                t("oneclient.settings.launcher.crash_reporting.title"),
-                t("oneclient.settings.launcher.crash_reporting.description"),
+                t("solace.settings.launcher.crash_reporting.title"),
+                t("solace.settings.launcher.crash_reporting.description"),
                 resettable(
                     toggle(crash_reporting),
                     crash_reporting,
@@ -124,8 +124,8 @@ impl Component for SettingsLauncher {
             ))
             .child(settings_row(
                 IconType::Maximize01,
-                t("oneclient.settings.launcher.start_maximized.title"),
-                t("oneclient.settings.launcher.start_maximized.description"),
+                t("solace.settings.launcher.start_maximized.title"),
+                t("solace.settings.launcher.start_maximized.description"),
                 resettable(
                     toggle(start_maximized),
                     start_maximized,
@@ -134,17 +134,17 @@ impl Component for SettingsLauncher {
             ))
             .child(settings_row(
                 IconType::File02,
-                t("oneclient.settings.launcher.terms.title"),
+                t("solace.settings.launcher.terms.title"),
                 consent_summary,
                 review_terms,
             ))
             .child(section_header(t(
-                "oneclient.settings.launcher.section.system",
+                "solace.settings.launcher.section.system",
             )))
             .child(settings_row(
                 IconType::Eye,
-                t("oneclient.settings.launcher.launch_behaviour.title"),
-                t("oneclient.settings.launcher.launch_behaviour.description"),
+                t("solace.settings.launcher.launch_behaviour.title"),
+                t("solace.settings.launcher.launch_behaviour.description"),
                 resettable(
                     launch_behaviour_field(launch_behaviour),
                     launch_behaviour,
@@ -153,8 +153,8 @@ impl Component for SettingsLauncher {
             ))
             .child(settings_row(
                 IconType::Terminal,
-                t("oneclient.settings.launcher.open_game_log.title"),
-                t("oneclient.settings.launcher.open_game_log.description"),
+                t("solace.settings.launcher.open_game_log.title"),
+                t("solace.settings.launcher.open_game_log.description"),
                 resettable(
                     toggle(open_game_log),
                     open_game_log,
@@ -163,8 +163,8 @@ impl Component for SettingsLauncher {
             ))
             .child(settings_row(
                 IconType::Moon01,
-                t("oneclient.settings.launcher.close_behaviour.title"),
-                t("oneclient.settings.launcher.close_behaviour.description"),
+                t("solace.settings.launcher.close_behaviour.title"),
+                t("solace.settings.launcher.close_behaviour.description"),
                 resettable(
                     close_behaviour_field(run_in_background),
                     run_in_background,
@@ -173,8 +173,8 @@ impl Component for SettingsLauncher {
             ))
             .child(settings_row(
                 IconType::LayoutTop,
-                t("oneclient.settings.launcher.tray_icon.title"),
-                t("oneclient.settings.launcher.tray_icon.description"),
+                t("solace.settings.launcher.tray_icon.title"),
+                t("solace.settings.launcher.tray_icon.description"),
                 resettable(
                     toggle(show_tray_icon),
                     show_tray_icon,
@@ -182,7 +182,7 @@ impl Component for SettingsLauncher {
                 ),
             ))
             .child(section_header(t(
-                "oneclient.settings.launcher.section.folders",
+                "solace.settings.launcher.section.folders",
             )))
             .child(DataFolder.into_element())
             .into_element()
@@ -207,8 +207,8 @@ fn launch_behaviour_field(mut selected: State<LaunchBehaviour>) -> impl IntoElem
 
 /// Backed by `run_in_background` so existing settings files carry over unchanged
 fn close_behaviour_field(mut background: State<bool>) -> impl IntoElement {
-    let exit = t("oneclient.settings.launcher.close_behaviour.exit");
-    let to_background = t("oneclient.settings.launcher.close_behaviour.background");
+    let exit = t("solace.settings.launcher.close_behaviour.exit");
+    let to_background = t("solace.settings.launcher.close_behaviour.background");
     let current = if *background.read() { to_background } else { exit };
 
     Dropdown::new(current, vec![exit.to_string(), to_background.to_string()])
@@ -240,9 +240,9 @@ impl Component for DataFolder {
             .disabled(checking_now)
             .on_press(move |_| browse(pending, onedrive, error, checking))
             .text(if checking_now {
-                t("oneclient.settings.launcher.data_folder.checking")
+                t("solace.settings.launcher.data_folder.checking")
             } else {
-                t("oneclient.settings.launcher.data_folder.change")
+                t("solace.settings.launcher.data_folder.change")
             });
 
         let mut buttons = Vec::new();
@@ -254,7 +254,7 @@ impl Component for DataFolder {
                     .small()
                     .disabled(checking_now)
                     .on_press(move |_| plan(pending, onedrive, error, checking, Source::Default))
-                    .text(t("oneclient.common.reset")),
+                    .text(t("solace.common.reset")),
             );
         }
 
@@ -266,7 +266,7 @@ impl Component for DataFolder {
             .spacing(4.)
             .child(settings_row(
                 IconType::Folder,
-                t("oneclient.settings.launcher.data_folder.title"),
+                t("solace.settings.launcher.data_folder.title"),
                 data_dir.clone(),
                 row_actions(PathBuf::from(data_dir), buttons),
             ));
@@ -286,16 +286,16 @@ impl Component for DataFolder {
                     discard.mutate(DiscardLeftoversKeys);
                 })
                 .text(if clearing {
-                    t("oneclient.settings.launcher.leftovers.removing")
+                    t("solace.settings.launcher.leftovers.removing")
                 } else {
-                    t("oneclient.common.remove")
+                    t("solace.common.remove")
                 });
 
             section = section.child(settings_row(
                 IconType::Database01,
-                t("oneclient.settings.launcher.leftovers.title"),
+                t("solace.settings.launcher.leftovers.title"),
                 tf(
-                    "oneclient.settings.launcher.leftovers.description",
+                    "solace.settings.launcher.leftovers.description",
                     &[&format_bytes(left.bytes), &left.path.display()],
                 ),
                 row_actions(left.path, vec![remove]),
@@ -360,7 +360,7 @@ fn plan(
         let picked = match source {
             Source::Picked => {
                 let mut dialog = rfd::AsyncFileDialog::new()
-                    .set_title(t("oneclient.settings.launcher.data_folder.picker_title"));
+                    .set_title(t("solace.settings.launcher.data_folder.picker_title"));
 
                 if let Some(start) = solace_common::paths::picker_start_dir() {
                     dialog = dialog.set_directory(start);
@@ -439,29 +439,29 @@ fn confirm_move(
                 .child(Icon::new(IconType::FolderDownload).size(20.))
                 .child(
                     label()
-                        .text(t("oneclient.settings.launcher.move.title"))
+                        .text(t("solace.settings.launcher.move.title"))
                         .font_size(text_size(16.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_primary()),
                 ),
         )
         .child(path_block(
-            t("oneclient.settings.launcher.move.from"),
+            t("solace.settings.launcher.move.from"),
             &planned.from,
         ))
         .child(path_block(
-            t("oneclient.settings.launcher.move.to"),
+            t("solace.settings.launcher.move.to"),
             &planned.to,
         ))
         .child(
             label()
                 .text(match free_after {
                     Some(free) => tf(
-                        "oneclient.settings.launcher.move.size_with_free",
+                        "solace.settings.launcher.move.size_with_free",
                         &[&format_bytes(planned.bytes), &format_bytes(free)],
                     ),
                     None => tf(
-                        "oneclient.settings.launcher.move.size",
+                        "solace.settings.launcher.move.size",
                         &[&format_bytes(planned.bytes)],
                     ),
                 })
@@ -476,7 +476,7 @@ fn confirm_move(
     card = card
         .child(
             label()
-                .text(t("oneclient.settings.launcher.move.explanation"))
+                .text(t("solace.settings.launcher.move.explanation"))
                 .font_size(text_size(12.))
                 .max_lines(4)
                 .color(colors::fg_secondary()),
@@ -491,7 +491,7 @@ fn confirm_move(
                     Button::new()
                         .secondary()
                         .on_press(move |_| pending.set(None))
-                        .text(t("oneclient.common.cancel")),
+                        .text(t("solace.common.cancel")),
                 )
                 .child(
                     Button::new()
@@ -501,7 +501,7 @@ fn confirm_move(
                             pending.set(None);
                             let _ = RouterContext::get().replace(Route::Relocating {});
                         })
-                        .text(t("oneclient.settings.launcher.move.confirm")),
+                        .text(t("solace.settings.launcher.move.confirm")),
                 ),
         );
 
@@ -521,8 +521,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.discord_rpc",
         icon: IconType::Link03,
-        title: "oneclient.settings.launcher.discord_rpc.title",
-        description: "oneclient.settings.launcher.discord_rpc.description",
+        title: "solace.settings.launcher.discord_rpc.title",
+        description: "solace.settings.launcher.discord_rpc.description",
         keywords: &["discord", "rpc", "rich presence"],
         route: Route::SettingsLauncher {},
     }
@@ -532,8 +532,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.folder",
         icon: IconType::Folder,
-        title: "oneclient.settings.launcher.data_folder.title",
-        description: "oneclient.layout.search.launcher.folder.description",
+        title: "solace.settings.launcher.data_folder.title",
+        description: "solace.layout.search.launcher.folder.description",
         keywords: &[
             "data dir",
             "directory",
@@ -554,8 +554,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.crash_reporting",
         icon: IconType::AlertTriangle,
-        title: "oneclient.settings.launcher.crash_reporting.title",
-        description: "oneclient.settings.launcher.crash_reporting.description",
+        title: "solace.settings.launcher.crash_reporting.title",
+        description: "solace.settings.launcher.crash_reporting.description",
         keywords: &["crash", "report", "sentry", "telemetry", "errors"],
         route: Route::SettingsLauncher {},
     }
@@ -565,8 +565,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.start_maximized",
         icon: IconType::Maximize01,
-        title: "oneclient.settings.launcher.start_maximized.title",
-        description: "oneclient.settings.launcher.start_maximized.description",
+        title: "solace.settings.launcher.start_maximized.title",
+        description: "solace.settings.launcher.start_maximized.description",
         keywords: &["maximized", "window", "fullscreen", "startup"],
         route: Route::SettingsLauncher {},
     }
@@ -576,8 +576,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.terms",
         icon: IconType::File02,
-        title: "oneclient.settings.launcher.terms.title",
-        description: "oneclient.layout.search.launcher.terms.description",
+        title: "solace.settings.launcher.terms.title",
+        description: "solace.layout.search.launcher.terms.description",
         keywords: &["terms", "privacy", "tos", "policy", "consent"],
         route: Route::SettingsLauncher {},
     }
@@ -587,8 +587,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.launch_behaviour",
         icon: IconType::Eye,
-        title: "oneclient.settings.launcher.launch_behaviour.title",
-        description: "oneclient.settings.launcher.launch_behaviour.description",
+        title: "solace.settings.launcher.launch_behaviour.title",
+        description: "solace.settings.launcher.launch_behaviour.description",
         keywords: &["while playing", "hide", "close", "minimize", "launch behaviour", "launch behavior"],
         route: Route::SettingsLauncher {},
     }
@@ -598,8 +598,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.open_game_log",
         icon: IconType::Terminal,
-        title: "oneclient.settings.launcher.open_game_log.title",
-        description: "oneclient.settings.launcher.open_game_log.description",
+        title: "solace.settings.launcher.open_game_log.title",
+        description: "solace.settings.launcher.open_game_log.description",
         keywords: &["log", "console", "output", "game log"],
         route: Route::SettingsLauncher {},
     }
@@ -609,8 +609,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.close_behaviour",
         icon: IconType::Moon01,
-        title: "oneclient.settings.launcher.close_behaviour.title",
-        description: "oneclient.settings.launcher.close_behaviour.description",
+        title: "solace.settings.launcher.close_behaviour.title",
+        description: "solace.settings.launcher.close_behaviour.description",
         keywords: &["background", "tray", "close", "exit", "quit", "minimize"],
         route: Route::SettingsLauncher {},
     }
@@ -620,8 +620,8 @@ inventory::submit! {
     SearchItem {
         id: "launcher.tray_icon",
         icon: IconType::LayoutTop,
-        title: "oneclient.settings.launcher.tray_icon.title",
-        description: "oneclient.settings.launcher.tray_icon.description",
+        title: "solace.settings.launcher.tray_icon.title",
+        description: "solace.settings.launcher.tray_icon.description",
         keywords: &["tray", "system tray", "menu bar", "icon"],
         route: Route::SettingsLauncher {},
     }

@@ -61,7 +61,7 @@ impl Component for SocialPanel {
             .unwrap_or_else(|| {
                 (
                     Uuid::nil(),
-                    t("oneclient.chat.panel.not_signed_in").to_string(),
+                    t("solace.chat.panel.not_signed_in").to_string(),
                 )
             });
 
@@ -224,8 +224,8 @@ fn social_tabs(current: SocialTab) -> Element {
         .padding(Gaps::new(0., 16., 12., 16.))
         .child(
             pill_switch([
-                side(SocialTab::Chat, t("oneclient.chat.tabs.social_chat")),
-                side(SocialTab::Party, t("oneclient.chat.tabs.party")),
+                side(SocialTab::Chat, t("solace.chat.tabs.social_chat")),
+                side(SocialTab::Party, t("solace.chat.tabs.party")),
             ])
             .height(Size::px(SWITCH_HEIGHT_PX)),
         )
@@ -242,14 +242,14 @@ fn empty_detail() -> Element {
         .spacing(6.)
         .child(
             label()
-                .text(t("oneclient.chat.panel.no_chat_selected"))
+                .text(t("solace.chat.panel.no_chat_selected"))
                 .font_size(text_size(14.))
                 .font_weight(FontWeight::MEDIUM)
                 .color(colors::fg_primary()),
         )
         .child(
             label()
-                .text(t("oneclient.chat.panel.no_chat_selected_hint"))
+                .text(t("solace.chat.panel.no_chat_selected_hint"))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary()),
         )
@@ -267,7 +267,7 @@ fn opening(error: &Option<String>, on_back: Option<EventHandler<()>>) -> Element
                 .padding(Gaps::new(12., 10., 12., 8.))
                 .child(HeaderButton {
                     icon: IconType::ArrowLeft,
-                    tooltip: t("oneclient.chat.common.back"),
+                    tooltip: t("solace.chat.common.back"),
                     on_press: on_back,
                 })
         }))
@@ -282,7 +282,7 @@ fn opening(error: &Option<String>, on_back: Option<EventHandler<()>>) -> Element
                         .text(
                             error
                                 .clone()
-                                .unwrap_or_else(|| t("oneclient.chat.panel.opening").to_string()),
+                                .unwrap_or_else(|| t("solace.chat.panel.opening").to_string()),
                         )
                         .font_size(text_size(12.))
                         .color(match error {

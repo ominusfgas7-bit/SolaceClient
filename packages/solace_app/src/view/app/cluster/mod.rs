@@ -43,7 +43,7 @@ pub(crate) fn cluster_not_found() -> Element {
         .center()
         .child(
             label()
-                .text(t("oneclient.cluster.not_found"))
+                .text(t("solace.cluster.not_found"))
                 .font_size(text_size(14.))
                 .color(colors::fg_secondary()),
         )

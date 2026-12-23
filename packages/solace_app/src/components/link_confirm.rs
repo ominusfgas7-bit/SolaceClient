@@ -22,13 +22,13 @@ impl Component for ConfirmLinkOverlay {
         let open_url = url.clone();
         let (title, body) = if is_first_party(&url) {
             (
-                t("oneclient.components.link_confirm.first_party.title"),
-                t("oneclient.components.link_confirm.first_party.body"),
+                t("solace.components.link_confirm.first_party.title"),
+                t("solace.components.link_confirm.first_party.body"),
             )
         } else {
             (
-                t("oneclient.components.link_confirm.external.title"),
-                t("oneclient.components.link_confirm.external.body"),
+                t("solace.components.link_confirm.external.title"),
+                t("solace.components.link_confirm.external.body"),
             )
         };
 
@@ -87,14 +87,14 @@ impl Component for ConfirmLinkOverlay {
                                     .spacing(8.)
                                     .child(copy_button(
                                         url.clone(),
-                                        t("oneclient.components.link_confirm.copied"),
+                                        t("solace.components.link_confirm.copied"),
                                         dispatch,
                                     ))
                                     .child(
                                         Button::new()
                                             .secondary()
                                             .on_press(move |_| pending.set(None))
-                                            .text(t("oneclient.common.cancel")),
+                                            .text(t("solace.common.cancel")),
                                     )
                                     .child(
                                         Button::new()
@@ -104,7 +104,7 @@ impl Component for ConfirmLinkOverlay {
                                                 pending.set(None);
                                             })
                                             .child(Icon::new(IconType::LinkExternal01).size(14.))
-                                            .text(t("oneclient.components.link_confirm.open")),
+                                            .text(t("solace.components.link_confirm.open")),
                                     ),
                             ),
                     ),
@@ -120,5 +120,5 @@ fn is_first_party(url: &str) -> bool {
         .split(['/', '?', '#', ':'])
         .next()
         .unwrap_or_default();
-    host == "polyfrost.org" || host.ends_with(".polyfrost.org")
+    host == "solace.auracloud.dpdns.org" || host.ends_with(".auracloud.dpdns.org")
 }

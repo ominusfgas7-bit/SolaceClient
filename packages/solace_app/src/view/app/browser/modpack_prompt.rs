@@ -81,10 +81,10 @@ fn push_choice(choices: &mut Vec<MinecraftChoice>, mc: &str, pick: &VersionSumma
     match pick.release_type {
         ReleaseType::Release => {}
         ReleaseType::Beta => {
-            detail.push(t("oneclient.browser.modpack_prompt.release.beta").to_string())
+            detail.push(t("solace.browser.modpack_prompt.release.beta").to_string())
         }
         ReleaseType::Alpha => {
-            detail.push(t("oneclient.browser.modpack_prompt.release.alpha").to_string())
+            detail.push(t("solace.browser.modpack_prompt.release.alpha").to_string())
         }
     }
     detail.push(pick.published.format("%Y-%m-%d").to_string());
@@ -182,21 +182,21 @@ impl Component for ModpackLoaderPrompt {
         };
 
         dialog(
-            t("oneclient.browser.modpack_prompt.loader.title").to_string(),
-            t("oneclient.browser.modpack_prompt.loader.description").to_string(),
+            t("solace.browser.modpack_prompt.loader.title").to_string(),
+            t("solace.browser.modpack_prompt.loader.description").to_string(),
             Some(control),
             move || open.set(false),
             [
                 Button::new()
                     .secondary()
                     .on_press(move |_| open.set(false))
-                    .text(t("oneclient.common.cancel"))
+                    .text(t("solace.common.cancel"))
                     .into_element(),
                 Button::new()
                     .primary()
                     .on_press(next)
                     .child(Icon::new(IconType::ArrowRight).size(14.))
-                    .text(t("oneclient.common.continue"))
+                    .text(t("solace.common.continue"))
                     .into_element(),
             ],
         )
@@ -266,7 +266,7 @@ pub(crate) fn instance_choices(
                 cluster_id: cluster.id,
                 name: cluster.name.clone(),
                 detail: tf(
-                    "oneclient.browser.modpack_prompt.instance.detail",
+                    "solace.browser.modpack_prompt.instance.detail",
                     &[&cluster.mc_version, &loader, &pick.version_number],
                 ),
                 version_id: pick.version_id.clone(),
@@ -347,17 +347,17 @@ impl Component for ModpackInstancePrompt {
 
         let body = match &self.error {
             Some(error) => tf(
-                "oneclient.browser.modpack_prompt.instance.load_failed",
+                "solace.browser.modpack_prompt.instance.load_failed",
                 &[error],
             ),
             None if can_add => {
-                t("oneclient.browser.modpack_prompt.instance.description").to_string()
+                t("solace.browser.modpack_prompt.instance.description").to_string()
             }
-            None => t("oneclient.browser.modpack_prompt.instance.none").to_string(),
+            None => t("solace.browser.modpack_prompt.instance.none").to_string(),
         };
 
         dialog(
-            t("oneclient.browser.modpack_prompt.instance.title").to_string(),
+            t("solace.browser.modpack_prompt.instance.title").to_string(),
             body,
             control,
             move || open.set(false),
@@ -365,14 +365,14 @@ impl Component for ModpackInstancePrompt {
                 Button::new()
                     .secondary()
                     .on_press(move |_| open.set(false))
-                    .text(t("oneclient.common.cancel"))
+                    .text(t("solace.common.cancel"))
                     .into_element(),
                 Button::new()
                     .primary()
                     .enabled(can_add)
                     .on_press(add)
                     .child(Icon::new(IconType::Plus).size(14.))
-                    .text(t("oneclient.common.add"))
+                    .text(t("solace.common.add"))
                     .into_element(),
             ],
         )
@@ -427,21 +427,21 @@ impl Component for ModpackVersionPrompt {
         };
 
         dialog(
-            t("oneclient.browser.modpack_prompt.version.title").to_string(),
-            t("oneclient.browser.modpack_prompt.version.description").to_string(),
+            t("solace.browser.modpack_prompt.version.title").to_string(),
+            t("solace.browser.modpack_prompt.version.description").to_string(),
             Some(control),
             move || open.set(false),
             [
                 Button::new()
                     .secondary()
                     .on_press(move |_| open.set(false))
-                    .text(t("oneclient.common.cancel"))
+                    .text(t("solace.common.cancel"))
                     .into_element(),
                 Button::new()
                     .primary()
                     .on_press(install)
                     .child(Icon::new(IconType::Download01).size(14.))
-                    .text(t("oneclient.common.install"))
+                    .text(t("solace.common.install"))
                     .into_element(),
             ],
         )

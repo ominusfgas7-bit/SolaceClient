@@ -921,7 +921,7 @@ mod tests {
     async fn a_stale_probe_with_a_missing_executable_is_forgotten() {
         let store = crate::store::MemoryJavaStore::new();
         let runtime = JavaRuntime {
-            absolute_path: "/oneclient/missing/bin/java".into(),
+            absolute_path: "/solace/missing/bin/java".into(),
             major: 25,
             version: "25.0.5".into(),
             vendor: JavaVendor::Zulu,

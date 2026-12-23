@@ -373,7 +373,7 @@ impl BundlesManager {
         // One cache file for both channels: a switch sends the other channel's
         // ETag, misses, and resyncs the catalog onto the new channel's paths
         let url = format!(
-            "{}/oneclient/bundles/{channel}/metadata.json",
+            "{}/solace/bundles/{channel}/metadata.json",
             config.meta_url_base
         );
 

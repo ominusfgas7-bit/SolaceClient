@@ -73,7 +73,7 @@ impl Component for DateRangePicker {
         let trigger_text = match selected {
             Some((a, b)) if a == b => format_day(a),
             Some((a, b)) => format!("{} – {}", format_day(a), format_day(b)),
-            None => t("oneclient.components.date_range_picker.placeholder").to_string(),
+            None => t("solace.components.date_range_picker.placeholder").to_string(),
         };
 
         rect()
@@ -196,7 +196,7 @@ fn month_header(
         .child(
             label()
                 .text(tf(
-                    "oneclient.components.date_range_picker.month_year",
+                    "solace.components.date_range_picker.month_year",
                     &[&month_name(shown.month0()), &shown.year()],
                 ))
                 .font_size(text_size(13.))
@@ -236,13 +236,13 @@ fn arrow(
 fn weekday_header() -> Element {
     let mut row = rect().horizontal().spacing(CELL_GAP);
     for day in [
-        t("oneclient.components.date_range_picker.weekday.mon"),
-        t("oneclient.components.date_range_picker.weekday.tue"),
-        t("oneclient.components.date_range_picker.weekday.wed"),
-        t("oneclient.components.date_range_picker.weekday.thu"),
-        t("oneclient.components.date_range_picker.weekday.fri"),
-        t("oneclient.components.date_range_picker.weekday.sat"),
-        t("oneclient.components.date_range_picker.weekday.sun"),
+        t("solace.components.date_range_picker.weekday.mon"),
+        t("solace.components.date_range_picker.weekday.tue"),
+        t("solace.components.date_range_picker.weekday.wed"),
+        t("solace.components.date_range_picker.weekday.thu"),
+        t("solace.components.date_range_picker.weekday.fri"),
+        t("solace.components.date_range_picker.weekday.sat"),
+        t("solace.components.date_range_picker.weekday.sun"),
     ] {
         row = row.child(
             rect().width(Size::px(CELL)).center().child(
@@ -367,10 +367,10 @@ fn footer(
 ) -> Element {
     let hint = match pending {
         Some(day) => tf(
-            "oneclient.components.date_range_picker.pick_end",
+            "solace.components.date_range_picker.pick_end",
             &[&format_day(day)],
         ),
-        None => t("oneclient.components.date_range_picker.pick_start").to_string(),
+        None => t("solace.components.date_range_picker.pick_start").to_string(),
     };
 
     rect()
@@ -400,7 +400,7 @@ fn footer(
                 })
                 .child(
                     label()
-                        .text(t("oneclient.common.reset"))
+                        .text(t("solace.common.reset"))
                         .font_size(text_size(11.))
                         .color(colors::fg_secondary()),
                 )
@@ -411,17 +411,17 @@ fn footer(
 
 fn month_name(month0: u32) -> &'static str {
     match month0 {
-        0 => t("oneclient.components.date_range_picker.month.january"),
-        1 => t("oneclient.components.date_range_picker.month.february"),
-        2 => t("oneclient.components.date_range_picker.month.march"),
-        3 => t("oneclient.components.date_range_picker.month.april"),
-        4 => t("oneclient.components.date_range_picker.month.may"),
-        5 => t("oneclient.components.date_range_picker.month.june"),
-        6 => t("oneclient.components.date_range_picker.month.july"),
-        7 => t("oneclient.components.date_range_picker.month.august"),
-        8 => t("oneclient.components.date_range_picker.month.september"),
-        9 => t("oneclient.components.date_range_picker.month.october"),
-        10 => t("oneclient.components.date_range_picker.month.november"),
-        _ => t("oneclient.components.date_range_picker.month.december"),
+        0 => t("solace.components.date_range_picker.month.january"),
+        1 => t("solace.components.date_range_picker.month.february"),
+        2 => t("solace.components.date_range_picker.month.march"),
+        3 => t("solace.components.date_range_picker.month.april"),
+        4 => t("solace.components.date_range_picker.month.may"),
+        5 => t("solace.components.date_range_picker.month.june"),
+        6 => t("solace.components.date_range_picker.month.july"),
+        7 => t("solace.components.date_range_picker.month.august"),
+        8 => t("solace.components.date_range_picker.month.september"),
+        9 => t("solace.components.date_range_picker.month.october"),
+        10 => t("solace.components.date_range_picker.month.november"),
+        _ => t("solace.components.date_range_picker.month.december"),
     }
 }

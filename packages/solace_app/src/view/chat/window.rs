@@ -117,7 +117,7 @@ pub fn close_chat_window() {
 
 fn window_config(position: Option<PhysicalPosition<i32>>) -> WindowConfig {
     let config = WindowConfig::new_app(ChatApp)
-        .with_title(t("oneclient.chat.window.title"))
+        .with_title(t("solace.chat.window.title"))
         .with_renderer(crate::platform::renderer())
         .with_app_id(crate::constants::WINDOW_APP_ID)
         .with_icon(LaunchConfig::window_icon(include_bytes!(

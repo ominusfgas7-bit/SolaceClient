@@ -13,7 +13,7 @@ use crate::i18n;
 use crate::launcher;
 
 const DISTRIBUTION_URL: &str = "https://solace.auracloud.dpdns.org/translations/v1";
-const FILE_NAME: &str = "oneclient.json";
+const FILE_NAME: &str = "solace.json";
 const MANIFEST_TTL: Duration = Duration::from_secs(6 * 60 * 60);
 const RETRY_DELAY: Duration = Duration::from_secs(10 * 60);
 
@@ -237,10 +237,10 @@ pub fn sync_discord_strings() {
         return;
     };
     state.discord.set_strings(solace_core::RpcStrings {
-        idle_details: i18n::t("oneclient.discord.presence.idle_details").to_owned(),
-        playing_details: i18n::t("oneclient.discord.presence.playing_details").to_owned(),
-        idle_state: i18n::t("oneclient.discord.presence.idle_state").to_owned(),
-        website_button: i18n::t("oneclient.discord.presence.website_button").to_owned(),
+        idle_details: i18n::t("solace.discord.presence.idle_details").to_owned(),
+        playing_details: i18n::t("solace.discord.presence.playing_details").to_owned(),
+        idle_state: i18n::t("solace.discord.presence.idle_state").to_owned(),
+        website_button: i18n::t("solace.discord.presence.website_button").to_owned(),
     });
 }
 
@@ -345,10 +345,10 @@ mod tests {
     fn manifest_keeps_only_safe_launcher_files() {
         let manifest = parse_manifest(
             br#"{"timestamp":5,"hash":"x","content":{
-                "pl_PL":["/translations/pl_PL/oneclient.json"],
+                "pl_PL":["/translations/pl_PL/solace.json"],
                 "de_DE":["/translations/de_DE/other.json"],
-                "../x":["/translations/x/oneclient.json"],
-                "fr_FR":["/translations/../oneclient.json"]
+                "../x":["/translations/x/solace.json"],
+                "fr_FR":["/translations/../solace.json"]
             }}"#,
         )
         .unwrap();
@@ -357,7 +357,7 @@ mod tests {
             manifest.files.into_iter().collect::<Vec<_>>(),
             vec![(
                 "pl_PL".to_string(),
-                "/translations/pl_PL/oneclient.json".to_string()
+                "/translations/pl_PL/solace.json".to_string()
             )]
         );
     }
@@ -366,21 +366,21 @@ mod tests {
     fn translations_drop_unknown_keys_and_wrong_placeholders() {
         let table = parse_translations(
             br#"{
-                "oneclient.common.cancel":"Anuluj",
-                "oneclient.components.package_row.copies":"kopie",
-                "oneclient.not.a.key":"x",
-                "oneclient.actions.migration_import.body":"Skopiowano z %s."
+                "solace.common.cancel":"Anuluj",
+                "solace.components.package_row.copies":"kopie",
+                "solace.not.a.key":"x",
+                "solace.actions.migration_import.body":"Skopiowano z %s."
             }"#,
         )
         .unwrap();
-        assert_eq!(table.get("oneclient.common.cancel").unwrap(), "Anuluj");
+        assert_eq!(table.get("solace.common.cancel").unwrap(), "Anuluj");
         assert_eq!(
             table
-                .get("oneclient.actions.migration_import.body")
+                .get("solace.actions.migration_import.body")
                 .unwrap(),
             "Skopiowano z %s."
         );
-        assert!(!table.contains_key("oneclient.components.package_row.copies"));
-        assert!(!table.contains_key("oneclient.not.a.key"));
+        assert!(!table.contains_key("solace.components.package_row.copies"));
+        assert!(!table.contains_key("solace.not.a.key"));
     }
 }

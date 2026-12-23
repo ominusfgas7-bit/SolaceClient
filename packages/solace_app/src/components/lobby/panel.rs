@@ -135,8 +135,8 @@ impl Component for NoLobby {
                 move |lobby: &mut LobbyState, party| {
                     lobby.party = Some(party);
                     dispatch_done
-                        .notify(t("oneclient.components.lobby.toast.created"))
-                        .body(t("oneclient.components.lobby.toast.created_body"))
+                        .notify(t("solace.components.lobby.toast.created"))
+                        .body(t("solace.components.lobby.toast.created_body"))
                         .info()
                         .icon(IconType::Users01)
                         .toast_only()
@@ -150,7 +150,7 @@ impl Component for NoLobby {
             .width(Size::fill())
             .spacing(10.)
             .child(header(
-                t("oneclient.components.lobby.title").to_string(),
+                t("solace.components.lobby.title").to_string(),
                 None,
             ))
             .child(
@@ -176,7 +176,7 @@ impl Component for NoLobby {
                     )
                     .child(
                         label()
-                            .text(t("oneclient.components.lobby.empty.title"))
+                            .text(t("solace.components.lobby.empty.title"))
                             .font_size(text_size(15.))
                             .font_weight(FontWeight::SEMI_BOLD)
                             .color(colors::fg_primary()),
@@ -188,7 +188,7 @@ impl Component for NoLobby {
                                     .error
                                     .clone()
                                     .unwrap_or_else(|| {
-                                        t("oneclient.components.lobby.empty.body").to_string()
+                                        t("solace.components.lobby.empty.body").to_string()
                                     }),
                             )
                             .width(Size::fill())
@@ -208,7 +208,7 @@ impl Component for NoLobby {
                             .enabled(!snapshot.busy)
                             .on_press(create)
                             .child(Icon::new(IconType::Plus).size(14.))
-                            .text(t("oneclient.components.lobby.empty.create")),
+                            .text(t("solace.components.lobby.empty.create")),
                     ),
             )
             .children(incoming(&invites, None))
@@ -234,12 +234,12 @@ impl Component for InLobby {
         let next_name = use_player_name(next.unwrap_or_default());
 
         let title = if leads {
-            t("oneclient.components.lobby.your_lobby").to_string()
+            t("solace.components.lobby.your_lobby").to_string()
         } else {
-            tf("oneclient.components.lobby.someones_lobby", &[&leader_name])
+            tf("solace.components.lobby.someones_lobby", &[&leader_name])
         };
         let subtitle = tf(
-            "oneclient.components.lobby.summary",
+            "solace.components.lobby.summary",
             &[&party.members.len(), &MAX_PARTY_SIZE, &online_count(party)],
         );
 
@@ -265,7 +265,7 @@ impl Component for InLobby {
                             .width(Size::fill())
                             .spacing(4.)
                             .child(section_header(
-                                t("oneclient.components.lobby.players"),
+                                t("solace.components.lobby.players"),
                                 None,
                             ))
                             .children(sorted_members(party, me).into_iter().map(|member| {
@@ -303,24 +303,24 @@ impl Component for InLobby {
 fn presence(member: &PartyMember) -> (String, Color) {
     if !member.online {
         return (
-            t("oneclient.components.lobby.presence.offline").to_string(),
+            t("solace.components.lobby.presence.offline").to_string(),
             colors::fg_secondary(),
         );
     }
     let Some(state) = &member.state else {
         return (
-            t("oneclient.components.lobby.presence.online").to_string(),
+            t("solace.components.lobby.presence.online").to_string(),
             colors::success(),
         );
     };
     let location = &state.location;
     match location.kind {
         LocationKind::Menu => (
-            t("oneclient.components.lobby.presence.menu").to_string(),
+            t("solace.components.lobby.presence.menu").to_string(),
             colors::success(),
         ),
         LocationKind::Singleplayer => (
-            t("oneclient.components.lobby.presence.singleplayer").to_string(),
+            t("solace.components.lobby.presence.singleplayer").to_string(),
             colors::code_info(),
         ),
         LocationKind::Server => (
@@ -329,17 +329,17 @@ fn presence(member: &PartyMember) -> (String, Color) {
                 .as_deref()
                 .filter(|display| !display.trim().is_empty())
                 .map_or_else(
-                    || t("oneclient.components.lobby.presence.server").to_string(),
-                    |display| tf("oneclient.components.lobby.presence.playing", &[&display]),
+                    || t("solace.components.lobby.presence.server").to_string(),
+                    |display| tf("solace.components.lobby.presence.playing", &[&display]),
                 ),
             colors::code_info(),
         ),
         LocationKind::HostedWorld => (
-            t("oneclient.components.lobby.presence.hosting").to_string(),
+            t("solace.components.lobby.presence.hosting").to_string(),
             colors::code_info(),
         ),
         LocationKind::Other => (
-            t("oneclient.components.lobby.presence.online").to_string(),
+            t("solace.components.lobby.presence.online").to_string(),
             colors::success(),
         ),
     }
@@ -390,7 +390,7 @@ impl Component for MemberRow {
                 .on_close(move |()| menu.set(None))
                 .action(
                     IconType::Key01,
-                    t("oneclient.components.lobby.member.make_leader"),
+                    t("solace.components.lobby.member.make_leader"),
                     move |()| {
                         menu.set(None);
                         dialog.set(Some(Dialog::Confirm(Confirm::promote(
@@ -402,7 +402,7 @@ impl Component for MemberRow {
                 .separator()
                 .danger_action(
                     IconType::LogOut01,
-                    t("oneclient.components.lobby.member.kick"),
+                    t("solace.components.lobby.member.kick"),
                     move |()| {
                         menu.set(None);
                         dialog.set(Some(Dialog::Confirm(Confirm::kick(
@@ -451,13 +451,13 @@ impl Component for MemberRow {
                             )
                             .maybe_child((player == self.leader).then(|| {
                                 tag(
-                                    t("oneclient.components.lobby.member.leader"),
+                                    t("solace.components.lobby.member.leader"),
                                     colors::brand(),
                                 )
                             }))
                             .maybe_child(is_me.then(|| {
                                 tag(
-                                    t("oneclient.components.lobby.member.you"),
+                                    t("solace.components.lobby.member.you"),
                                     colors::fg_secondary(),
                                 )
                             })),
@@ -476,7 +476,7 @@ impl Component for MemberRow {
                 Button::new()
                     .ghost()
                     .icon()
-                    .tooltip(t("oneclient.components.lobby.member.more"))
+                    .tooltip(t("solace.components.lobby.member.more"))
                     .on_press(open_menu_at(menu))
                     .child(
                         Icon::new(IconType::DotsVertical)
@@ -525,7 +525,7 @@ impl Component for InviteSlot {
             .child(Icon::new(IconType::Plus).size(16.).color(color))
             .child(
                 label()
-                    .text(t("oneclient.components.lobby.invite_slot"))
+                    .text(t("solace.components.lobby.invite_slot"))
                     .font_size(text_size(13.))
                     .font_weight(FontWeight::MEDIUM)
                     .color(color),
@@ -539,7 +539,7 @@ fn pending(invites: &[PartyInvite]) -> Element {
         .width(Size::fill())
         .spacing(4.)
         .child(section_header(
-            t("oneclient.components.lobby.pending"),
+            t("solace.components.lobby.pending"),
             Some(invites.len().to_string()),
         ))
         .children(invites.iter().map(|invite| {
@@ -578,10 +578,10 @@ impl Component for PendingRow {
                         lobby.drop_invite(id);
                         dispatch_done
                             .notify(tf(
-                                "oneclient.components.lobby.toast.invite_cancelled",
+                                "solace.components.lobby.toast.invite_cancelled",
                                 &[&name],
                             ))
-                            .body(t("oneclient.components.lobby.toast.invite_cancelled_body"))
+                            .body(t("solace.components.lobby.toast.invite_cancelled_body"))
                             .info()
                             .toast_only()
                             .send();
@@ -595,7 +595,7 @@ impl Component for PendingRow {
             name,
             format!(
                 "{} · {}",
-                t("oneclient.components.lobby.invited_by_you"),
+                t("solace.components.lobby.invited_by_you"),
                 relative_since(self.invite.created_at)
             ),
             Button::new()
@@ -603,7 +603,7 @@ impl Component for PendingRow {
                 .small()
                 .enabled(!busy)
                 .on_press(cancel)
-                .text(t("oneclient.common.cancel"))
+                .text(t("solace.common.cancel"))
                 .into_element(),
         )
     }
@@ -666,7 +666,7 @@ fn incoming(
             .width(Size::fill())
             .spacing(4.)
             .child(section_header(
-                t("oneclient.components.lobby.incoming.title"),
+                t("solace.components.lobby.incoming.title"),
                 Some(invites.len().to_string()),
             ))
             .children(invites.iter().map(|invite| {
@@ -713,8 +713,8 @@ impl Component for IncomingRow {
                     move |lobby: &mut LobbyState, party| {
                         lobby.apply(party::PartyPacket::PartyUpdated { party });
                         dispatch_done
-                            .notify(tf("oneclient.components.lobby.toast.joined", &[&name]))
-                            .body(t("oneclient.components.lobby.toast.joined_body"))
+                            .notify(tf("solace.components.lobby.toast.joined", &[&name]))
+                            .body(t("solace.components.lobby.toast.joined_body"))
                             .info()
                             .icon(IconType::Users01)
                             .toast_only()
@@ -738,7 +738,7 @@ impl Component for IncomingRow {
             format!(
                 "{} · {}",
                 tf(
-                    "oneclient.components.lobby.incoming.size",
+                    "solace.components.lobby.incoming.size",
                     &[&self.invite.party_size, &MAX_PARTY_SIZE]
                 ),
                 relative_since(self.invite.created_at)
@@ -752,7 +752,7 @@ impl Component for IncomingRow {
                         .small()
                         .enabled(!busy)
                         .on_press(decline)
-                        .text(t("oneclient.components.lobby.incoming.decline")),
+                        .text(t("solace.components.lobby.incoming.decline")),
                 )
                 .child(
                     Button::new()
@@ -760,7 +760,7 @@ impl Component for IncomingRow {
                         .small()
                         .enabled(!busy)
                         .on_press(accept)
-                        .text(t("oneclient.components.lobby.incoming.accept")),
+                        .text(t("solace.components.lobby.incoming.accept")),
                 )
                 .into_element(),
         )
@@ -783,18 +783,18 @@ fn footer(
             .width(Size::fill())
             .enabled(!full && !busy)
             .tooltip(if full {
-                t("oneclient.components.lobby.full")
+                t("solace.components.lobby.full")
             } else {
-                t("oneclient.components.lobby.invite_players")
+                t("solace.components.lobby.invite_players")
             })
             .on_press(move |_| dialog.set(Some(Dialog::Invite)))
             .child(Icon::new(IconType::Plus).size(16.))
-            .text(t("oneclient.components.lobby.invite_players"))
+            .text(t("solace.components.lobby.invite_players"))
             .into_element()
     } else {
         label()
             .text(tf(
-                "oneclient.components.lobby.only_leader_invites",
+                "solace.components.lobby.only_leader_invites",
                 &[&leader_name],
             ))
             .width(Size::fill())
@@ -824,7 +824,7 @@ fn footer(
                         .enabled(!busy)
                         .on_press(move |_| dialog.set(Some(Dialog::Confirm(leave.clone()))))
                         .child(Icon::new(IconType::LogOut01).size(14.))
-                        .text(t("oneclient.components.lobby.leave")),
+                        .text(t("solace.components.lobby.leave")),
                 )
                 .maybe_child(is_leader(party, me).then(|| {
                     Button::new()
@@ -838,7 +838,7 @@ fn footer(
                                 .size(14.)
                                 .color(colors::danger()),
                         )
-                        .text(t("oneclient.components.lobby.disband"))
+                        .text(t("solace.components.lobby.disband"))
                         .into_element()
                 })),
         )

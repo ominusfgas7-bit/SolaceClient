@@ -343,7 +343,7 @@ fn close_button(dispatch: crate::Actions, id: u64) -> impl IntoElement {
                 .size(ButtonSize::Icon)
                 .width(Size::px(28.))
                 .height(Size::px(28.))
-                .tooltip(t("oneclient.common.dismiss"))
+                .tooltip(t("solace.common.dismiss"))
                 .tooltip_placement(TooltipPlacement::Left)
                 .on_press(move |_| dispatch.dismiss_toast(id))
                 .child(
@@ -413,7 +413,7 @@ fn action_row(
     let review_label = action
         .as_ref()
         .map(|a| a.label.clone())
-        .unwrap_or_else(|| t("oneclient.components.toasts.review").to_string());
+        .unwrap_or_else(|| t("solace.components.toasts.review").to_string());
     let review_kind = action.map(|a| a.kind);
     let review_icon = match review_kind {
         Some(NotificationActionKind::OpenUrl(_)) => IconType::LinkExternal01,
@@ -434,7 +434,7 @@ fn action_row(
                 .width(Size::flex(1.0))
                 .on_press(move |_| dismiss.dismiss_toast(id))
                 .child(Icon::new(IconType::XClose).size(16.))
-                .text(t("oneclient.common.dismiss")),
+                .text(t("solace.common.dismiss")),
         )
         .child(
             Button::new()

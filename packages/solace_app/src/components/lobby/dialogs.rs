@@ -37,74 +37,74 @@ impl Confirm {
     pub fn kick(player: Uuid, name: String) -> Self {
         Self {
             kind: ConfirmKind::Kick(player),
-            title: tf("oneclient.components.lobby.confirm.kick.title", &[&name]),
-            body: tf("oneclient.components.lobby.confirm.kick.body", &[&name]),
-            action: t("oneclient.components.lobby.member.kick"),
+            title: tf("solace.components.lobby.confirm.kick.title", &[&name]),
+            body: tf("solace.components.lobby.confirm.kick.body", &[&name]),
+            action: t("solace.components.lobby.member.kick"),
             danger: true,
-            toast: tf("oneclient.components.lobby.toast.kicked", &[&name]),
-            toast_body: t("oneclient.components.lobby.toast.kicked_body"),
+            toast: tf("solace.components.lobby.toast.kicked", &[&name]),
+            toast_body: t("solace.components.lobby.toast.kicked_body"),
         }
     }
 
     pub fn promote(player: Uuid, name: String) -> Self {
         Self {
             kind: ConfirmKind::Promote(player),
-            title: t("oneclient.components.lobby.confirm.promote.title").to_string(),
-            body: tf("oneclient.components.lobby.confirm.promote.body", &[&name]),
-            action: t("oneclient.components.lobby.member.make_leader"),
+            title: t("solace.components.lobby.confirm.promote.title").to_string(),
+            body: tf("solace.components.lobby.confirm.promote.body", &[&name]),
+            action: t("solace.components.lobby.member.make_leader"),
             danger: false,
-            toast: tf("oneclient.components.lobby.toast.promoted", &[&name]),
-            toast_body: t("oneclient.components.lobby.toast.promoted_body"),
+            toast: tf("solace.components.lobby.toast.promoted", &[&name]),
+            toast_body: t("solace.components.lobby.toast.promoted_body"),
         }
     }
 
     pub fn leave(leads: bool, successor: Option<String>, leader: &str) -> Self {
         let body = match (leads, successor) {
             (true, Some(next)) => tf(
-                "oneclient.components.lobby.confirm.leave.body_leader",
+                "solace.components.lobby.confirm.leave.body_leader",
                 &[&next],
             ),
-            (true, None) => t("oneclient.components.lobby.confirm.leave.body_alone").to_string(),
+            (true, None) => t("solace.components.lobby.confirm.leave.body_alone").to_string(),
             (false, _) => tf(
-                "oneclient.components.lobby.confirm.leave.body_member",
+                "solace.components.lobby.confirm.leave.body_member",
                 &[&leader],
             ),
         };
         Self {
             kind: ConfirmKind::Leave,
-            title: t("oneclient.components.lobby.confirm.leave.title").to_string(),
+            title: t("solace.components.lobby.confirm.leave.title").to_string(),
             body,
-            action: t("oneclient.components.lobby.leave"),
+            action: t("solace.components.lobby.leave"),
             danger: true,
-            toast: t("oneclient.components.lobby.toast.left").to_string(),
-            toast_body: t("oneclient.components.lobby.toast.left_body"),
+            toast: t("solace.components.lobby.toast.left").to_string(),
+            toast_body: t("solace.components.lobby.toast.left_body"),
         }
     }
 
     pub fn accept(invite: Uuid, host: &str, leave: Self) -> Self {
         Self {
             kind: ConfirmKind::Accept(invite),
-            title: t("oneclient.components.lobby.confirm.accept.title").to_string(),
+            title: t("solace.components.lobby.confirm.accept.title").to_string(),
             body: leave.body,
-            action: t("oneclient.components.lobby.incoming.accept"),
+            action: t("solace.components.lobby.incoming.accept"),
             danger: true,
-            toast: tf("oneclient.components.lobby.toast.joined", &[&host]),
-            toast_body: t("oneclient.components.lobby.toast.joined_body"),
+            toast: tf("solace.components.lobby.toast.joined", &[&host]),
+            toast_body: t("solace.components.lobby.toast.joined_body"),
         }
     }
 
     pub fn disband(players: usize) -> Self {
         Self {
             kind: ConfirmKind::Disband,
-            title: t("oneclient.components.lobby.confirm.disband.title").to_string(),
+            title: t("solace.components.lobby.confirm.disband.title").to_string(),
             body: tf(
-                "oneclient.components.lobby.confirm.disband.body",
+                "solace.components.lobby.confirm.disband.body",
                 &[&players],
             ),
-            action: t("oneclient.components.lobby.disband"),
+            action: t("solace.components.lobby.disband"),
             danger: true,
-            toast: t("oneclient.components.lobby.toast.disbanded").to_string(),
-            toast_body: t("oneclient.components.lobby.toast.disbanded_body"),
+            toast: t("solace.components.lobby.toast.disbanded").to_string(),
+            toast_body: t("solace.components.lobby.toast.disbanded_body"),
         }
     }
 }
@@ -219,7 +219,7 @@ fn modal_title(
             Button::new()
                 .ghost()
                 .icon()
-                .tooltip(t("oneclient.common.close"))
+                .tooltip(t("solace.common.close"))
                 .on_press(move |_| on_close.call(()))
                 .child(Icon::new(IconType::X).size(18.))
                 .into_element()
@@ -284,7 +284,7 @@ impl Component for ConfirmDialog {
                             Button::new()
                                 .secondary()
                                 .on_press(move |_| cancel.call(()))
-                                .text(t("oneclient.common.cancel")),
+                                .text(t("solace.common.cancel")),
                         )
                         .child(action),
                 ),
@@ -318,9 +318,9 @@ impl Component for InviteDialog {
                     .collect();
                 if matches.is_empty() {
                     hint(if friends.is_empty() {
-                        t("oneclient.components.lobby.invite.no_friends")
+                        t("solace.components.lobby.invite.no_friends")
                     } else {
-                        t("oneclient.components.lobby.invite.no_match")
+                        t("solace.components.lobby.invite.no_match")
                     })
                 } else {
                     matches
@@ -344,7 +344,7 @@ impl Component for InviteDialog {
                 }
             }
             (None, Some(err)) => hint_text(err.clone(), colors::code_warn()),
-            (None, None) => hint(t("oneclient.components.lobby.invite.loading")),
+            (None, None) => hint(t("solace.components.lobby.invite.loading")),
         };
 
         modal(
@@ -353,7 +353,7 @@ impl Component for InviteDialog {
             rect()
                 .child(modal_title(
                     None,
-                    t("oneclient.components.lobby.invite_players").to_string(),
+                    t("solace.components.lobby.invite_players").to_string(),
                     Some(self.on_close.clone()),
                 ))
                 .child(
@@ -361,7 +361,7 @@ impl Component for InviteDialog {
                         .search()
                         .clearable()
                         .auto_focus(true)
-                        .placeholder(t("oneclient.components.lobby.invite.search"))
+                        .placeholder(t("solace.components.lobby.invite.search"))
                         .leading(
                             Icon::new(IconType::SearchMd)
                                 .size(16.)
@@ -370,7 +370,7 @@ impl Component for InviteDialog {
                 )
                 .child(list)
                 .maybe_child(full.then(|| hint_text(
-                    t("oneclient.components.lobby.full").to_string(),
+                    t("solace.components.lobby.full").to_string(),
                     colors::code_warn(),
                 ))),
         )
@@ -409,19 +409,19 @@ impl Component for FriendRow {
         let friend = self.friend.clone();
         let (presence, presence_color) = if friend.online {
             (
-                t("oneclient.components.lobby.presence.online"),
+                t("solace.components.lobby.presence.online"),
                 colors::success(),
             )
         } else {
             (
-                t("oneclient.components.lobby.presence.offline"),
+                t("solace.components.lobby.presence.offline"),
                 colors::fg_secondary(),
             )
         };
 
         let trailing = if self.in_party {
             label()
-                .text(t("oneclient.components.lobby.invite.in_lobby"))
+                .text(t("solace.components.lobby.invite.in_lobby"))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary())
                 .into_element()
@@ -431,7 +431,7 @@ impl Component for FriendRow {
                 .small()
                 .enabled(false)
                 .child(Icon::new(IconType::Check).size(12.))
-                .text(t("oneclient.components.lobby.invite.invited"))
+                .text(t("solace.components.lobby.invite.invited"))
                 .into_element()
         } else {
             let player = friend.player;
@@ -451,8 +451,8 @@ impl Component for FriendRow {
                             if !lobby.outgoing.iter().any(|known| known.id == invite.id) {
                                 lobby.outgoing.push(invite);
                             }
-                            done.notify(tf("oneclient.components.lobby.toast.invited", &[&name]))
-                                .body(t("oneclient.components.lobby.toast.invited_body"))
+                            done.notify(tf("solace.components.lobby.toast.invited", &[&name]))
+                                .body(t("solace.components.lobby.toast.invited_body"))
                                 .info()
                                 .icon(IconType::Users01)
                                 .toast_only()
@@ -461,9 +461,9 @@ impl Component for FriendRow {
                     );
                 })
                 .text(if friend.online {
-                    t("oneclient.components.lobby.invite.invite")
+                    t("solace.components.lobby.invite.invite")
                 } else {
-                    t("oneclient.components.lobby.invite.invite_anyway")
+                    t("solace.components.lobby.invite.invite_anyway")
                 })
                 .into_element()
         };

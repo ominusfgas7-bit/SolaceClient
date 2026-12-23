@@ -36,19 +36,19 @@ impl UpdateTab {
 
     fn label(self) -> &'static str {
         match self {
-            UpdateTab::Updates => t("oneclient.components.cluster_update_popup.tab.updated"),
-            UpdateTab::Additions => t("oneclient.components.cluster_update_popup.tab.added"),
-            UpdateTab::Removals => t("oneclient.components.cluster_update_popup.tab.removed"),
-            UpdateTab::Optional => t("oneclient.components.cluster_update_popup.tab.optional"),
+            UpdateTab::Updates => t("solace.components.cluster_update_popup.tab.updated"),
+            UpdateTab::Additions => t("solace.components.cluster_update_popup.tab.added"),
+            UpdateTab::Removals => t("solace.components.cluster_update_popup.tab.removed"),
+            UpdateTab::Optional => t("solace.components.cluster_update_popup.tab.optional"),
         }
     }
 
     fn empty_text(self) -> &'static str {
         match self {
-            UpdateTab::Updates => t("oneclient.components.cluster_update_popup.empty.updated"),
-            UpdateTab::Additions => t("oneclient.components.cluster_update_popup.empty.added"),
-            UpdateTab::Removals => t("oneclient.components.cluster_update_popup.empty.removed"),
-            UpdateTab::Optional => t("oneclient.components.cluster_update_popup.empty.optional"),
+            UpdateTab::Updates => t("solace.components.cluster_update_popup.empty.updated"),
+            UpdateTab::Additions => t("solace.components.cluster_update_popup.empty.added"),
+            UpdateTab::Removals => t("solace.components.cluster_update_popup.empty.removed"),
+            UpdateTab::Optional => t("solace.components.cluster_update_popup.empty.optional"),
         }
     }
 
@@ -197,19 +197,19 @@ fn content(
 
     let subtitle = match &single {
         Some((_, name)) if total == 1 => tf(
-            "oneclient.components.cluster_update_popup.single.one",
+            "solace.components.cluster_update_popup.single.one",
             &[name],
         ),
         Some((_, name)) => tf(
-            "oneclient.components.cluster_update_popup.single.other",
+            "solace.components.cluster_update_popup.single.other",
             &[&total, name],
         ),
         None if total == 1 => tf(
-            "oneclient.components.cluster_update_popup.multi.one",
+            "solace.components.cluster_update_popup.multi.one",
             &[&summaries.len()],
         ),
         None => tf(
-            "oneclient.components.cluster_update_popup.multi.other",
+            "solace.components.cluster_update_popup.multi.other",
             &[&total, &summaries.len()],
         ),
     };
@@ -258,7 +258,7 @@ fn content(
                 .spacing(3.)
                 .child(
                     label()
-                        .text(t("oneclient.components.cluster_update_popup.title"))
+                        .text(t("solace.components.cluster_update_popup.title"))
                         .font_size(text_size(17.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_primary()),
@@ -289,14 +289,14 @@ fn content(
                     Button::new()
                         .ghost()
                         .on_press(move |_| dismiss.close_cluster_update())
-                        .text(t("oneclient.common.dismiss")),
+                        .text(t("solace.common.dismiss")),
                 )
                 .maybe_child(single.map(|(cluster_id, _)| {
                     let open = dispatch.clone();
                     Button::new()
                         .primary()
                         .on_press(move |_| open_cluster(&open, cluster_id))
-                        .text(t("oneclient.components.cluster_update_popup.open_cluster"))
+                        .text(t("solace.components.cluster_update_popup.open_cluster"))
                         .child(Icon::new(IconType::ArrowRight).size(15.))
                         .into_element()
                 })),

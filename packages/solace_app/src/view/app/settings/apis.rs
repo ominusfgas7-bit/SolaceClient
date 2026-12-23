@@ -68,15 +68,15 @@ impl Component for SettingsApis {
 
         settings_page()
             .child(section_header(t(
-                "oneclient.settings.apis.section.providers",
+                "solace.settings.apis.section.providers",
             )))
             .child(settings_row(
                 IconType::Key01,
                 "Modrinth",
-                t("oneclient.settings.apis.modrinth_key.description"),
+                t("solace.settings.apis.modrinth_key.description"),
                 resettable(
                     TextInput::new(modrinth_key)
-                        .placeholder(t("oneclient.common.optional"))
+                        .placeholder(t("solace.common.optional"))
                         .width(Size::px(220.)),
                     modrinth_key,
                     String::new(),
@@ -85,25 +85,25 @@ impl Component for SettingsApis {
             .child(settings_row(
                 IconType::Key01,
                 "CurseForge",
-                t("oneclient.settings.apis.curseforge_key.description"),
+                t("solace.settings.apis.curseforge_key.description"),
                 resettable(
                     TextInput::new(curseforge_key)
-                        .placeholder(t("oneclient.common.default"))
+                        .placeholder(t("solace.common.default"))
                         .width(Size::px(220.)),
                     curseforge_key,
                     String::new(),
                 ),
             ))
             .child(section_header(t(
-                "oneclient.settings.apis.section.advanced",
+                "solace.settings.apis.section.advanced",
             )))
             .child(settings_row(
                 IconType::Globe01,
-                t("oneclient.settings.apis.custom_endpoint.title"),
-                t("oneclient.settings.apis.custom_endpoint.description"),
+                t("solace.settings.apis.custom_endpoint.title"),
+                t("solace.settings.apis.custom_endpoint.description"),
                 resettable(
                     TextInput::new(custom_api_endpoint)
-                        .placeholder(t("oneclient.common.default"))
+                        .placeholder(t("solace.common.default"))
                         .width(Size::px(220.)),
                     custom_api_endpoint,
                     String::new(),
@@ -111,11 +111,11 @@ impl Component for SettingsApis {
             ))
             .child(settings_row(
                 IconType::Globe01,
-                t("oneclient.settings.apis.meta_url_base.title"),
-                t("oneclient.settings.apis.meta_url_base.description"),
+                t("solace.settings.apis.meta_url_base.title"),
+                t("solace.settings.apis.meta_url_base.description"),
                 resettable(
                     TextInput::new(custom_meta_url_base)
-                        .placeholder(t("oneclient.common.default"))
+                        .placeholder(t("solace.common.default"))
                         .width(Size::px(220.)),
                     custom_meta_url_base,
                     String::new(),
@@ -123,11 +123,11 @@ impl Component for SettingsApis {
             ))
             .child(settings_row(
                 IconType::Globe01,
-                t("oneclient.settings.apis.custom_plus_endpoint.title"),
-                t("oneclient.settings.apis.custom_plus_endpoint.description"),
+                t("solace.settings.apis.custom_plus_endpoint.title"),
+                t("solace.settings.apis.custom_plus_endpoint.description"),
                 resettable(
                     TextInput::new(custom_plus_endpoint)
-                        .placeholder(t("oneclient.common.default"))
+                        .placeholder(t("solace.common.default"))
                         .width(Size::px(220.)),
                     custom_plus_endpoint,
                     String::new(),
@@ -141,8 +141,8 @@ inventory::submit! {
     SearchItem {
         id: "apis.modrinth_key",
         icon: IconType::Key01,
-        title: "oneclient.layout.search.apis.modrinth_key.title",
-        description: "oneclient.settings.apis.modrinth_key.description",
+        title: "solace.layout.search.apis.modrinth_key.title",
+        description: "solace.settings.apis.modrinth_key.description",
         keywords: &["modrinth", "token", "api key", "pat"],
         route: Route::SettingsApis {},
     }
@@ -152,8 +152,8 @@ inventory::submit! {
     SearchItem {
         id: "apis.curseforge_key",
         icon: IconType::Key01,
-        title: "oneclient.layout.search.apis.curseforge_key.title",
-        description: "oneclient.settings.apis.curseforge_key.description",
+        title: "solace.layout.search.apis.curseforge_key.title",
+        description: "solace.settings.apis.curseforge_key.description",
         keywords: &["curseforge", "api key"],
         route: Route::SettingsApis {},
     }
@@ -163,8 +163,8 @@ inventory::submit! {
     SearchItem {
         id: "apis.custom_endpoint",
         icon: IconType::Globe01,
-        title: "oneclient.settings.apis.custom_endpoint.title",
-        description: "oneclient.settings.apis.custom_endpoint.description",
+        title: "solace.settings.apis.custom_endpoint.title",
+        description: "solace.settings.apis.custom_endpoint.description",
         keywords: &["endpoint", "api", "backend", "url"],
         route: Route::SettingsApis {},
     }
@@ -174,8 +174,8 @@ inventory::submit! {
     SearchItem {
         id: "apis.custom_plus_endpoint",
         icon: IconType::Globe01,
-        title: "oneclient.settings.apis.custom_plus_endpoint.title",
-        description: "oneclient.settings.apis.custom_plus_endpoint.description",
+        title: "solace.settings.apis.custom_plus_endpoint.title",
+        description: "solace.settings.apis.custom_plus_endpoint.description",
         keywords: &["endpoint", "poly+", "plus", "chat", "staging", "url"],
         route: Route::SettingsApis {},
     }
@@ -185,8 +185,8 @@ inventory::submit! {
     SearchItem {
         id: "apis.meta_url_base",
         icon: IconType::Globe01,
-        title: "oneclient.settings.apis.meta_url_base.title",
-        description: "oneclient.settings.apis.meta_url_base.description",
+        title: "solace.settings.apis.meta_url_base.title",
+        description: "solace.settings.apis.meta_url_base.description",
         keywords: &["meta", "metadata", "url", "mirror", "versions"],
         route: Route::SettingsApis {},
     }

@@ -23,8 +23,8 @@ pub const POLYPLUS: EssentialPackage = EssentialPackage {
     provider: ProviderId::Modrinth,
     project_id: "Iw9mZi4a",
     name: "Poly+",
-    disable_body: || t("oneclient.essential.polyplus.disable_body"),
-    remove_body: || t("oneclient.essential.polyplus.remove_body"),
+    disable_body: || t("solace.essential.polyplus.disable_body"),
+    remove_body: || t("solace.essential.polyplus.remove_body"),
 };
 
 pub const ESSENTIAL_PACKAGES: &[EssentialPackage] = &[POLYPLUS];

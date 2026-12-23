@@ -26,7 +26,7 @@ use crate::packages::store::{cache_file_path, relative_cache_path};
 use crate::packages::types::{ExternalFile, VersionDetail};
 use solace_common::constants::MODRINTH_CDN_PREFIX;
 
-pub const SHARE_ENTRY: &str = "oneclient.cluster.json";
+pub const SHARE_ENTRY: &str = "solace.cluster.json";
 pub const SHARE_FORMAT: u32 = 1;
 pub const SHARE_EXTENSION: &str = "mrpack";
 

@@ -68,7 +68,7 @@ pub(super) fn row_time(at: DateTime<FixedOffset>) -> String {
 
     match days {
         ..=0 => local.format("%H:%M").to_string(),
-        1 => t("oneclient.chat.time.yesterday").to_string(),
+        1 => t("solace.chat.time.yesterday").to_string(),
         2..=6 => local.format("%a").to_string(),
         _ => local.format("%d/%m").to_string(),
     }
@@ -83,8 +83,8 @@ pub(super) fn day_label(at: DateTime<FixedOffset>) -> String {
     let days = (Local::now().date_naive() - local.date_naive()).num_days();
 
     match days {
-        ..=0 => t("oneclient.chat.time.today").to_string(),
-        1 => t("oneclient.chat.time.yesterday").to_string(),
+        ..=0 => t("solace.chat.time.today").to_string(),
+        1 => t("solace.chat.time.yesterday").to_string(),
         _ => local.format("%B %-d").to_string(),
     }
 }

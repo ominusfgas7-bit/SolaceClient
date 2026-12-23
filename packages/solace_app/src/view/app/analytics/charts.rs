@@ -48,10 +48,10 @@ impl Component for PlaytimeChart {
 
         let control = SegmentedControl::new(mode)
             .height(30.)
-            .segment(Segment::new(PlaytimeMode::Hour).label(t("oneclient.analytics.playtime.hour")))
-            .segment(Segment::new(PlaytimeMode::Day).label(t("oneclient.analytics.playtime.day")))
+            .segment(Segment::new(PlaytimeMode::Hour).label(t("solace.analytics.playtime.hour")))
+            .segment(Segment::new(PlaytimeMode::Day).label(t("solace.analytics.playtime.day")))
             .segment(
-                Segment::new(PlaytimeMode::Month).label(t("oneclient.analytics.playtime.month")),
+                Segment::new(PlaytimeMode::Month).label(t("solace.analytics.playtime.month")),
             )
             .into_element();
 
@@ -62,14 +62,14 @@ impl Component for PlaytimeChart {
                     .map(format_hour)
                     .unwrap_or_else(|| "—".to_string());
                 (
-                    t("oneclient.analytics.playtime.by_hour.title"),
-                    tf("oneclient.analytics.playtime.by_hour.subtitle", &[&hour]),
+                    t("solace.analytics.playtime.by_hour.title"),
+                    tf("solace.analytics.playtime.by_hour.subtitle", &[&hour]),
                     BarChart::new(self.per_hour.clone(), (0..24).map(format_hour).collect())
                         .readout_labels(
                             (0..24)
                                 .map(|h| {
                                     tf(
-                                        "oneclient.analytics.playtime.by_hour.readout",
+                                        "solace.analytics.playtime.by_hour.readout",
                                         &[&format_hour(h)],
                                     )
                                 })
@@ -87,8 +87,8 @@ impl Component for PlaytimeChart {
                     .map(|i| weekday_full(i).to_string())
                     .unwrap_or_else(|| "—".to_string());
                 (
-                    t("oneclient.analytics.playtime.by_day.title"),
-                    tf("oneclient.analytics.playtime.by_day.subtitle", &[&day]),
+                    t("solace.analytics.playtime.by_day.title"),
+                    tf("solace.analytics.playtime.by_day.subtitle", &[&day]),
                     BarChart::new(self.per_weekday.clone(), weekday_labels())
                         .readout_labels((0..7).map(|i| weekday_all(i).to_string()).collect())
                         .highlight(self.peak_weekday)
@@ -108,7 +108,7 @@ impl Component for PlaytimeChart {
                     .iter()
                     .map(|(m, _)| {
                         tf(
-                            "oneclient.components.date_range_picker.month_year",
+                            "solace.components.date_range_picker.month_year",
                             &[&month_abbr(m.month0()), &m.year()],
                         )
                     })
@@ -120,11 +120,11 @@ impl Component for PlaytimeChart {
                     .filter(|(_, v)| **v > 0)
                     .map(|(i, _)| i);
                 let subtitle = match best {
-                    Some(i) => tf("oneclient.analytics.playtime.by_month.best", &[&readout[i]]),
-                    None => t("oneclient.analytics.no_sessions").to_string(),
+                    Some(i) => tf("solace.analytics.playtime.by_month.best", &[&readout[i]]),
+                    None => t("solace.analytics.no_sessions").to_string(),
                 };
                 (
-                    t("oneclient.analytics.playtime.by_month.title"),
+                    t("solace.analytics.playtime.by_month.title"),
                     subtitle,
                     BarChart::new(values, labels)
                         .readout_labels(readout)
@@ -177,8 +177,8 @@ impl Component for DailyChart {
         let series = continuous_series(&self.daily);
         let (Some((first_day, _)), Some((last_day, _))) = (series.first(), series.last()) else {
             return chart_card(
-                t("oneclient.analytics.daily.title"),
-                t("oneclient.analytics.no_sessions").to_string(),
+                t("solace.analytics.daily.title"),
+                t("solace.analytics.no_sessions").to_string(),
                 None,
                 rect().height(Size::px(120.)).into_element(),
             );
@@ -246,15 +246,15 @@ impl Component for DailyChart {
                     .disabled(!paging)
                     .segment(
                         Segment::new(Range::TwoWeeks)
-                            .label(t("oneclient.analytics.daily.range.two_weeks")),
+                            .label(t("solace.analytics.daily.range.two_weeks")),
                     )
                     .segment(
                         Segment::new(Range::Month)
-                            .label(t("oneclient.analytics.daily.range.month")),
+                            .label(t("solace.analytics.daily.range.month")),
                     )
                     .segment(
                         Segment::new(Range::Quarter)
-                            .label(t("oneclient.analytics.daily.range.quarter")),
+                            .label(t("solace.analytics.daily.range.quarter")),
                     )
                     .into_element(),
             )
@@ -262,7 +262,7 @@ impl Component for DailyChart {
             .into_element();
 
         chart_card(
-            t("oneclient.analytics.daily.title"),
+            t("solace.analytics.daily.title"),
             subtitle,
             Some(nav),
             BarChart::new(values, labels)
@@ -332,18 +332,18 @@ fn monthly_series(daily: &[DayPlaytime]) -> Vec<(NaiveDate, i64)> {
 
 fn month_abbr(month0: u32) -> &'static str {
     match month0 {
-        0 => t("oneclient.analytics.month.jan"),
-        1 => t("oneclient.analytics.month.feb"),
-        2 => t("oneclient.analytics.month.mar"),
-        3 => t("oneclient.analytics.month.apr"),
-        4 => t("oneclient.analytics.month.may"),
-        5 => t("oneclient.analytics.month.jun"),
-        6 => t("oneclient.analytics.month.jul"),
-        7 => t("oneclient.analytics.month.aug"),
-        8 => t("oneclient.analytics.month.sep"),
-        9 => t("oneclient.analytics.month.oct"),
-        10 => t("oneclient.analytics.month.nov"),
-        _ => t("oneclient.analytics.month.dec"),
+        0 => t("solace.analytics.month.jan"),
+        1 => t("solace.analytics.month.feb"),
+        2 => t("solace.analytics.month.mar"),
+        3 => t("solace.analytics.month.apr"),
+        4 => t("solace.analytics.month.may"),
+        5 => t("solace.analytics.month.jun"),
+        6 => t("solace.analytics.month.jul"),
+        7 => t("solace.analytics.month.aug"),
+        8 => t("solace.analytics.month.sep"),
+        9 => t("solace.analytics.month.oct"),
+        10 => t("solace.analytics.month.nov"),
+        _ => t("solace.analytics.month.dec"),
     }
 }
 
@@ -361,12 +361,12 @@ pub(super) fn distribution_card(session_secs: &[i64], force: bool) -> Option<Ele
     }
 
     let labels: Vec<String> = [
-        t("oneclient.analytics.session_length.under_15m"),
-        t("oneclient.analytics.session_length.15m_30m"),
-        t("oneclient.analytics.session_length.30m_60m"),
-        t("oneclient.analytics.session_length.1h_2h"),
-        t("oneclient.analytics.session_length.2h_4h"),
-        t("oneclient.analytics.session_length.over_4h"),
+        t("solace.analytics.session_length.under_15m"),
+        t("solace.analytics.session_length.15m_30m"),
+        t("solace.analytics.session_length.30m_60m"),
+        t("solace.analytics.session_length.1h_2h"),
+        t("solace.analytics.session_length.2h_4h"),
+        t("solace.analytics.session_length.over_4h"),
     ]
     .iter()
     .map(|l| (*l).to_string())
@@ -379,12 +379,12 @@ pub(super) fn distribution_card(session_secs: &[i64], force: bool) -> Option<Ele
         .map(|(i, _)| i);
 
     let subtitle = tf(
-        "oneclient.analytics.session_length.subtitle",
+        "solace.analytics.session_length.subtitle",
         &[&session_secs.len()],
     );
 
     Some(chart_card(
-        t("oneclient.analytics.session_length.title"),
+        t("solace.analytics.session_length.title"),
         subtitle,
         None,
         BarChart::new(counts.to_vec(), labels)
@@ -397,25 +397,25 @@ pub(super) fn distribution_card(session_secs: &[i64], force: bool) -> Option<Ele
 
 fn weekday_full(i: usize) -> &'static str {
     match i {
-        0 => t("oneclient.analytics.weekday.monday"),
-        1 => t("oneclient.analytics.weekday.tuesday"),
-        2 => t("oneclient.analytics.weekday.wednesday"),
-        3 => t("oneclient.analytics.weekday.thursday"),
-        4 => t("oneclient.analytics.weekday.friday"),
-        5 => t("oneclient.analytics.weekday.saturday"),
-        _ => t("oneclient.analytics.weekday.sunday"),
+        0 => t("solace.analytics.weekday.monday"),
+        1 => t("solace.analytics.weekday.tuesday"),
+        2 => t("solace.analytics.weekday.wednesday"),
+        3 => t("solace.analytics.weekday.thursday"),
+        4 => t("solace.analytics.weekday.friday"),
+        5 => t("solace.analytics.weekday.saturday"),
+        _ => t("solace.analytics.weekday.sunday"),
     }
 }
 
 fn weekday_all(i: usize) -> &'static str {
     match i {
-        0 => t("oneclient.analytics.weekday.all_mondays"),
-        1 => t("oneclient.analytics.weekday.all_tuesdays"),
-        2 => t("oneclient.analytics.weekday.all_wednesdays"),
-        3 => t("oneclient.analytics.weekday.all_thursdays"),
-        4 => t("oneclient.analytics.weekday.all_fridays"),
-        5 => t("oneclient.analytics.weekday.all_saturdays"),
-        _ => t("oneclient.analytics.weekday.all_sundays"),
+        0 => t("solace.analytics.weekday.all_mondays"),
+        1 => t("solace.analytics.weekday.all_tuesdays"),
+        2 => t("solace.analytics.weekday.all_wednesdays"),
+        3 => t("solace.analytics.weekday.all_thursdays"),
+        4 => t("solace.analytics.weekday.all_fridays"),
+        5 => t("solace.analytics.weekday.all_saturdays"),
+        _ => t("solace.analytics.weekday.all_sundays"),
     }
 }
 

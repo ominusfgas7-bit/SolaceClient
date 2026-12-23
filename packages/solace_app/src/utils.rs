@@ -256,17 +256,17 @@ pub fn format_memory_gb(mb: u32) -> String {
 /// `45` -> `45s` `540` -> `9m` `7200` -> `2h` `7384` -> `2h 3m` `180000` -> `2d 2h`
 pub fn format_duration(secs: i64) -> String {
     if secs <= 0 {
-        return format!("0{}", t("oneclient.ui.duration.minutes"));
+        return format!("0{}", t("solace.ui.duration.minutes"));
     }
 
     let days = secs / 86_400;
     let hours = (secs % 86_400) / 3600;
     let minutes = (secs % 3600) / 60;
 
-    let sec = t("oneclient.ui.duration.seconds");
-    let min = t("oneclient.ui.duration.minutes");
-    let hr = t("oneclient.ui.duration.hours");
-    let day = t("oneclient.ui.duration.days");
+    let sec = t("solace.ui.duration.seconds");
+    let min = t("solace.ui.duration.minutes");
+    let hr = t("solace.ui.duration.hours");
+    let day = t("solace.ui.duration.days");
 
     match (days, hours, minutes) {
         (0, 0, 0) => format!("{secs}{sec}"),
@@ -280,9 +280,9 @@ pub fn format_duration(secs: i64) -> String {
 
 /// `3723` -> `1h 2m` `83` -> `1m 23s` `45` -> `45s`
 pub fn format_durations(secs: i64) -> String {
-    let sec = t("oneclient.ui.duration.seconds");
-    let min = t("oneclient.ui.duration.minutes");
-    let hr = t("oneclient.ui.duration.hours");
+    let sec = t("solace.ui.duration.seconds");
+    let min = t("solace.ui.duration.minutes");
+    let hr = t("solace.ui.duration.hours");
 
     if secs <= 0 {
         return format!("0{sec}");
@@ -320,7 +320,7 @@ pub fn listed(names: impl Iterator<Item = String>) -> String {
     let shown = names[..names.len().min(MAX_LISTED)].join(", ");
     match names.len().saturating_sub(MAX_LISTED) {
         0 => shown,
-        extra => tf("oneclient.actions.listed.more", &[&shown, &extra]),
+        extra => tf("solace.actions.listed.more", &[&shown, &extra]),
     }
 }
 
@@ -356,20 +356,20 @@ pub fn parse_day(date: &str) -> Option<NaiveDate> {
 /// `2026-07-05` -> `Jul 5`
 pub fn format_day(date: NaiveDate) -> String {
     let month = match date.month0() {
-        0 => t("oneclient.utils.month.jan"),
-        1 => t("oneclient.utils.month.feb"),
-        2 => t("oneclient.utils.month.mar"),
-        3 => t("oneclient.utils.month.apr"),
-        4 => t("oneclient.utils.month.may"),
-        5 => t("oneclient.utils.month.jun"),
-        6 => t("oneclient.utils.month.jul"),
-        7 => t("oneclient.utils.month.aug"),
-        8 => t("oneclient.utils.month.sep"),
-        9 => t("oneclient.utils.month.oct"),
-        10 => t("oneclient.utils.month.nov"),
-        _ => t("oneclient.utils.month.dec"),
+        0 => t("solace.utils.month.jan"),
+        1 => t("solace.utils.month.feb"),
+        2 => t("solace.utils.month.mar"),
+        3 => t("solace.utils.month.apr"),
+        4 => t("solace.utils.month.may"),
+        5 => t("solace.utils.month.jun"),
+        6 => t("solace.utils.month.jul"),
+        7 => t("solace.utils.month.aug"),
+        8 => t("solace.utils.month.sep"),
+        9 => t("solace.utils.month.oct"),
+        10 => t("solace.utils.month.nov"),
+        _ => t("solace.utils.month.dec"),
     };
-    tf("oneclient.utils.format_day", &[&month, &date.day()])
+    tf("solace.utils.format_day", &[&month, &date.day()])
 }
 
 pub fn bundle_display_name(archive: &BundleArchive) -> String {

@@ -89,41 +89,41 @@ pub struct WardrobeKeys {
 
 pub fn plus_message(err: PlusError) -> String {
     match err {
-        PlusError::ConsentRequired => t("oneclient.wardrobe.plus.consent_required").into(),
-        PlusError::OfflineAccount => t("oneclient.wardrobe.plus.offline_account").into(),
+        PlusError::ConsentRequired => t("solace.wardrobe.plus.consent_required").into(),
+        PlusError::OfflineAccount => t("solace.wardrobe.plus.offline_account").into(),
         PlusError::JoinRejected { status: 429, .. } => {
-            t("oneclient.wardrobe.plus.join_rate_limited").into()
+            t("solace.wardrobe.plus.join_rate_limited").into()
         }
         PlusError::JoinRejected { status, .. } if status >= 500 => {
-            t("oneclient.wardrobe.mojang.server_error").into()
+            t("solace.wardrobe.mojang.server_error").into()
         }
-        PlusError::JoinRejected { .. } => t("oneclient.wardrobe.mojang.sign_in_rejected").into(),
+        PlusError::JoinRejected { .. } => t("solace.wardrobe.mojang.sign_in_rejected").into(),
         PlusError::LoginRejected { status, .. } if status >= 500 => {
-            t("oneclient.wardrobe.plus.server_error").into()
+            t("solace.wardrobe.plus.server_error").into()
         }
-        PlusError::LoginRejected { .. } => t("oneclient.wardrobe.plus.login_rejected").into(),
-        PlusError::Api { status: 404, .. } => t("oneclient.wardrobe.plus.not_found").into(),
-        PlusError::Api { status: 409, .. } => t("oneclient.wardrobe.plus.limit_reached").into(),
-        PlusError::Api { status: 429, .. } => t("oneclient.wardrobe.plus.rate_limited").into(),
+        PlusError::LoginRejected { .. } => t("solace.wardrobe.plus.login_rejected").into(),
+        PlusError::Api { status: 404, .. } => t("solace.wardrobe.plus.not_found").into(),
+        PlusError::Api { status: 409, .. } => t("solace.wardrobe.plus.limit_reached").into(),
+        PlusError::Api { status: 429, .. } => t("solace.wardrobe.plus.rate_limited").into(),
         PlusError::Api { status, .. } if status >= 500 => {
-            t("oneclient.wardrobe.plus.server_error").into()
+            t("solace.wardrobe.plus.server_error").into()
         }
         PlusError::Api { body, .. } if !body.trim().is_empty() => body.trim().to_string(),
         PlusError::Reqwest(err) if err.is_decode() => {
-            t("oneclient.wardrobe.plus.unexpected_response").into()
+            t("solace.wardrobe.plus.unexpected_response").into()
         }
         PlusError::Request(solace_net::RequestError::DeserializeError { .. }) => {
-            t("oneclient.wardrobe.plus.unexpected_response").into()
+            t("solace.wardrobe.plus.unexpected_response").into()
         }
         PlusError::Request(_) | PlusError::Reqwest(_) | PlusError::Websocket(_) => {
-            t("oneclient.wardrobe.plus.unreachable").into()
+            t("solace.wardrobe.plus.unreachable").into()
         }
-        PlusError::NotConnected => t("oneclient.wardrobe.plus.not_connected").into(),
+        PlusError::NotConnected => t("solace.wardrobe.plus.not_connected").into(),
         PlusError::Rejected { code, .. } if code == "rate_limited" => {
-            t("oneclient.wardrobe.plus.rate_limited").into()
+            t("solace.wardrobe.plus.rate_limited").into()
         }
         PlusError::Rejected { code, .. } if code == "internal_server_error" => {
-            t("oneclient.wardrobe.plus.server_error").into()
+            t("solace.wardrobe.plus.server_error").into()
         }
         PlusError::Rejected { message, .. } if !message.trim().is_empty() => message,
         other => other.to_string(),
@@ -152,22 +152,22 @@ fn mojang_reason(err: &solace_mc::McError) -> Option<String> {
 
 fn mojang_message(err: solace_mc::McError) -> String {
     match err.http_status() {
-        Some(429) => t("oneclient.wardrobe.mojang.rate_limited").into(),
-        Some(401 | 403) => t("oneclient.wardrobe.mojang.sign_in_rejected").into(),
-        Some(status) if status >= 500 => t("oneclient.wardrobe.mojang.server_error").into(),
+        Some(429) => t("solace.wardrobe.mojang.rate_limited").into(),
+        Some(401 | 403) => t("solace.wardrobe.mojang.sign_in_rejected").into(),
+        Some(status) if status >= 500 => t("solace.wardrobe.mojang.server_error").into(),
         Some(status) => match mojang_reason(&err) {
-            Some(reason) => tf("oneclient.wardrobe.mojang.rejected_reason", &[&reason]),
-            None => tf("oneclient.wardrobe.mojang.rejected_status", &[&status]),
+            Some(reason) => tf("solace.wardrobe.mojang.rejected_reason", &[&reason]),
+            None => tf("solace.wardrobe.mojang.rejected_status", &[&status]),
         },
-        None => tf("oneclient.wardrobe.mojang.unreachable", &[&err]),
+        None => tf("solace.wardrobe.mojang.unreachable", &[&err]),
     }
 }
 
 fn mojang_read_message(err: solace_mc::McError) -> String {
     match err.http_status() {
-        Some(404) => t("oneclient.wardrobe.mojang.no_profile").into(),
+        Some(404) => t("solace.wardrobe.mojang.no_profile").into(),
         Some(status) if (400..500).contains(&status) && !matches!(status, 401 | 403 | 429) => {
-            tf("oneclient.wardrobe.mojang.profile_failed", &[&status])
+            tf("solace.wardrobe.mojang.profile_failed", &[&status])
         }
         _ => mojang_message(err),
     }
@@ -181,10 +181,10 @@ async fn fresh_account(id: Uuid) -> Result<MinecraftAccount, String> {
         .await
         .map_err(|err| err.to_string())?;
     if !account.is_microsoft() {
-        return Err(t("oneclient.wardrobe.account.signed_out").into());
+        return Err(t("solace.wardrobe.account.signed_out").into());
     }
     if account.needs_sign_in() || account.access_token.is_empty() {
-        return Err(t("oneclient.wardrobe.account.needs_sign_in").into());
+        return Err(t("solace.wardrobe.account.needs_sign_in").into());
     }
     Ok(account)
 }
@@ -252,7 +252,7 @@ async fn record_current_skin(
         return Ok(None);
     };
     let Some(hash) = api::texture_hash(&skin.url) else {
-        return Err(t("oneclient.wardrobe.skin.read_failed").into());
+        return Err(t("solace.wardrobe.skin.read_failed").into());
     };
     let key = (account.id, hash);
     let mut recorded = RECORDED.lock().await;
@@ -260,10 +260,10 @@ async fn record_current_skin(
         if let Some(id) = recorded.saved.get(&key) {
             return id
                 .map(Some)
-                .ok_or_else(|| t("oneclient.wardrobe.skin.removed_from_library").to_string());
+                .ok_or_else(|| t("solace.wardrobe.skin.removed_from_library").to_string());
         }
         if recorded.blocked(&key) {
-            return Err(t("oneclient.wardrobe.skin.save_blocked").into());
+            return Err(t("solace.wardrobe.skin.save_blocked").into());
         }
     }
     match add_worn_skin(account, &key.1, skin_model(&skin.variant), None).await {
@@ -440,7 +440,7 @@ impl QueryCapability for OutfitsQuery {
         let account = fresh_account(keys.account).await?;
         let list = api::list_outfits(&account)
             .await
-            .map_err(|err| list_message(err, t("oneclient.wardrobe.list.outfits_unavailable")))?;
+            .map_err(|err| list_message(err, t("solace.wardrobe.list.outfits_unavailable")))?;
 
         let unadopted = list
             .active_outfit_id
@@ -472,7 +472,7 @@ impl QueryCapability for SkinsQuery {
         let account = fresh_account(keys.account).await?;
         let list = api::list_skins(&account)
             .await
-            .map_err(|err| list_message(err, t("oneclient.wardrobe.list.skins_unavailable")))?;
+            .map_err(|err| list_message(err, t("solace.wardrobe.list.skins_unavailable")))?;
         if let Ok(profile) = mojang_profile(&account).await
             && !already_recorded(account.id, &profile).await
             && matches!(
@@ -678,7 +678,7 @@ impl QueryCapability for TransactionsQuery {
         let account = fresh_account(keys.account).await?;
         api::transactions(&account).await.map_err(|err| {
             tf(
-                "oneclient.wardrobe.transactions_failed",
+                "solace.wardrobe.transactions_failed",
                 &[&plus_message(err)],
             )
         })
@@ -1042,40 +1042,40 @@ impl WardrobeAction {
     pub fn pending(&self) -> Option<String> {
         match self {
             Self::Equip { changes, name, .. } => Some(if equips(changes) {
-                tf("oneclient.wardrobe.pending.equipping", &[&name])
+                tf("solace.wardrobe.pending.equipping", &[&name])
             } else {
-                tf("oneclient.wardrobe.pending.unequipping", &[&name])
+                tf("solace.wardrobe.pending.unequipping", &[&name])
             }),
             Self::MojangCape {
                 cape: Some(_),
                 name,
                 ..
-            } => Some(tf("oneclient.wardrobe.pending.equipping", &[&name])),
+            } => Some(tf("solace.wardrobe.pending.equipping", &[&name])),
             Self::MojangCape {
                 cape: None, name, ..
-            } => Some(tf("oneclient.wardrobe.pending.removing", &[&name])),
+            } => Some(tf("solace.wardrobe.pending.removing", &[&name])),
             Self::WearSkin { name, .. } => {
-                Some(tf("oneclient.wardrobe.pending.wearing_skin", &[&name]))
+                Some(tf("solace.wardrobe.pending.wearing_skin", &[&name]))
             }
             Self::AddSkinFile { .. } | Self::AddSkinUrl { .. } | Self::AddSkinUsername { .. } => {
-                Some(t("oneclient.wardrobe.pending.adding_skin").into())
+                Some(t("solace.wardrobe.pending.adding_skin").into())
             }
             Self::Checkout { .. } | Self::BuyNow { .. } => {
-                Some(t("oneclient.wardrobe.pending.checkout").into())
+                Some(t("solace.wardrobe.pending.checkout").into())
             }
-            Self::RedeemGiftCode { .. } => Some(t("oneclient.wardrobe.pending.redeeming").into()),
+            Self::RedeemGiftCode { .. } => Some(t("solace.wardrobe.pending.redeeming").into()),
             Self::DeleteSkin { name, .. } | Self::DeleteOutfit { name, .. } => {
-                Some(tf("oneclient.wardrobe.pending.deleting", &[&name]))
+                Some(tf("solace.wardrobe.pending.deleting", &[&name]))
             }
             Self::ApplyOutfit { name, .. } => {
-                Some(tf("oneclient.wardrobe.pending.applying_outfit", &[&name]))
+                Some(tf("solace.wardrobe.pending.applying_outfit", &[&name]))
             }
-            Self::CreateOutfit { .. } => Some(t("oneclient.wardrobe.pending.saving_look").into()),
+            Self::CreateOutfit { .. } => Some(t("solace.wardrobe.pending.saving_look").into()),
             Self::CosmeticColors { name, .. } => {
-                Some(tf("oneclient.wardrobe.pending.colors", &[&name]))
+                Some(tf("solace.wardrobe.pending.colors", &[&name]))
             }
             Self::ParticleColor { .. } => {
-                Some(t("oneclient.wardrobe.pending.particle_color").into())
+                Some(t("solace.wardrobe.pending.particle_color").into())
             }
             Self::RenameSkin { .. }
             | Self::FavoriteSkin { .. }
@@ -1192,9 +1192,9 @@ async fn sync_active_outfit(
 
 fn synced(synced: bool, done: String) -> String {
     if synced {
-        tf("oneclient.wardrobe.synced.done", &[&done])
+        tf("solace.wardrobe.synced.done", &[&done])
     } else {
-        tf("oneclient.wardrobe.synced.outfit_not_updated", &[&done])
+        tf("solace.wardrobe.synced.outfit_not_updated", &[&done])
     }
 }
 
@@ -1252,7 +1252,7 @@ async fn save_worn_skin(
     });
     remember_profile(account, profile.clone()).await;
     let Some((hash, model)) = worn else {
-        return Ok(t("oneclient.wardrobe.skin.added_worn.done").into());
+        return Ok(t("solace.wardrobe.skin.added_worn.done").into());
     };
     let mut recorded = RECORDED.lock().await;
     let info = match add_worn_skin(account, &hash, model, name).await {
@@ -1260,7 +1260,7 @@ async fn save_worn_skin(
         Err(err) => {
             recorded.failed((account.id, hash), &err);
             return Err(tf(
-                "oneclient.wardrobe.skin.added_not_saved",
+                "solace.wardrobe.skin.added_not_saved",
                 &[&plus_message(err)],
             ));
         }
@@ -1269,7 +1269,7 @@ async fn save_worn_skin(
     drop(recorded);
     Ok(synced(
         sync_active_outfit(account, &profile, LookChange::Skin(info.id)).await,
-        t("oneclient.wardrobe.skin.added_worn").into(),
+        t("solace.wardrobe.skin.added_worn").into(),
     ))
 }
 
@@ -1288,9 +1288,9 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                 .await
                 .map_err(plus_message)?;
             Ok(if equips(changes) {
-                tf("oneclient.wardrobe.equip.equipped", &[&name])
+                tf("solace.wardrobe.equip.equipped", &[&name])
             } else {
-                tf("oneclient.wardrobe.equip.unequipped", &[&name])
+                tf("solace.wardrobe.equip.unequipped", &[&name])
             })
         }
         WardrobeAction::MojangCape { cape, name, .. } => {
@@ -1303,9 +1303,9 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
             Ok(synced(
                 sync_active_outfit(account, &profile, LookChange::Cape(cape.clone())).await,
                 if cape.is_some() {
-                    tf("oneclient.wardrobe.cape.equipped", &[&name])
+                    tf("solace.wardrobe.cape.equipped", &[&name])
                 } else {
-                    tf("oneclient.wardrobe.cape.removed", &[&name])
+                    tf("solace.wardrobe.cape.removed", &[&name])
                 },
             ))
         }
@@ -1325,10 +1325,10 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
             Ok(match record_current_skin(account, &profile, true).await {
                 Ok(Some(skin)) => synced(
                     sync_active_outfit(account, &profile, LookChange::Skin(skin)).await,
-                    tf("oneclient.wardrobe.wear.wearing", &[&name]),
+                    tf("solace.wardrobe.wear.wearing", &[&name]),
                 ),
-                Ok(None) => tf("oneclient.wardrobe.wear.wearing_done", &[&name]),
-                Err(reason) => tf("oneclient.wardrobe.wear.not_saved", &[&name, &reason]),
+                Ok(None) => tf("solace.wardrobe.wear.wearing_done", &[&name]),
+                Err(reason) => tf("solace.wardrobe.wear.not_saved", &[&name, &reason]),
             })
         }
         WardrobeAction::AddSkinFile {
@@ -1336,9 +1336,9 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
         } => {
             let png = tokio::fs::read(path)
                 .await
-                .map_err(|err| tf("oneclient.wardrobe.skin.file_read_failed", &[&err]))?;
+                .map_err(|err| tf("solace.wardrobe.skin.file_read_failed", &[&err]))?;
             if !png.starts_with(b"\x89PNG") {
-                return Err(t("oneclient.wardrobe.skin.not_png").into());
+                return Err(t("solace.wardrobe.skin.not_png").into());
             }
             let variant = if *slim {
                 SkinVariant::Slim
@@ -1376,7 +1376,7 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                     if matches!(err, solace_mc::McError::Minecraft(_))
                         || matches!(err.http_status(), Some(204 | 404))
                     {
-                        tf("oneclient.wardrobe.skin.player_not_found", &[&username])
+                        tf("solace.wardrobe.skin.player_not_found", &[&username])
                     } else {
                         mojang_read_message(err)
                     }
@@ -1385,7 +1385,7 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                 .await
                 .map_err(mojang_read_message)?;
             let Some(hash) = profile.skin_url.as_deref().and_then(api::texture_hash) else {
-                return Err(tf("oneclient.wardrobe.skin.default_skin", &[&exact]));
+                return Err(tf("solace.wardrobe.skin.default_skin", &[&exact]));
             };
             let model = if profile.is_slim {
                 SkinModel::Slim
@@ -1395,13 +1395,13 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
             api::add_skin(account, &hash, model, Some(&exact))
                 .await
                 .map_err(plus_message)?;
-            Ok(tf("oneclient.wardrobe.skin.saved_player", &[&exact]))
+            Ok(tf("solace.wardrobe.skin.saved_player", &[&exact]))
         }
         WardrobeAction::RenameSkin { id, old, name, .. } => {
             let skin = api::update_skin(account, *id, &serde_json::json!({ "name": name.trim() }))
                 .await
                 .map_err(plus_message)?;
-            Ok(tf("oneclient.wardrobe.renamed", &[&old, &skin.name]))
+            Ok(tf("solace.wardrobe.renamed", &[&old, &skin.name]))
         }
         WardrobeAction::FavoriteSkin {
             id, name, favorite, ..
@@ -1410,9 +1410,9 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                 .await
                 .map_err(plus_message)?;
             Ok(if *favorite {
-                tf("oneclient.wardrobe.favorite.added", &[&name])
+                tf("solace.wardrobe.favorite.added", &[&name])
             } else {
-                tf("oneclient.wardrobe.favorite.removed", &[&name])
+                tf("solace.wardrobe.favorite.removed", &[&name])
             })
         }
         WardrobeAction::SkinArms {
@@ -1441,15 +1441,15 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                 .await
                 .map_err(plus_message)?;
             Ok(if *slim {
-                tf("oneclient.wardrobe.skin.arms.slim", &[&name])
+                tf("solace.wardrobe.skin.arms.slim", &[&name])
             } else {
-                tf("oneclient.wardrobe.skin.arms.classic", &[&name])
+                tf("solace.wardrobe.skin.arms.classic", &[&name])
             })
         }
         WardrobeAction::DeleteSkin { id, name, .. } => {
             api::delete_skin(account, *id).await.map_err(plus_message)?;
             forget_recorded(account.id, *id).await;
-            Ok(tf("oneclient.wardrobe.deleted", &[&name]))
+            Ok(tf("solace.wardrobe.deleted", &[&name]))
         }
         WardrobeAction::ApplyOutfit { id, name, .. } => apply_outfit(account, *id, name).await,
         WardrobeAction::Checkout { products, .. } => checkout(account, products).await,
@@ -1458,14 +1458,14 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
             let product = api::store_product_id(*cosmetic)
                 .await
                 .map_err(plus_message)?
-                .ok_or_else(|| tf("oneclient.wardrobe.checkout.not_purchasable", &[&name]))?;
+                .ok_or_else(|| tf("solace.wardrobe.checkout.not_purchasable", &[&name]))?;
             checkout(account, &[product]).await
         }
         WardrobeAction::CreateOutfit { .. } => {
             let profile = mojang_profile(account).await?;
             let skin_id = record_current_skin(account, &profile, true)
                 .await
-                .map_err(|reason| tf("oneclient.wardrobe.outfit.create_failed", &[&reason]))?;
+                .map_err(|reason| tf("solace.wardrobe.outfit.create_failed", &[&reason]))?;
             let cape_id = active_cape(&profile).map(|cape| cape.id.clone());
             let particle_color = api::fetch_player(account)
                 .await
@@ -1474,7 +1474,7 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
             let outfit = api::create_outfit(account, skin_id, cape_id.as_deref(), particle_color)
                 .await
                 .map_err(plus_message)?;
-            Ok(tf("oneclient.wardrobe.outfit.saved", &[&outfit.name]))
+            Ok(tf("solace.wardrobe.outfit.saved", &[&outfit.name]))
         }
         WardrobeAction::RenameOutfit { id, old, name, .. } => {
             let update = api::OutfitUpdate {
@@ -1484,7 +1484,7 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
             let outfit = api::update_outfit(account, *id, &update)
                 .await
                 .map_err(plus_message)?;
-            Ok(tf("oneclient.wardrobe.renamed", &[&old, &outfit.name]))
+            Ok(tf("solace.wardrobe.renamed", &[&old, &outfit.name]))
         }
         WardrobeAction::FavoriteOutfit {
             id, name, favorite, ..
@@ -1497,16 +1497,16 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                 .await
                 .map_err(plus_message)?;
             Ok(if *favorite {
-                tf("oneclient.wardrobe.favorite.added", &[&name])
+                tf("solace.wardrobe.favorite.added", &[&name])
             } else {
-                tf("oneclient.wardrobe.favorite.removed", &[&name])
+                tf("solace.wardrobe.favorite.removed", &[&name])
             })
         }
         WardrobeAction::DeleteOutfit { id, name, .. } => {
             api::delete_outfit(account, *id)
                 .await
                 .map_err(plus_message)?;
-            Ok(tf("oneclient.wardrobe.deleted", &[&name]))
+            Ok(tf("solace.wardrobe.deleted", &[&name]))
         }
         WardrobeAction::CosmeticColors {
             cosmetics,
@@ -1536,8 +1536,8 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                     .map_err(plus_message)?;
             }
             Ok(match edit {
-                ColorEdit::Reset => tf("oneclient.wardrobe.colors.reset", &[&name]),
-                _ => tf("oneclient.wardrobe.colors.changed", &[&name]),
+                ColorEdit::Reset => tf("solace.wardrobe.colors.reset", &[&name]),
+                _ => tf("solace.wardrobe.colors.changed", &[&name]),
             })
         }
         WardrobeAction::ParticleColor { color, .. } => {
@@ -1545,7 +1545,7 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                 .await
                 .map_err(plus_message)?
                 .active_outfit_id
-                .ok_or_else(|| t("oneclient.wardrobe.particle.no_outfit").to_string())?;
+                .ok_or_else(|| t("solace.wardrobe.particle.no_outfit").to_string())?;
             let update = api::OutfitUpdate {
                 particle_color: Some(*color),
                 ..Default::default()
@@ -1554,9 +1554,9 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                 .await
                 .map_err(plus_message)?;
             Ok(if color.is_some() {
-                t("oneclient.wardrobe.particle.changed").into()
+                t("solace.wardrobe.particle.changed").into()
             } else {
-                t("oneclient.wardrobe.particle.reset").into()
+                t("solace.wardrobe.particle.reset").into()
             })
         }
     }
@@ -1564,7 +1564,7 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
 
 async fn checkout(account: &MinecraftAccount, products: &[String]) -> Result<String, String> {
     if products.is_empty() {
-        return Err(t("oneclient.wardrobe.checkout.empty").into());
+        return Err(t("solace.wardrobe.checkout.empty").into());
     }
     let checkout = api::create_checkout(account, products)
         .await
@@ -1573,15 +1573,15 @@ async fn checkout(account: &MinecraftAccount, products: &[String]) -> Result<Str
                 body.trim().to_string()
             }
             PlusError::Api { status: 409, .. } => {
-                t("oneclient.wardrobe.checkout.already_owned").into()
+                t("solace.wardrobe.checkout.already_owned").into()
             }
             other => plus_message(other),
         })?;
     if checkout.completed {
-        return Ok(t("oneclient.wardrobe.checkout.completed").into());
+        return Ok(t("solace.wardrobe.checkout.completed").into());
     }
     crate::platform::open_url(&checkout.url);
-    Ok(t("oneclient.wardrobe.checkout.opened").into())
+    Ok(t("solace.wardrobe.checkout.opened").into())
 }
 
 async fn redeem_gift_code(account: &MinecraftAccount, code: &str) -> Result<String, String> {
@@ -1589,16 +1589,16 @@ async fn redeem_gift_code(account: &MinecraftAccount, code: &str) -> Result<Stri
         Ok(granted) => Ok(granted_message(&granted)),
         Err(PlusError::Reqwest(err)) if err.is_decode() => {
             tracing::warn!("[wardrobe] gift code reply didn't parse: {err}");
-            Ok(t("oneclient.wardrobe.redeem.done").into())
+            Ok(t("solace.wardrobe.redeem.done").into())
         }
         Err(PlusError::Api { status: 404, body }) if !body.trim().is_empty() => {
-            Err(t("oneclient.wardrobe.redeem.invalid").into())
+            Err(t("solace.wardrobe.redeem.invalid").into())
         }
         Err(PlusError::Api { status: 404, .. }) => {
-            Err(t("oneclient.wardrobe.plus.unexpected_response").into())
+            Err(t("solace.wardrobe.plus.unexpected_response").into())
         }
         Err(PlusError::Api { status: 409, .. }) => {
-            Err(t("oneclient.wardrobe.redeem.already").into())
+            Err(t("solace.wardrobe.redeem.already").into())
         }
         Err(other) => Err(plus_message(other)),
     }
@@ -1613,18 +1613,18 @@ fn granted_message(granted: &[api::Granted]) -> String {
                 emote_ids,
             } => match cosmetic_ids.len() + emote_ids.len() {
                 0 => None,
-                1 => Some(t("oneclient.wardrobe.redeem.cosmetic").into()),
-                count => Some(tf("oneclient.wardrobe.redeem.cosmetics", &[&count])),
+                1 => Some(t("solace.wardrobe.redeem.cosmetic").into()),
+                count => Some(tf("solace.wardrobe.redeem.cosmetics", &[&count])),
             },
-            api::Granted::Coupon { code } => Some(tf("oneclient.wardrobe.redeem.coupon", &[code])),
+            api::Granted::Coupon { code } => Some(tf("solace.wardrobe.redeem.coupon", &[code])),
             api::Granted::External { name, message } => Some(format!("{name}: {message}")),
             api::Granted::Unknown => None,
         })
         .collect();
     if parts.is_empty() {
-        t("oneclient.wardrobe.redeem.done").into()
+        t("solace.wardrobe.redeem.done").into()
     } else {
-        tf("oneclient.wardrobe.redeem.done_with", &[&parts.join(" · ")])
+        tf("solace.wardrobe.redeem.done_with", &[&parts.join(" · ")])
     }
 }
 
@@ -1637,16 +1637,16 @@ async fn apply_outfit(account: &MinecraftAccount, id: i32, name: &str) -> Result
 
     if applied.adopted {
         return match adopt_current_look(account, &profile, id, true).await {
-            Adoption::Saved => Ok(tf("oneclient.wardrobe.wear.wearing_done", &[&name])),
+            Adoption::Saved => Ok(tf("solace.wardrobe.wear.wearing_done", &[&name])),
             Adoption::SkinUnknown(reason) => Err(tf(
-                "oneclient.wardrobe.outfit.adopt_skin_failed",
+                "solace.wardrobe.outfit.adopt_skin_failed",
                 &[&name, &reason],
             )),
-            Adoption::Failed => Err(tf("oneclient.wardrobe.outfit.adopt_failed", &[&name])),
+            Adoption::Failed => Err(tf("solace.wardrobe.outfit.adopt_failed", &[&name])),
         };
     }
     if applied.outfit.blank {
-        return Ok(tf("oneclient.wardrobe.wear.wearing_done", &[&name]));
+        return Ok(tf("solace.wardrobe.wear.wearing_done", &[&name]));
     }
 
     let mut problems = Vec::new();
@@ -1673,7 +1673,7 @@ async fn apply_outfit(account: &MinecraftAccount, id: i32, name: &str) -> Result
             {
                 Ok(updated) => profile = updated,
                 Err(err) => problems.push(tf(
-                    "oneclient.wardrobe.outfit.problem.skin",
+                    "solace.wardrobe.outfit.problem.skin",
                     &[&mojang_message(err)],
                 )),
             }
@@ -1690,7 +1690,7 @@ async fn apply_outfit(account: &MinecraftAccount, id: i32, name: &str) -> Result
         match result {
             Ok(updated) => profile = updated,
             Err(err) => problems.push(tf(
-                "oneclient.wardrobe.outfit.problem.cape",
+                "solace.wardrobe.outfit.problem.cape",
                 &[&mojang_message(err)],
             )),
         }
@@ -1699,15 +1699,15 @@ async fn apply_outfit(account: &MinecraftAccount, id: i32, name: &str) -> Result
     remember_profile(account, profile).await;
 
     if problems.is_empty() {
-        Ok(tf("oneclient.wardrobe.wear.wearing_done", &[&name]))
+        Ok(tf("solace.wardrobe.wear.wearing_done", &[&name]))
     } else {
         forget_profile(account.id);
         let problems = problems
             .into_iter()
-            .reduce(|first, next| tf("oneclient.wardrobe.outfit.problem.and", &[&first, &next]))
+            .reduce(|first, next| tf("solace.wardrobe.outfit.problem.and", &[&first, &next]))
             .unwrap_or_default();
         Err(tf(
-            "oneclient.wardrobe.outfit.applied_with_problems",
+            "solace.wardrobe.outfit.applied_with_problems",
             &[&problems],
         ))
     }
@@ -1734,18 +1734,18 @@ mod tests {
         assert_eq!(
             granted_message(&granted),
             tf(
-                "oneclient.wardrobe.redeem.done_with",
+                "solace.wardrobe.redeem.done_with",
                 &[&format!(
                     "{} · {} · {} · Discord role: Ask a mod",
-                    tf("oneclient.wardrobe.redeem.cosmetics", &[&3]),
-                    t("oneclient.wardrobe.redeem.cosmetic"),
-                    tf("oneclient.wardrobe.redeem.coupon", &[&"SAVE10"]),
+                    tf("solace.wardrobe.redeem.cosmetics", &[&3]),
+                    t("solace.wardrobe.redeem.cosmetic"),
+                    tf("solace.wardrobe.redeem.coupon", &[&"SAVE10"]),
                 )]
             )
         );
         assert_eq!(
             granted_message(&[api::Granted::Unknown]),
-            t("oneclient.wardrobe.redeem.done")
+            t("solace.wardrobe.redeem.done")
         );
     }
 

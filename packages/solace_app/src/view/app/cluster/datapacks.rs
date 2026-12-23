@@ -34,8 +34,8 @@ pub struct ClusterDataPacks {
 fn pick_and_add(cluster_id: i64, world: String, dispatch: Actions) {
     spawn(async move {
         let Some(handles) = rfd::AsyncFileDialog::new()
-            .set_title(t("oneclient.cluster.datapacks.picker.title"))
-            .add_filter(t("oneclient.cluster.datapacks.picker.filter"), &["zip"])
+            .set_title(t("solace.cluster.datapacks.picker.title"))
+            .add_filter(t("solace.cluster.datapacks.picker.filter"), &["zip"])
             .pick_files()
             .await
         else {
@@ -44,7 +44,7 @@ fn pick_and_add(cluster_id: i64, world: String, dispatch: Actions) {
         let files = handles.iter().map(|h| h.path().to_path_buf()).collect();
         spawn_world_task(
             dispatch,
-            t("oneclient.cluster.datapacks.add_failed"),
+            t("solace.cluster.datapacks.add_failed"),
             add_world_datapacks(cluster_id, world, files),
         );
     });
@@ -93,9 +93,9 @@ impl Component for ClusterDataPacks {
             let empty = (!query_is_loading(&worlds_query)).then(|| {
                 empty_shell(IconType::Globe01)
                     .child(empty_title(t(
-                        "oneclient.cluster.datapacks.no_worlds.title",
+                        "solace.cluster.datapacks.no_worlds.title",
                     )))
-                    .child(empty_hint(t("oneclient.cluster.datapacks.no_worlds.hint")))
+                    .child(empty_hint(t("solace.cluster.datapacks.no_worlds.hint")))
                     .into_element()
             });
             return cluster_content()
@@ -144,12 +144,12 @@ impl Component for ClusterDataPacks {
                     badge: if info.is_dir {
                         (
                             IconType::Folder,
-                            t("oneclient.cluster.datapacks.badge.folder").to_string(),
+                            t("solace.cluster.datapacks.badge.folder").to_string(),
                         )
                     } else {
                         (
                             IconType::File02,
-                            t("oneclient.cluster.datapacks.badge.zip").to_string(),
+                            t("solace.cluster.datapacks.badge.zip").to_string(),
                         )
                     },
                     description: info.description.clone(),
@@ -168,8 +168,8 @@ impl Component for ClusterDataPacks {
             let add_dispatch = dispatch.clone();
             Some(
                 empty_shell(IconType::FilePlus02)
-                    .child(empty_title(t("oneclient.cluster.datapacks.empty.title")))
-                    .child(empty_hint(t("oneclient.cluster.datapacks.empty.hint")))
+                    .child(empty_title(t("solace.cluster.datapacks.empty.title")))
+                    .child(empty_hint(t("solace.cluster.datapacks.empty.hint")))
                     .child(rect().height(Size::px(6.)))
                     .child(
                         rect()
@@ -183,7 +183,7 @@ impl Component for ClusterDataPacks {
                                         browse(cluster_id, browse_world.clone(), remembered)
                                     })
                                     .child(Icon::new(IconType::SearchMd).size(14.))
-                                    .text(t("oneclient.cluster.package_manager.browse_content"))
+                                    .text(t("solace.cluster.package_manager.browse_content"))
                             })
                             .child(
                                 Button::new()
@@ -196,7 +196,7 @@ impl Component for ClusterDataPacks {
                                         )
                                     })
                                     .child(Icon::new(IconType::FilePlus02).size(14.))
-                                    .text(t("oneclient.cluster.package_manager.add_from_file")),
+                                    .text(t("solace.cluster.package_manager.add_from_file")),
                             ),
                     )
                     .into_element(),
@@ -205,10 +205,10 @@ impl Component for ClusterDataPacks {
             Some(
                 empty_shell(IconType::SearchMd)
                     .child(empty_title(t(
-                        "oneclient.cluster.datapacks.search_empty.title",
+                        "solace.cluster.datapacks.search_empty.title",
                     )))
                     .child(empty_hint(t(
-                        "oneclient.cluster.package_manager.search_empty.hint",
+                        "solace.cluster.package_manager.search_empty.hint",
                     )))
                     .into_element(),
             )
@@ -241,8 +241,8 @@ impl Component for ClusterDataPacks {
             controls.push(copy_list_button(
                 dispatch.clone(),
                 names.len(),
-                t("oneclient.cluster.datapacks.noun.one"),
-                t("oneclient.cluster.datapacks.noun.other"),
+                t("solace.cluster.datapacks.noun.one"),
+                t("solace.cluster.datapacks.noun.other"),
                 move || {
                     names
                         .iter()
@@ -254,12 +254,12 @@ impl Component for ClusterDataPacks {
         }
         let browse_world = world.clone();
         controls.push(
-            toolbar_action(IconType::SearchMd, t("oneclient.common.browse"))
+            toolbar_action(IconType::SearchMd, t("solace.common.browse"))
                 .on_press(move |_| browse(cluster_id, browse_world.clone(), remembered))
                 .into_element(),
         );
         controls.push(
-            toolbar_action(IconType::Plus, t("oneclient.cluster.datapacks.add"))
+            toolbar_action(IconType::Plus, t("solace.cluster.datapacks.add"))
                 .on_press(move |_| {
                     pick_and_add(cluster_id, add_world.clone(), add_dispatch.clone())
                 })
@@ -273,7 +273,7 @@ impl Component for ClusterDataPacks {
                 .title(info.file_name.clone())
                 .action(
                     IconType::Folder,
-                    t("oneclient.cluster.datapacks.menu.open_folder"),
+                    t("solace.cluster.datapacks.menu.open_folder"),
                     move |()| {
                         if let Some(dir) = &reveal {
                             crate::platform::open_path(&dir.to_string_lossy());
@@ -281,11 +281,11 @@ impl Component for ClusterDataPacks {
                     },
                 )
                 .separator()
-                .danger_action(IconType::Trash01, t("oneclient.common.delete"), {
+                .danger_action(IconType::Trash01, t("solace.common.delete"), {
                     let dispatch = dispatch.clone();
                     move |()| {
                         if in_use {
-                            notify_in_use(&dispatch, t("oneclient.cluster.datapacks.in_use"));
+                            notify_in_use(&dispatch, t("solace.cluster.datapacks.in_use"));
                         } else {
                             pending_delete.set(Some(delete_name.clone()));
                         }
@@ -298,20 +298,20 @@ impl Component for ClusterDataPacks {
         let confirm_overlay = pending_delete.read().clone().map(|file_name| {
             let delete_world = world.clone();
             confirm_dialog(
-                tf("oneclient.cluster.datapacks.delete.title", &[&file_name]),
-                tf("oneclient.cluster.datapacks.delete.body", &[&world]),
+                tf("solace.cluster.datapacks.delete.title", &[&file_name]),
+                tf("solace.cluster.datapacks.delete.body", &[&world]),
                 move || pending_delete.set(None),
                 {
                     let dispatch = dispatch.clone();
                     move || {
                         pending_delete.set(None);
                         if in_use {
-                            notify_in_use(&dispatch, t("oneclient.cluster.datapacks.in_use"));
+                            notify_in_use(&dispatch, t("solace.cluster.datapacks.in_use"));
                             return;
                         }
                         spawn_world_task(
                             dispatch.clone(),
-                            t("oneclient.cluster.datapacks.delete_failed"),
+                            t("solace.cluster.datapacks.delete_failed"),
                             delete_world_datapack(
                                 cluster_id,
                                 delete_world.clone(),

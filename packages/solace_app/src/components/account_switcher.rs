@@ -69,7 +69,7 @@ impl Component for AccountPanel {
         if ordered.is_empty() {
             rows = rows.child(
                 label()
-                    .text(t("oneclient.components.account_switcher.empty"))
+                    .text(t("solace.components.account_switcher.empty"))
                     .font_size(text_size(13.))
                     .color(colors::fg_secondary()),
             );
@@ -116,7 +116,7 @@ impl Component for AccountPanel {
                     .child(BackToControlCenter)
                     .child(
                         label()
-                            .text(t("oneclient.components.account_switcher.title"))
+                            .text(t("solace.components.account_switcher.title"))
                             .font_size(text_size(18.))
                             .font_weight(FontWeight::MEDIUM)
                             .a11y_role(AccessibilityRole::TitleBar),
@@ -153,7 +153,7 @@ impl Component for BackToControlCenter {
             })
             .cursor(CursorIcon::Pointer)
             .a11y_role(AccessibilityRole::Button)
-            .a11y_alt(t("oneclient.components.account_switcher.back"))
+            .a11y_alt(t("solace.components.account_switcher.back"))
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
             .on_press(back)
@@ -248,7 +248,7 @@ impl Component for AccountRow {
                     .maybe(active, |el| {
                         el.child(
                             label()
-                                .text(t("oneclient.components.account_switcher.active"))
+                                .text(t("solace.components.account_switcher.active"))
                                 .font_size(text_size(11.))
                                 .color(colors::fg_secondary()),
                         )
@@ -284,6 +284,6 @@ impl Component for Footer {
                     .size(16.)
                     .color(colors::fg_primary()),
             )
-            .text(t("oneclient.components.account_switcher.manage"))
+            .text(t("solace.components.account_switcher.manage"))
     }
 }

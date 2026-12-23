@@ -50,7 +50,7 @@ impl TermsDocument {
 
 #[tracing::instrument(level = "debug", skip(net))]
 pub async fn fetch_terms(net: &RequestClient) -> LauncherResult<TermsDocument> {
-    let url = format!("{}/oneclient/tos.json", net.config().meta_url_base);
+    let url = format!("{}/solace/tos.json", net.config().meta_url_base);
     let cache_path = paths::caches_dir()?.join("TERMS.json");
 
     let fetched = fetch_cached(net, &url, &cache_path, EtagPolicy::CommitNow)
@@ -115,7 +115,7 @@ mod tests {
 
     #[test]
     fn shipped_server_terms_parse() {
-        let raw = include_str!("../../../server/public/oneclient/tos.json");
+        let raw = include_str!("../../../server/public/solace/tos.json");
         let document: TermsDocument = serde_json::from_str(raw).expect("server tos.json parses");
         assert!(document.version >= 1);
         assert!(document.terms.len() > 100);

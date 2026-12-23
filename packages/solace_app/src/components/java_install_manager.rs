@@ -12,11 +12,11 @@ fn providers() -> Vec<(JavaVendor, &'static str)> {
     let mut providers = vec![
         (
             JavaVendor::Microsoft,
-            t("oneclient.components.java_install_manager.microsoft"),
+            t("solace.components.java_install_manager.microsoft"),
         ),
         (
             JavaVendor::GraalVm,
-            t("oneclient.components.java_install_manager.graalvm"),
+            t("solace.components.java_install_manager.graalvm"),
         ),
         (JavaVendor::Zulu, "Azul Zulu"),
         (JavaVendor::Adoptium, "Eclipse Temurin"),
@@ -90,9 +90,9 @@ impl Component for JavaInstallManager {
         let current_label = provider_labels[idx].clone();
 
         let inner: Element = if loading {
-            status_text(t("oneclient.components.java_install_manager.loading"))
+            status_text(t("solace.components.java_install_manager.loading"))
         } else if versions.is_empty() {
-            status_text(t("oneclient.components.java_install_manager.empty"))
+            status_text(t("solace.components.java_install_manager.empty"))
         } else {
             let mut area = ScrollArea::new()
                 .width(Size::fill())
@@ -149,7 +149,7 @@ impl Component for JavaInstallManager {
                             .border(border_all_color(1., colors::component_border()))
                             .child(
                                 label()
-                                    .text(t("oneclient.components.java_install_manager.title"))
+                                    .text(t("solace.components.java_install_manager.title"))
                                     .font_size(text_size(18.))
                                     .font_weight(FontWeight::SEMI_BOLD)
                                     .color(colors::fg_primary()),
@@ -162,7 +162,7 @@ impl Component for JavaInstallManager {
                                     .child(
                                         label()
                                             .text(t(
-                                                "oneclient.components.java_install_manager.provider",
+                                                "solace.components.java_install_manager.provider",
                                             ))
                                             .font_size(text_size(11.))
                                             .font_weight(FontWeight::MEDIUM)
@@ -189,7 +189,7 @@ impl Component for JavaInstallManager {
                                                     handler.call(());
                                                 }
                                             })
-                                            .text(t("oneclient.common.close")),
+                                            .text(t("solace.common.close")),
                                     ),
                             ),
                     ),
@@ -234,7 +234,7 @@ impl Component for VersionRow {
             .child(
                 label()
                     .text(tf(
-                        "oneclient.components.java_install_manager.java_major",
+                        "solace.components.java_install_manager.java_major",
                         &[&major],
                     ))
                     .font_size(text_size(14.))
@@ -250,7 +250,7 @@ impl Component for VersionRow {
                     .background(colors::brand())
                     .child(
                         label()
-                            .text(t("oneclient.components.java_install_manager.suggested"))
+                            .text(t("solace.components.java_install_manager.suggested"))
                             .font_size(text_size(10.))
                             .font_weight(FontWeight::SEMI_BOLD)
                             .color(colors::on_brand()),
@@ -264,7 +264,7 @@ impl Component for VersionRow {
                 .small()
                 .disabled(true)
                 .child(Icon::new(IconType::Check).size(13.))
-                .text(t("oneclient.components.java_install_manager.installed"))
+                .text(t("solace.components.java_install_manager.installed"))
         } else {
             Button::new()
                 .primary()
@@ -275,7 +275,7 @@ impl Component for VersionRow {
                     }
                 })
                 .child(Icon::new(IconType::Download01).size(13.))
-                .text(t("oneclient.common.install"))
+                .text(t("solace.common.install"))
         };
 
         rect()

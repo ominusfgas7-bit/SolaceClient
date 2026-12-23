@@ -50,19 +50,19 @@ pub fn window_controls_with(foreground: Option<Color>, on_close: fn()) -> impl I
         .layer(Layer::OverlayLevel(15))
         .child(
             navbar_button(foreground)
-                .tooltip(t("oneclient.components.navbar.minimize"))
+                .tooltip(t("solace.components.navbar.minimize"))
                 .child(Icon::new(IconType::Minus))
                 .on_press(minimize),
         )
         .child(
             navbar_button(foreground)
-                .tooltip(t("oneclient.components.navbar.maximize"))
+                .tooltip(t("solace.components.navbar.maximize"))
                 .child(Icon::new(IconType::Maximize01).size(20.))
                 .on_press(maximize),
         )
         .child(
             navbar_button(foreground)
-                .tooltip(t("oneclient.common.close"))
+                .tooltip(t("solace.common.close"))
                 .child(Icon::new(IconType::X))
                 .on_press(close),
         )

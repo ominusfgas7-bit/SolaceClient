@@ -59,42 +59,42 @@ impl Component for OnboardingPreferences {
             // Short windows keep just the title so Style and Theme both fit before scrolling
             .child(if dense {
                 label()
-                    .text(t("oneclient.onboarding.preferences.title"))
+                    .text(t("solace.onboarding.preferences.title"))
                     .font_size(text_size(28.))
                     .font_weight(FontWeight::BOLD)
                     .color(colors::fg_primary())
                     .into_element()
             } else {
                 step_heading(
-                    t("oneclient.onboarding.preferences.title"),
-                    t("oneclient.onboarding.preferences.subtitle"),
+                    t("solace.onboarding.preferences.title"),
+                    t("solace.onboarding.preferences.subtitle"),
                 )
                 .into_element()
             })
             .child(section(
-                t("oneclient.onboarding.preferences.theme"),
+                t("solace.onboarding.preferences.theme"),
                 theme_mode_picker(&settings.theme, &dispatch),
             ))
             .child(section(
-                t("oneclient.onboarding.preferences.style"),
+                t("solace.onboarding.preferences.style"),
                 style_picker(&settings.theme, dense, false),
             ))
             .child(section(
-                t("oneclient.onboarding.preferences.motion"),
+                t("solace.onboarding.preferences.motion"),
                 rect()
                     .vertical()
                     .width(Size::fill())
                     .spacing(8.)
                     .child(settings_row(
                         IconType::Play,
-                        t("oneclient.onboarding.preferences.animations.title"),
-                        t("oneclient.onboarding.preferences.animations.description"),
+                        t("solace.onboarding.preferences.animations.title"),
+                        t("solace.onboarding.preferences.animations.description"),
                         toggle(animations_on),
                     ))
                     .child(settings_row(
                         IconType::Eye,
-                        t("oneclient.onboarding.preferences.parallax.title"),
-                        t("oneclient.onboarding.preferences.parallax.description"),
+                        t("solace.onboarding.preferences.parallax.title"),
+                        t("solace.onboarding.preferences.parallax.description"),
                         toggle(parallax_on),
                     )),
             ));

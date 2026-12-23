@@ -87,16 +87,16 @@ pub enum SettingsTab {
 impl SettingsTab {
     fn label(self) -> &'static str {
         match self {
-            Self::MinecraftSettings => t("oneclient.layout.settings.tab.minecraft"),
-            Self::Accounts => t("oneclient.layout.settings.tab.accounts"),
-            Self::LauncherSettings => t("oneclient.layout.settings.tab.launcher"),
+            Self::MinecraftSettings => t("solace.layout.settings.tab.minecraft"),
+            Self::Accounts => t("solace.layout.settings.tab.accounts"),
+            Self::LauncherSettings => t("solace.layout.settings.tab.launcher"),
             Self::Java => "Java",
-            Self::Storage => t("oneclient.layout.settings.tab.storage"),
-            Self::Appearance => t("oneclient.layout.settings.tab.appearance"),
-            Self::Apis => t("oneclient.layout.settings.tab.apis"),
-            Self::Language => t("oneclient.layout.settings.tab.language"),
-            Self::DeveloperOptions => t("oneclient.layout.settings.tab.developer"),
-            Self::Changelog => t("oneclient.layout.settings.tab.changelog"),
+            Self::Storage => t("solace.layout.settings.tab.storage"),
+            Self::Appearance => t("solace.layout.settings.tab.appearance"),
+            Self::Apis => t("solace.layout.settings.tab.apis"),
+            Self::Language => t("solace.layout.settings.tab.language"),
+            Self::DeveloperOptions => t("solace.layout.settings.tab.developer"),
+            Self::Changelog => t("solace.layout.settings.tab.changelog"),
         }
     }
 
@@ -139,7 +139,7 @@ struct SettingsGroup {
 fn groups() -> [SettingsGroup; 3] {
     [
         SettingsGroup {
-            label: t("oneclient.layout.settings.group.launcher"),
+            label: t("solace.layout.settings.group.launcher"),
             tabs: &[
                 SettingsTab::LauncherSettings,
                 SettingsTab::Java,
@@ -150,11 +150,11 @@ fn groups() -> [SettingsGroup; 3] {
             ],
         },
         SettingsGroup {
-            label: t("oneclient.layout.settings.group.game"),
+            label: t("solace.layout.settings.group.game"),
             tabs: &[SettingsTab::MinecraftSettings, SettingsTab::Accounts],
         },
         SettingsGroup {
-            label: t("oneclient.layout.settings.group.about"),
+            label: t("solace.layout.settings.group.about"),
             tabs: &[SettingsTab::DeveloperOptions, SettingsTab::Changelog],
         },
     ]
@@ -293,7 +293,7 @@ fn search_width_for(header_width: f32) -> f32 {
 fn search_box(search: State<String>, width: f32) -> impl IntoElement {
     TextInput::new(search)
         .search()
-        .placeholder(t("oneclient.layout.settings.search.placeholder"))
+        .placeholder(t("solace.layout.settings.search.placeholder"))
         .width(Size::px(width))
         .clearable()
         .leading(
@@ -341,7 +341,7 @@ fn search_results(query: &SearchQuery, mut search: State<String>) -> Vec<Element
                 .background(colors::page_elevated())
                 .child(
                     label()
-                        .text(t("oneclient.layout.settings.search.empty"))
+                        .text(t("solace.layout.settings.search.empty"))
                         .font_size(text_size(12.))
                         .color(colors::fg_secondary()),
                 )
@@ -355,7 +355,7 @@ fn search_results(query: &SearchQuery, mut search: State<String>) -> Vec<Element
             .padding(Gaps::new(16., 0., 8., 2.))
             .child(
                 label()
-                    .text(t("oneclient.layout.settings.search.results"))
+                    .text(t("solace.layout.settings.search.results"))
                     .font_size(text_size(11.))
                     .font_weight(FontWeight::MEDIUM)
                     .color(colors::fg_secondary()),
@@ -504,7 +504,7 @@ impl Component for SidebarInfo {
     fn render(&self) -> impl IntoElement {
         let dispatch = use_dispatch();
         let tooltip = use_tooltip_anchor(
-            Some(t("oneclient.layout.settings.info.copy_tooltip").into()),
+            Some(t("solace.layout.settings.info.copy_tooltip").into()),
             TooltipPlacement::Top,
         );
 
@@ -512,7 +512,7 @@ impl Component for SidebarInfo {
             Cow::Borrowed(solace_common::constants::LAUNCHER_LABEL),
             Cow::Owned(self.kernel_version.clone()),
             Cow::Owned(self.cpu_kind.clone()),
-            Cow::Owned(tf("oneclient.layout.settings.info.ram", &[&self.ram_mb])),
+            Cow::Owned(tf("solace.layout.settings.info.ram", &[&self.ram_mb])),
         ];
 
         let text = items
@@ -525,15 +525,15 @@ impl Component for SidebarInfo {
             if let Err(err) = Clipboard::set(text.clone()) {
                 tracing::warn!("clipboard copy failed: {err:?}");
                 dispatch
-                    .notify(t("oneclient.layout.settings.info.copy_failed.title"))
-                    .body(t("oneclient.layout.settings.info.copy_failed.body"))
+                    .notify(t("solace.layout.settings.info.copy_failed.title"))
+                    .body(t("solace.layout.settings.info.copy_failed.body"))
                     .error()
                     .toast_only()
                     .send();
             } else {
                 dispatch
-                    .notify(t("oneclient.layout.settings.info.copied.title"))
-                    .body(t("oneclient.layout.settings.info.copied.body"))
+                    .notify(t("solace.layout.settings.info.copied.title"))
+                    .body(t("solace.layout.settings.info.copied.body"))
                     .info()
                     .icon(IconType::ClipboardCheck)
                     .toast_only()

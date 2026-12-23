@@ -4,11 +4,11 @@ One small Node.js server that gives Solace Client everything it fetches online:
 
 | Path | What it is |
 | --- | --- |
-| `/oneclient/tos.json` | Terms and privacy text (built from `content/*.md`) |
+| `/solace/tos.json` | Terms and privacy text (built from `content/*.md`) |
 | `/legal/terms`, `/legal/privacy` | Same text as readable web pages |
-| `/oneclient/bundles/{stable,nightly}/metadata.json` | Bundle catalog (empty for now) |
-| `/oneclient/versions/metadata.json` | Minecraft versions shown in the picker |
-| `/oneclient/bad-mods.json`, `bad-modpacks.json`, `improvements.json` | Warning lists (empty for now) |
+| `/solace/bundles/{stable,nightly}/metadata.json` | Bundle catalog (empty for now) |
+| `/solace/versions/metadata.json` | Minecraft versions shown in the picker |
+| `/solace/bad-mods.json`, `bad-modpacks.json`, `improvements.json` | Warning lists (empty for now) |
 | `/status/index.json` | Service status the app shows |
 | `/translations/v1/manifest.json` | Community translations (none yet) |
 | `/health` | Returns `ok` |
@@ -39,12 +39,12 @@ Then `https://solace.auracloud.dpdns.org/health` should print `ok`.
 - **Terms and privacy:** edit `content/terms.md` and `content/privacy.md`, then bump `termsVersion` / `privacyVersion` in `site.json` so users must accept again. The server rebuilds on its own within a few seconds. The console warns you if you changed the text but forgot to bump the version.
 - **Contact address:** set `contact` in `site.json`. It is a placeholder right now.
 - **Status:** edit `public/status/index.json`. Set `aggregate_state` to `operational`, or anything else (for example `downtime`) to show the "services are having issues" message.
-- **Minecraft versions:** edit `public/oneclient/versions/metadata.json`. A cluster `major_version: 21` with an entry `minor_version: 4` means 1.21.4.
-- **Bundles:** a bundle is a Modrinth-style `.mrpack` file. Put it under `public/oneclient/bundles/stable/` and list it in `bundles/stable/metadata.json` like this, where `sha1` is the file's SHA-1:
+- **Minecraft versions:** edit `public/solace/versions/metadata.json`. A cluster `major_version: 21` with an entry `minor_version: 4` means 1.21.4.
+- **Bundles:** a bundle is a Modrinth-style `.mrpack` file. Put it under `public/solace/bundles/stable/` and list it in `bundles/stable/metadata.json` like this, where `sha1` is the file's SHA-1:
 
 ```json
 { "versions": { "1.21.4": { "fabric": [
-  { "path": "/oneclient/bundles/stable/my-bundle.mrpack", "sha1": "..." }
+  { "path": "/solace/bundles/stable/my-bundle.mrpack", "sha1": "..." }
 ] } } }
 ```
 

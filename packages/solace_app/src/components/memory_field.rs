@@ -19,7 +19,7 @@ pub fn memory_field(
             .ok()
             .filter(|mb| presets.contains(mb))
             .map(format_memory_gb)
-            .unwrap_or_else(|| t("oneclient.components.memory_field.custom").to_string()),
+            .unwrap_or_else(|| t("solace.components.memory_field.custom").to_string()),
     };
 
     let mut options: Vec<String> = vec![unset_label.to_string()];

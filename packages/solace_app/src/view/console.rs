@@ -44,7 +44,7 @@ pub fn open_log_console() {
 
 fn window_config() -> WindowConfig {
     WindowConfig::new_app(LogConsoleApp)
-        .with_title(t("oneclient.console.window_title"))
+        .with_title(t("solace.console.window_title"))
         .with_renderer(crate::platform::renderer())
         .with_app_id(crate::constants::WINDOW_APP_ID)
         .with_icon(LaunchConfig::window_icon(include_bytes!(
@@ -122,11 +122,11 @@ impl Severity {
 
     fn label(self) -> &'static str {
         match self {
-            Self::All => t("oneclient.console.severity.all"),
-            Self::Debug => t("oneclient.console.severity.debug"),
-            Self::Info => t("oneclient.console.severity.info"),
-            Self::Warn => t("oneclient.console.severity.warn"),
-            Self::Error => t("oneclient.console.severity.error"),
+            Self::All => t("solace.console.severity.all"),
+            Self::Debug => t("solace.console.severity.debug"),
+            Self::Info => t("solace.console.severity.info"),
+            Self::Warn => t("solace.console.severity.warn"),
+            Self::Error => t("solace.console.severity.error"),
         }
     }
 }
@@ -197,7 +197,7 @@ impl Component for LogConsole {
                 }
             })
             .child(
-                LogViewer::new(t("oneclient.console.launcher_logs"), lines.clone())
+                LogViewer::new(t("solace.console.launcher_logs"), lines.clone())
                     .streaming(true)
                     .header(
                         rect()
@@ -239,7 +239,7 @@ fn view_row(
                 TextInput::new(search)
                     .search()
                     .clearable()
-                    .placeholder(t("oneclient.console.filter_placeholder"))
+                    .placeholder(t("solace.console.filter_placeholder"))
                     .leading(
                         Icon::new(IconType::SearchMd)
                             .size(15.)
@@ -250,7 +250,7 @@ fn view_row(
         )
         .child(
             label()
-                .text(tf("oneclient.console.line_count", &[&shown]))
+                .text(tf("solace.console.line_count", &[&shown]))
                 .font_size(text_size(11.))
                 .max_lines(1)
                 .color(colors::fg_secondary()),
@@ -276,7 +276,7 @@ fn view_row(
                 .secondary()
                 .on_press(move |_| entries.write().clear())
                 .child(Icon::new(IconType::Trash01).size(15.))
-                .text(t("oneclient.common.clear")),
+                .text(t("solace.common.clear")),
         )
         .into_element()
 }
@@ -298,25 +298,25 @@ fn filter_row(directives: State<String>, mut error: State<Option<String>>) -> im
         .padding(Gaps::new_symmetric(10., 14.))
         .child(
             label()
-                .text(t("oneclient.console.capture"))
+                .text(t("solace.console.capture"))
                 .font_size(text_size(11.))
                 .max_lines(1)
                 .color(colors::fg_secondary()),
         )
         .child(rect().width(Size::flex(1.0)).child(
-            TextInput::new(directives).placeholder(t("oneclient.console.directives_placeholder")),
+            TextInput::new(directives).placeholder(t("solace.console.directives_placeholder")),
         ))
         .child(
             Button::new()
                 .secondary()
                 .on_press(move |_| reset.set(logger::default_directives()))
-                .text(t("oneclient.console.defaults")),
+                .text(t("solace.console.defaults")),
         )
         .child(
             Button::new()
                 .primary()
                 .on_press(apply)
-                .text(t("oneclient.common.apply")),
+                .text(t("solace.common.apply")),
         );
 
     rect()

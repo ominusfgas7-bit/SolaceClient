@@ -70,11 +70,11 @@ struct SharedPackageDeleteDialog {
 impl Component for SharedPackageDeleteDialog {
     fn render(&self) -> impl IntoElement {
         let title = tf(
-            "oneclient.components.package_delete_dialog.title",
+            "solace.components.package_delete_dialog.title",
             &[&self.name],
         );
         let body = tf(
-            "oneclient.components.package_delete_dialog.body",
+            "solace.components.package_delete_dialog.body",
             &[&self.clusters],
         );
         let close = self.on_cancel.clone();
@@ -131,14 +131,14 @@ impl Component for SharedPackageDeleteDialog {
                                     Button::new()
                                         .secondary()
                                         .on_press(move |_| cancel.call(()))
-                                        .text(t("oneclient.common.cancel")),
+                                        .text(t("solace.common.cancel")),
                                 )
                                 .child(
                                     Button::new()
                                         .danger()
                                         .on_press(move |_| confirm.call(()))
                                         .child(Icon::new(IconType::Trash01).size(14.))
-                                        .text(t("oneclient.common.delete")),
+                                        .text(t("solace.common.delete")),
                                 ),
                         ),
                 ),

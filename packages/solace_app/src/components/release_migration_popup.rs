@@ -51,9 +51,9 @@ impl PackageTab {
 
     fn label(self) -> &'static str {
         match self {
-            Self::Mods => t("oneclient.components.release_migration.tab.mods"),
-            Self::ResourcePacks => t("oneclient.components.release_migration.tab.resource_packs"),
-            Self::Shaders => t("oneclient.components.release_migration.tab.shaders"),
+            Self::Mods => t("solace.components.release_migration.tab.mods"),
+            Self::ResourcePacks => t("solace.components.release_migration.tab.resource_packs"),
+            Self::Shaders => t("solace.components.release_migration.tab.shaders"),
         }
     }
 
@@ -272,7 +272,7 @@ fn art_panel(
         });
     }
     if let Some(java) = prompt.java_major() {
-        runtime.push(tf("oneclient.components.release_migration.java", &[&java]));
+        runtime.push(tf("solace.components.release_migration.java", &[&java]));
     }
 
     rect()
@@ -368,7 +368,7 @@ fn summary_card(
                         })
                         .count();
                 tf(
-                    "oneclient.components.release_migration.selected_of",
+                    "solace.components.release_migration.selected_of",
                     &[&selected, &total],
                 )
             },
@@ -394,7 +394,7 @@ fn summary_card(
                 .background(colors::on_media().with_a(26)),
         )
         .child(summary_row(
-            t("oneclient.components.release_migration.wont_migrate"),
+            t("solace.components.release_migration.wont_migrate"),
             wont,
             colors::on_art_secondary(),
         ))
@@ -443,7 +443,7 @@ fn content_panel(
         .zip(prompt.target())
         .map(|(source, target)| {
             tf(
-                "oneclient.components.release_migration.subtitle",
+                "solace.components.release_migration.subtitle",
                 &[&cluster_title(target), &cluster_title(source)],
             )
         })
@@ -469,7 +469,7 @@ fn content_panel(
                         .cross_align(Alignment::Center)
                         .child(
                             label()
-                                .text(t("oneclient.components.release_migration.title"))
+                                .text(t("solace.components.release_migration.title"))
                                 .font_size(text_size(21.))
                                 .font_weight(FontWeight::SEMI_BOLD)
                                 .width(Size::flex(1.))
@@ -531,11 +531,11 @@ fn direction_toggle(prompt: &ReleaseMigrationPrompt, dispatch: &crate::Actions) 
     for (direction, key) in [
         (
             MigrationDirection::Into,
-            "oneclient.components.release_migration.direction.into",
+            "solace.components.release_migration.direction.into",
         ),
         (
             MigrationDirection::From,
-            "oneclient.components.release_migration.direction.from",
+            "solace.components.release_migration.direction.from",
         ),
     ] {
         let dispatch = dispatch.clone();
@@ -647,9 +647,9 @@ fn tab_row(
                 .child(
                     label()
                         .text(if any_selected {
-                            t("oneclient.components.release_migration.clear_all")
+                            t("solace.components.release_migration.clear_all")
                         } else {
-                            t("oneclient.components.release_migration.select_all")
+                            t("solace.components.release_migration.select_all")
                         })
                         .font_size(text_size(13.))
                         .font_weight(FontWeight::SEMI_BOLD)
@@ -712,10 +712,10 @@ fn package_list(
 
     let message = match (prompt.plan(), plan) {
         (Some(ReleasePlanState::Loading) | None, _) => {
-            Some(t("oneclient.components.release_migration.checking").to_string())
+            Some(t("solace.components.release_migration.checking").to_string())
         }
         (Some(ReleasePlanState::Failed), _) => {
-            Some(t("oneclient.components.release_migration.failed").to_string())
+            Some(t("solace.components.release_migration.failed").to_string())
         }
         _ => None,
     };
@@ -749,12 +749,12 @@ fn package_list(
     if rows.is_empty() && skipped.is_empty() && dependencies.is_empty() {
         let message = if plan.packages.is_empty() && plan.dependencies.is_empty() {
             tf(
-                "oneclient.components.release_migration.nothing_compatible",
+                "solace.components.release_migration.nothing_compatible",
                 &[&source_title, &target_version],
             )
         } else {
             tf(
-                "oneclient.components.release_migration.nothing_in_tab",
+                "solace.components.release_migration.nothing_in_tab",
                 &[&target_version],
             )
         };
@@ -799,10 +799,10 @@ fn package_list(
         scroll = scroll.child(section_header(
             IconType::Link03,
             tf(
-                "oneclient.components.release_migration.dependencies.title",
+                "solace.components.release_migration.dependencies.title",
                 &[&dependencies.len()],
             ),
-            Some(t("oneclient.components.release_migration.dependencies.subtitle").to_string()),
+            Some(t("solace.components.release_migration.dependencies.subtitle").to_string()),
             open,
             deps_open,
             has_content,
@@ -845,7 +845,7 @@ fn package_list(
                         version_name: dependency.version_name(),
                         size: dependency.size(),
                         required_by: tf(
-                            "oneclient.components.release_migration.required_by",
+                            "solace.components.release_migration.required_by",
                             &[&required_by.join(", ")],
                         ),
                         needed: dependency.is_needed_by(&selected_hashes),
@@ -869,7 +869,7 @@ fn package_list(
         scroll = scroll.child(section_header(
             IconType::AlertCircle,
             tf(
-                "oneclient.components.release_migration.wont_migrate_count",
+                "solace.components.release_migration.wont_migrate_count",
                 &[&skipped.len()],
             ),
             most_common_reason(&skipped).map(|reason| reason_text(reason, mc_version)),
@@ -883,7 +883,7 @@ fn package_list(
                 scroll = scroll.child(
                     label()
                         .text(tf(
-                            "oneclient.components.release_migration.waitlist",
+                            "solace.components.release_migration.waitlist",
                             &[mc_version, &WAITLIST_DAYS],
                         ))
                         .font_size(text_size(12.))
@@ -954,14 +954,14 @@ fn build_label(prompt: &ReleaseMigrationPrompt) -> String {
 fn reason_text(reason: SkipReason, mc_version: &str) -> String {
     match reason {
         SkipReason::NoCompatibleVersion => tf(
-            "oneclient.components.release_migration.reason.no_build",
+            "solace.components.release_migration.reason.no_build",
             &[&mc_version],
         ),
         SkipReason::ProviderUnavailable => {
-            t("oneclient.components.release_migration.reason.provider_unavailable").to_string()
+            t("solace.components.release_migration.reason.provider_unavailable").to_string()
         }
         SkipReason::MissingDependency => {
-            t("oneclient.components.release_migration.reason.missing_dependency").to_string()
+            t("solace.components.release_migration.reason.missing_dependency").to_string()
         }
     }
 }
@@ -1127,7 +1127,7 @@ fn provider_label(provider: ProviderId) -> &'static str {
     match provider {
         ProviderId::Modrinth => "Modrinth",
         ProviderId::CurseForge => "CurseForge",
-        ProviderId::Local => t("oneclient.components.release_migration.provider.local"),
+        ProviderId::Local => t("solace.components.release_migration.provider.local"),
     }
 }
 
@@ -1246,7 +1246,7 @@ fn footer(
     let count = chosen.len();
 
     let summary = tf(
-        "oneclient.components.release_migration.summary",
+        "solace.components.release_migration.summary",
         &[&count, &total, &format_size(bytes)],
     );
 
@@ -1259,12 +1259,12 @@ fn footer(
             dispatch.migrate_release_packages(chosen.clone(), *copy_configs.peek());
         })
         .text(tf(
-            "oneclient.components.release_migration.copy_into",
+            "solace.components.release_migration.copy_into",
             &[&target_name],
         ));
     if let Some(running) = running {
         migrate = migrate.tooltip(tf(
-            "oneclient.components.release_migration.close_target",
+            "solace.components.release_migration.close_target",
             &[&running],
         ));
     }
@@ -1288,14 +1288,14 @@ fn footer(
         .maybe_child(prompt.can_copy_configs().then(|| {
             checkbox_labeled(
                 copy_configs,
-                t("oneclient.components.release_migration.copy_configs"),
+                t("solace.components.release_migration.copy_configs"),
             )
         }))
         .child(
             Button::new()
                 .ghost()
                 .on_press(move |_| dismiss.dismiss_release_migration())
-                .text(t("oneclient.components.release_migration.not_now")),
+                .text(t("solace.components.release_migration.not_now")),
         )
         .child(migrate)
 }
@@ -1405,7 +1405,7 @@ impl Component for MigrationRow {
                                 format!("{provider} · {}", self.package.version_name)
                             } else {
                                 tf(
-                                    "oneclient.components.release_migration.disabled",
+                                    "solace.components.release_migration.disabled",
                                     &[&provider, &self.package.version_name],
                                 )
                             })

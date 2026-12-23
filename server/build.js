@@ -1,5 +1,5 @@
 'use strict';
-// Builds public/oneclient/tos.json and the HTML legal pages from
+// Builds public/solace/tos.json and the HTML legal pages from
 // content/terms.md, content/privacy.md and site.json.
 const fs = require('fs');
 const path = require('path');
@@ -102,9 +102,9 @@ function build(log = console.log) {
     terms_url: `${site.publicUrl}/legal/terms`,
     privacy_url: `${site.publicUrl}/legal/privacy`,
   };
-  fs.mkdirSync(path.join(ROOT, 'public/oneclient'), { recursive: true });
+  fs.mkdirSync(path.join(ROOT, 'public/solace'), { recursive: true });
   fs.mkdirSync(path.join(ROOT, 'public/legal'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'public/oneclient/tos.json'), JSON.stringify(tos, null, 2));
+  fs.writeFileSync(path.join(ROOT, 'public/solace/tos.json'), JSON.stringify(tos, null, 2));
   fs.writeFileSync(path.join(ROOT, 'public/legal/terms.html'), page('Terms of Service', markdownToHtml(terms), site));
   fs.writeFileSync(path.join(ROOT, 'public/legal/privacy.html'), page('Privacy Policy', markdownToHtml(privacy), site));
 

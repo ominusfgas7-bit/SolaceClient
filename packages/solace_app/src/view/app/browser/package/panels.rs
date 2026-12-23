@@ -21,7 +21,7 @@ pub(super) fn loading_body() -> impl IntoElement {
         .padding(Gaps::new_all(32.))
         .child(
             label()
-                .text(t("oneclient.browser.package.loading"))
+                .text(t("solace.browser.package.loading"))
                 .font_size(text_size(14.))
                 .color(colors::fg_secondary()),
         )
@@ -31,11 +31,11 @@ pub(super) fn loading_body() -> impl IntoElement {
 pub(super) fn tabs(active_tab: State<usize>, has_gallery: bool) -> impl IntoElement {
     let mut control = SegmentedControl::new(active_tab)
         .height(36.)
-        .segment(Segment::new(0usize).label(t("oneclient.browser.package.tab.about")))
-        .segment(Segment::new(1usize).label(t("oneclient.browser.package.tab.versions")));
+        .segment(Segment::new(0usize).label(t("solace.browser.package.tab.about")))
+        .segment(Segment::new(1usize).label(t("solace.browser.package.tab.versions")));
     if has_gallery {
         control =
-            control.segment(Segment::new(2usize).label(t("oneclient.browser.package.tab.gallery")));
+            control.segment(Segment::new(2usize).label(t("solace.browser.package.tab.gallery")));
     }
     control
 }
@@ -46,7 +46,7 @@ pub(super) fn about_panel(project: &ProjectDetail) -> impl IntoElement {
         PackageBody::Url(url) => normalize_markdown(&format!(
             "{}\n\n[{}]({})",
             project.summary,
-            t("oneclient.browser.package.view_online"),
+            t("solace.browser.package.view_online"),
             escape_link_destination(url)
         )),
     };
@@ -127,7 +127,7 @@ pub(super) fn versions_panel(
             .padding(Gaps::new_all(32.))
             .child(
                 label()
-                    .text(t("oneclient.browser.package.versions.none"))
+                    .text(t("solace.browser.package.versions.none"))
                     .font_size(text_size(13.))
                     .color(colors::fg_secondary()),
             )
@@ -213,7 +213,7 @@ fn version_pager(current: usize, total_pages: usize, page: State<usize>) -> impl
         .child(
             label()
                 .text(tf(
-                    "oneclient.browser.package.versions.page",
+                    "solace.browser.package.versions.page",
                     &[&(current + 1), &total_pages],
                 ))
                 .font_size(text_size(12.))
@@ -246,7 +246,7 @@ fn version_row(
     chips.extend(v.game_versions.iter().cloned());
     let stats = {
         let mut parts = vec![tf(
-            "oneclient.browser.package.versions.downloads",
+            "solace.browser.package.versions.downloads",
             &[&abbreviate_number(v.downloads)],
         )];
         if v.file_size > 0 {
@@ -293,7 +293,7 @@ fn version_row(
                     el.child(
                         label()
                             .text(tf(
-                                "oneclient.browser.package.versions.requires",
+                                "solace.browser.package.versions.requires",
                                 &[&requires.join(", ")],
                             ))
                             .font_size(text_size(11.))
@@ -354,9 +354,9 @@ fn version_button(
 ) -> impl IntoElement {
     let Some(installed) = installed else {
         let text = if installer.add_to_cluster {
-            t("oneclient.common.add")
+            t("solace.common.add")
         } else {
-            t("oneclient.common.install")
+            t("solace.common.install")
         };
         return Button::new()
             .secondary()
@@ -377,7 +377,7 @@ fn version_button(
             .secondary()
             .small()
             .enabled(false)
-            .text(t("oneclient.common.install"));
+            .text(t("solace.common.install"));
     };
 
     Button::new()
@@ -385,7 +385,7 @@ fn version_button(
         .small()
         .enabled(!busy)
         .on_press(move |_| on_remove.call((version_name.clone(), hash.clone())))
-        .text(t("oneclient.common.remove"))
+        .text(t("solace.common.remove"))
 }
 
 fn release_badge(release_type: ReleaseType) -> impl IntoElement {

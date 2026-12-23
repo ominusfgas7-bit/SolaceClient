@@ -195,9 +195,9 @@ impl Component for OutfitSwitcher {
             !data.busy && loaded && !outfits.is_empty() && (active.is_none() || outfits.len() > 1);
         let text = match active {
             Some(outfit) => outfit.name.clone(),
-            None if !loaded => t("oneclient.wardrobe.preview.outfits_loading").into(),
-            None if outfits.is_empty() => t("oneclient.wardrobe.preview.no_outfits").into(),
-            None => t("oneclient.wardrobe.preview.no_outfit_selected").into(),
+            None if !loaded => t("solace.wardrobe.preview.outfits_loading").into(),
+            None if outfits.is_empty() => t("solace.wardrobe.preview.no_outfits").into(),
+            None => t("solace.wardrobe.preview.no_outfit_selected").into(),
         };
         let account = data.account;
 
@@ -238,7 +238,7 @@ impl Component for OutfitSwitcher {
                 Button::new()
                     .secondary()
                     .icon()
-                    .tooltip(t("oneclient.wardrobe.preview.previous_outfit"))
+                    .tooltip(t("solace.wardrobe.preview.previous_outfit"))
                     .enabled(can_cycle)
                     .on_press(move |_| previous.call(()))
                     .child(Icon::new(IconType::ArrowLeft).size(14.)),
@@ -270,7 +270,7 @@ impl Component for OutfitSwitcher {
                 Button::new()
                     .secondary()
                     .icon()
-                    .tooltip(t("oneclient.wardrobe.preview.next_outfit"))
+                    .tooltip(t("solace.wardrobe.preview.next_outfit"))
                     .enabled(can_cycle)
                     .on_press(move |_| next.call(()))
                     .child(Icon::new(IconType::ArrowRight).size(14.)),
@@ -279,7 +279,7 @@ impl Component for OutfitSwitcher {
                 Button::new()
                     .secondary()
                     .icon()
-                    .tooltip(t("oneclient.wardrobe.preview.new_outfit"))
+                    .tooltip(t("solace.wardrobe.preview.new_outfit"))
                     .enabled(!data.busy && loaded)
                     .on_press(move |_| create.call(()))
                     .child(Icon::new(IconType::Plus).size(14.)),
@@ -308,22 +308,22 @@ impl Component for PreviewPanel {
             Some(Selection::MojangCape(id)) => data.mojang_cape(id).map(|cape| {
                 (
                     cape.alias.clone(),
-                    t("oneclient.wardrobe.minecraft_cape").to_string(),
+                    t("solace.wardrobe.minecraft_cape").to_string(),
                 )
             }),
             Some(Selection::Outfit(id)) => data.outfit(*id).map(|outfit| {
                 (
                     outfit.name.clone(),
-                    t("oneclient.wardrobe.preview.outfit").to_string(),
+                    t("solace.wardrobe.preview.outfit").to_string(),
                 )
             }),
             Some(Selection::Skin(id)) => data.skin(*id).map(|skin| {
                 (
                     skin.name.clone(),
                     if skin.model == SkinModel::Slim {
-                        t("oneclient.wardrobe.preview.slim_skin").to_string()
+                        t("solace.wardrobe.preview.slim_skin").to_string()
                     } else {
-                        t("oneclient.wardrobe.preview.classic_skin").to_string()
+                        t("solace.wardrobe.preview.classic_skin").to_string()
                     },
                 )
             }),
@@ -383,7 +383,7 @@ impl Component for PreviewPanel {
                     .border(border_all_color(1., colors::component_border()))
                     .child(
                         label()
-                            .text(t("oneclient.wardrobe.preview.variants"))
+                            .text(t("solace.wardrobe.preview.variants"))
                             .font_size(text_size(12.))
                             .color(colors::fg_secondary()),
                     )
@@ -409,9 +409,9 @@ impl Component for PreviewPanel {
                                 .size(14.),
                             )
                             .text(if worn {
-                                t("oneclient.wardrobe.action.unequip")
+                                t("solace.wardrobe.action.unequip")
                             } else {
-                                t("oneclient.wardrobe.action.equip")
+                                t("solace.wardrobe.action.equip")
                             }),
                     )
                     .into_element()
@@ -447,7 +447,7 @@ impl Component for PreviewPanel {
                     .border(border_all_color(1., colors::component_border()))
                     .child(
                         label()
-                            .text(t("oneclient.wardrobe.preview.particle_color"))
+                            .text(t("solace.wardrobe.preview.particle_color"))
                             .width(Size::flex(1.))
                             .font_size(text_size(12.))
                             .color(colors::fg_secondary()),
@@ -458,7 +458,7 @@ impl Component for PreviewPanel {
                             .small()
                             .enabled(!data.busy)
                             .on_press(move |_| set(None))
-                            .text(t("oneclient.common.reset"))
+                            .text(t("solace.common.reset"))
                     }))
                     .child(
                         ColorPicker::new(shown, |_| {}).on_close(move |picked: Color| {
@@ -688,7 +688,7 @@ impl Component for ColorEditor {
             let text = self.error.clone();
             return panel
                 .child(note(text.unwrap_or_else(|| {
-                    t("oneclient.wardrobe.colors.loading").into()
+                    t("solace.wardrobe.colors.loading").into()
                 })))
                 .into_element();
         };
@@ -773,7 +773,7 @@ impl Component for ColorEditor {
                     .content(Content::Flex)
                     .cross_align(Alignment::Center)
                     .spacing(8.)
-                    .child(note(t("oneclient.wardrobe.colors.title").into()).width(Size::flex(1.)))
+                    .child(note(t("solace.wardrobe.colors.title").into()).width(Size::flex(1.)))
                     // Hiding an aura's palette would hide its particle color too
                     .maybe_child((has_saved && !self.aura).then(|| {
                         Button::new()
@@ -782,9 +782,9 @@ impl Component for ColorEditor {
                             .enabled(!self.busy)
                             .on_press(move |_| toggle.call(ColorEdit::Active(!active)))
                             .text(if active {
-                                t("oneclient.wardrobe.colors.use_original")
+                                t("solace.wardrobe.colors.use_original")
                             } else {
-                                t("oneclient.wardrobe.colors.use_custom")
+                                t("solace.wardrobe.colors.use_custom")
                             })
                     }))
                     .maybe_child(has_saved.then(|| {
@@ -793,7 +793,7 @@ impl Component for ColorEditor {
                             .small()
                             .enabled(!self.busy)
                             .on_press(move |_| reset.call(ColorEdit::Reset))
-                            .text(t("oneclient.common.reset"))
+                            .text(t("solace.common.reset"))
                     })),
             )
             .child(
@@ -878,7 +878,7 @@ impl Component for CartPane {
         let status = shared.status.read().clone();
 
         let body = if items.is_empty() {
-            centered(t("oneclient.wardrobe.cart.empty"))
+            centered(t("solace.wardrobe.cart.empty"))
         } else {
             let priced = items
                 .iter()
@@ -926,7 +926,7 @@ impl Component for CartPane {
                         .children(rows),
                 )
                 .child(totals_row(
-                    t("oneclient.wardrobe.cart.subtotal"),
+                    t("solace.wardrobe.cart.subtotal"),
                     if priced {
                         money(subtotal)
                     } else {
@@ -937,18 +937,18 @@ impl Component for CartPane {
                 ))
                 .maybe_child((discount > 0.).then(|| {
                     totals_row(
-                        t("oneclient.wardrobe.cart.discounts"),
+                        t("solace.wardrobe.cart.discounts"),
                         format!("-{}", money(discount)),
                         colors::success(),
                         false,
                     )
                 }))
                 .child(totals_row(
-                    t("oneclient.wardrobe.cart.total"),
+                    t("solace.wardrobe.cart.total"),
                     if !priced {
                         "—".into()
                     } else if total <= 0. {
-                        t("oneclient.wardrobe.price.free").into()
+                        t("solace.wardrobe.price.free").into()
                     } else {
                         money(total)
                     },
@@ -964,9 +964,9 @@ impl Component for CartPane {
                         .on_press(move |_| checkout.call(()))
                         .child(Icon::new(IconType::LinkExternal01).size(14.))
                         .text(if count == 1 {
-                            tf("oneclient.wardrobe.cart.checkout.one", &[&count])
+                            tf("solace.wardrobe.cart.checkout.one", &[&count])
                         } else {
-                            tf("oneclient.wardrobe.cart.checkout.other", &[&count])
+                            tf("solace.wardrobe.cart.checkout.other", &[&count])
                         }),
                 )
                 .into_element()
@@ -987,7 +987,7 @@ impl Component for CartPane {
                     .cross_align(Alignment::Center)
                     .child(
                         label()
-                            .text(t("oneclient.wardrobe.cart.title"))
+                            .text(t("solace.wardrobe.cart.title"))
                             .width(Size::flex(1.0))
                             .font_size(text_size(16.))
                             .font_weight(FontWeight::MEDIUM)
@@ -997,7 +997,7 @@ impl Component for CartPane {
                         Button::new()
                             .secondary()
                             .icon()
-                            .tooltip(t("oneclient.common.close"))
+                            .tooltip(t("solace.common.close"))
                             .on_press(move |_| close.call(()))
                             .child(Icon::new(IconType::XClose).size(14.)),
                     ),
@@ -1111,7 +1111,7 @@ impl Component for CartRow {
                     .maybe_child(item.discounted().then(|| {
                         label()
                             .text(tf(
-                                "oneclient.wardrobe.badge.save",
+                                "solace.wardrobe.badge.save",
                                 &[&item.discount_percent.unwrap_or(0)],
                             ))
                             .font_size(text_size(12.))
@@ -1121,7 +1121,7 @@ impl Component for CartRow {
                         Button::new()
                             .ghost()
                             .icon()
-                            .tooltip(t("oneclient.common.remove"))
+                            .tooltip(t("solace.common.remove"))
                             .on_press(move |_| remove.call(()))
                             .child(Icon::new(IconType::Trash01).size(14.)),
                     ),
@@ -1145,7 +1145,7 @@ impl Component for StoreDetailPanel {
             return panel_box()
                 .width(Size::fill())
                 .height(Size::fill())
-                .child(centered(t("oneclient.wardrobe.preview.select_prompt")))
+                .child(centered(t("solace.wardrobe.preview.select_prompt")))
                 .into_element();
         };
         let variant = data.shop_variant(&item);
@@ -1155,9 +1155,9 @@ impl Component for StoreDetailPanel {
         let mut picks = shared.store_picks;
 
         let badge = if owned {
-            Some((t("oneclient.wardrobe.badge.owned"), colors::success()))
+            Some((t("solace.wardrobe.badge.owned"), colors::success()))
         } else if is_new(&item.created_at) {
-            Some((t("oneclient.wardrobe.badge.new"), colors::brand()))
+            Some((t("solace.wardrobe.badge.new"), colors::brand()))
         } else {
             None
         };
@@ -1312,7 +1312,7 @@ impl Component for StoreDetailPanel {
                     .maybe_child(status_text(&status))
                     .child(if owned {
                         label()
-                            .text(t("oneclient.wardrobe.preview.already_owned"))
+                            .text(t("solace.wardrobe.preview.already_owned"))
                             .font_size(text_size(12.))
                             .color(colors::fg_secondary())
                             .into_element()
@@ -1329,9 +1329,9 @@ impl Component for StoreDetailPanel {
                                         (!in_cart).then(|| Icon::new(IconType::Plus).size(14.)),
                                     )
                                     .text(if in_cart {
-                                        t("oneclient.wardrobe.action.in_cart")
+                                        t("solace.wardrobe.action.in_cart")
                                     } else {
-                                        t("oneclient.wardrobe.action.add_to_cart")
+                                        t("solace.wardrobe.action.add_to_cart")
                                     }),
                             )
                             .child(
@@ -1340,7 +1340,7 @@ impl Component for StoreDetailPanel {
                                     .enabled(!data.busy && data.plus.is_some())
                                     .on_press(move |_| buy.call(()))
                                     .child(Icon::new(IconType::LinkExternal01).size(14.))
-                                    .text(t("oneclient.wardrobe.action.buy_now")),
+                                    .text(t("solace.wardrobe.action.buy_now")),
                             )
                             .into_element()
                     }),
@@ -1373,7 +1373,7 @@ impl Component for BundleDetailPanel {
                 products: vec![product],
             }),
             None => {
-                let message = tf("oneclient.wardrobe.not_purchasable", &[&bundle.name]);
+                let message = tf("solace.wardrobe.not_purchasable", &[&bundle.name]);
                 EventHandler::new(move |()| status_state.set(Some(message.clone())))
             }
         };
@@ -1398,7 +1398,7 @@ impl Component for BundleDetailPanel {
             )
             .child(
                 label()
-                    .text(t("oneclient.wardrobe.preview.bundle"))
+                    .text(t("solace.wardrobe.preview.bundle"))
                     .font_size(text_size(12.))
                     .color(colors::fg_secondary()),
             )
@@ -1437,7 +1437,7 @@ impl Component for BundleDetailPanel {
                     .enabled(!self.data.busy)
                     .on_press(move |_| buy.call(()))
                     .child(Icon::new(IconType::LinkExternal01).size(14.))
-                    .text(t("oneclient.wardrobe.action.buy_now")),
+                    .text(t("solace.wardrobe.action.buy_now")),
             )
             .into_element()
     }
@@ -1457,10 +1457,10 @@ impl Component for HistoryList {
         let body = match (&transactions, &error) {
             (None, Some(error)) => centered_block(error),
             (None, None) if query_is_loading(&query) => {
-                centered_block(t("oneclient.wardrobe.history.loading"))
+                centered_block(t("solace.wardrobe.history.loading"))
             }
             (Some(list), _) if list.is_empty() => {
-                centered_block(t("oneclient.wardrobe.history.empty"))
+                centered_block(t("solace.wardrobe.history.empty"))
             }
             (Some(list), _) => rect()
                 .vertical()
@@ -1483,7 +1483,7 @@ impl Component for HistoryList {
                                 .width(Size::flex(1.0))
                                 .child(
                                     label()
-                                        .text(tf("oneclient.wardrobe.history.order", &[&tx.id]))
+                                        .text(tf("solace.wardrobe.history.order", &[&tx.id]))
                                         .font_size(text_size(14.))
                                         .font_weight(FontWeight::MEDIUM)
                                         .color(colors::fg_primary()),
@@ -1519,7 +1519,7 @@ impl Component for HistoryList {
                         .into_element()
                 }))
                 .into_element(),
-            _ => centered_block(t("oneclient.wardrobe.history.loading")),
+            _ => centered_block(t("solace.wardrobe.history.loading")),
         };
 
         panel_box()
@@ -1534,9 +1534,9 @@ fn provider_name(provider: &str) -> String {
     match provider {
         "stripe" => "Stripe".into(),
         "paynow" => "PayNow".into(),
-        "ingame" => t("oneclient.wardrobe.history.provider.ingame").into(),
-        "admin_grant" => t("oneclient.wardrobe.history.provider.admin_grant").into(),
-        _ => t("oneclient.wardrobe.history.unknown").into(),
+        "ingame" => t("solace.wardrobe.history.provider.ingame").into(),
+        "admin_grant" => t("solace.wardrobe.history.provider.admin_grant").into(),
+        _ => t("solace.wardrobe.history.unknown").into(),
     }
 }
 
@@ -1544,30 +1544,30 @@ fn status_style(status: &str) -> (String, Color) {
     let muted = colors::fg_secondary();
     match status {
         "completed" => (
-            t("oneclient.wardrobe.history.status.completed").into(),
+            t("solace.wardrobe.history.status.completed").into(),
             colors::success(),
         ),
         "pending" => (
-            t("oneclient.wardrobe.history.status.pending").into(),
+            t("solace.wardrobe.history.status.pending").into(),
             colors::code_warn(),
         ),
         "failed" => (
-            t("oneclient.wardrobe.history.status.failed").into(),
+            t("solace.wardrobe.history.status.failed").into(),
             colors::danger(),
         ),
         "refunded" => (
-            t("oneclient.wardrobe.history.status.refunded").into(),
+            t("solace.wardrobe.history.status.refunded").into(),
             muted,
         ),
         "partially_refunded" => (
-            t("oneclient.wardrobe.history.status.partially_refunded").into(),
+            t("solace.wardrobe.history.status.partially_refunded").into(),
             muted,
         ),
         "chargeback" => (
-            t("oneclient.wardrobe.history.status.chargeback").into(),
+            t("solace.wardrobe.history.status.chargeback").into(),
             muted,
         ),
-        _ => (t("oneclient.wardrobe.history.unknown").into(), muted),
+        _ => (t("solace.wardrobe.history.unknown").into(), muted),
     }
 }
 
@@ -1612,7 +1612,7 @@ impl Component for AddSkinPanel {
                 SkinSource::Username => {
                     let username = username.read().trim().to_string();
                     if username.is_empty() {
-                        message.set(Some(t("oneclient.wardrobe.add_skin.error.username").into()));
+                        message.set(Some(t("solace.wardrobe.add_skin.error.username").into()));
                         return;
                     }
                     WardrobeAction::AddSkinUsername { account, username }
@@ -1620,7 +1620,7 @@ impl Component for AddSkinPanel {
                 SkinSource::Url => {
                     let url = url.read().trim().to_string();
                     if !url.starts_with("http://") && !url.starts_with("https://") {
-                        message.set(Some(t("oneclient.wardrobe.add_skin.error.url").into()));
+                        message.set(Some(t("solace.wardrobe.add_skin.error.url").into()));
                         return;
                     }
                     WardrobeAction::AddSkinUrl {
@@ -1632,7 +1632,7 @@ impl Component for AddSkinPanel {
                 }
                 SkinSource::File => {
                     let Some(path) = file.read().clone() else {
-                        message.set(Some(t("oneclient.wardrobe.add_skin.error.file").into()));
+                        message.set(Some(t("solace.wardrobe.add_skin.error.file").into()));
                         return;
                     };
                     WardrobeAction::AddSkinFile {
@@ -1657,13 +1657,13 @@ impl Component for AddSkinPanel {
         body = match picked {
             SkinSource::Username => body.child(
                 TextInput::new(username)
-                    .placeholder(t("oneclient.wardrobe.add_skin.username_placeholder"))
+                    .placeholder(t("solace.wardrobe.add_skin.username_placeholder"))
                     .compact()
                     .width(Size::fill()),
             ),
             SkinSource::Url => body.child(
                 TextInput::new(url)
-                    .placeholder(t("oneclient.wardrobe.add_skin.url_placeholder"))
+                    .placeholder(t("solace.wardrobe.add_skin.url_placeholder"))
                     .compact()
                     .width(Size::fill()),
             ),
@@ -1686,9 +1686,9 @@ impl Component for AddSkinPanel {
                                 .on_press(move |_| {
                                     spawn(async move {
                                         if let Some(handle) = rfd::AsyncFileDialog::new()
-                                            .set_title(t("oneclient.wardrobe.add_skin.dialog"))
+                                            .set_title(t("solace.wardrobe.add_skin.dialog"))
                                             .add_filter(
-                                                t("oneclient.wardrobe.add_skin.png_filter"),
+                                                t("solace.wardrobe.add_skin.png_filter"),
                                                 &["png"],
                                             )
                                             .pick_file()
@@ -1699,12 +1699,12 @@ impl Component for AddSkinPanel {
                                     });
                                 })
                                 .child(Icon::new(IconType::Folder).size(14.))
-                                .text(t("oneclient.wardrobe.add_skin.choose_file")),
+                                .text(t("solace.wardrobe.add_skin.choose_file")),
                         )
                         .child(
                             label()
                                 .text(chosen.unwrap_or_else(|| {
-                                    t("oneclient.wardrobe.add_skin.no_file").into()
+                                    t("solace.wardrobe.add_skin.no_file").into()
                                 }))
                                 .width(Size::flex(1.0))
                                 .max_lines(1)
@@ -1720,20 +1720,20 @@ impl Component for AddSkinPanel {
             body = body
                 .child(
                     TextInput::new(name)
-                        .placeholder(t("oneclient.wardrobe.add_skin.name_placeholder"))
+                        .placeholder(t("solace.wardrobe.add_skin.name_placeholder"))
                         .compact()
                         .width(Size::fill()),
                 )
                 .child(
                     SegmentedControl::new(slim)
-                        .segment(Segment::new(false).label(t("oneclient.wardrobe.skins.classic")))
-                        .segment(Segment::new(true).label(t("oneclient.wardrobe.skins.slim"))),
+                        .segment(Segment::new(false).label(t("solace.wardrobe.skins.classic")))
+                        .segment(Segment::new(true).label(t("solace.wardrobe.skins.slim"))),
                 );
         }
 
         let note = match picked {
-            SkinSource::Username => t("oneclient.wardrobe.add_skin.note.username"),
-            _ => t("oneclient.wardrobe.add_skin.note.upload"),
+            SkinSource::Username => t("solace.wardrobe.add_skin.note.username"),
+            _ => t("solace.wardrobe.add_skin.note.upload"),
         };
 
         wardrobe_panel()
@@ -1750,7 +1750,7 @@ impl Component for AddSkinPanel {
                     .cross_align(Alignment::Center)
                     .child(
                         label()
-                            .text(t("oneclient.wardrobe.skins.add"))
+                            .text(t("solace.wardrobe.skins.add"))
                             .width(Size::flex(1.0))
                             .font_size(text_size(16.))
                             .font_weight(FontWeight::MEDIUM)
@@ -1760,7 +1760,7 @@ impl Component for AddSkinPanel {
                         Button::new()
                             .secondary()
                             .icon()
-                            .tooltip(t("oneclient.common.close"))
+                            .tooltip(t("solace.common.close"))
                             .on_press(move |_| close.call(()))
                             .child(Icon::new(IconType::XClose).size(14.)),
                     ),
@@ -1770,17 +1770,17 @@ impl Component for AddSkinPanel {
                     .segment(
                         Segment::new(SkinSource::Username)
                             .icon(IconType::Users01)
-                            .label(t("oneclient.wardrobe.add_skin.source.username")),
+                            .label(t("solace.wardrobe.add_skin.source.username")),
                     )
                     .segment(
                         Segment::new(SkinSource::Url)
                             .icon(IconType::Link03)
-                            .label(t("oneclient.wardrobe.add_skin.source.url")),
+                            .label(t("solace.wardrobe.add_skin.source.url")),
                     )
                     .segment(
                         Segment::new(SkinSource::File)
                             .icon(IconType::Folder)
-                            .label(t("oneclient.wardrobe.add_skin.source.file")),
+                            .label(t("solace.wardrobe.add_skin.source.file")),
                     ),
             )
             .child(body)
@@ -1799,7 +1799,7 @@ impl Component for AddSkinPanel {
                     .enabled(!self.busy)
                     .on_press(move |_| submit.call(()))
                     .child(Icon::new(IconType::Plus).size(14.))
-                    .text(t("oneclient.wardrobe.skins.add")),
+                    .text(t("solace.wardrobe.skins.add")),
             )
     }
 }

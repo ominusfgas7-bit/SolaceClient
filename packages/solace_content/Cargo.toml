@@ -1,6 +1,6 @@
 [package]
 name = "solace_content"
-description = "Mod providers, the artifact store, and Polyfrost bundles"
+description = "Mod providers, the artifact store, and Solace bundles"
 version.workspace = true
 license.workspace = true
 edition.workspace = true

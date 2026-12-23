@@ -174,7 +174,7 @@ impl Component for LaunchErrorDialog {
                                     )
                                     .child(
                                         label()
-                                            .text(t("oneclient.layout.game_error.title"))
+                                            .text(t("solace.layout.game_error.title"))
                                             .font_size(text_size(18.))
                                             .font_weight(FontWeight::SEMI_BOLD)
                                             .color(colors::fg_primary()),
@@ -182,7 +182,7 @@ impl Component for LaunchErrorDialog {
                             )
                             .child(
                                 label()
-                                    .text(t("oneclient.layout.game_error.description"))
+                                    .text(t("solace.layout.game_error.description"))
                                     .font_size(text_size(13.))
                                     .color(colors::fg_secondary()),
                             )
@@ -199,14 +199,14 @@ impl Component for LaunchErrorDialog {
                                     .spacing(10.)
                                     .child(copy_button(
                                         self.message.clone(),
-                                        t("oneclient.layout.game_error.copied"),
+                                        t("solace.layout.game_error.copied"),
                                         copy_dispatch,
                                     ))
                                     .child(
                                         Button::new()
                                             .primary()
                                             .on_press(move |_| dispatch.dismiss_game_error())
-                                            .text(t("oneclient.common.close")),
+                                            .text(t("solace.common.close")),
                                     ),
                             ),
                     ),
@@ -613,5 +613,5 @@ pub(crate) fn back_button(destination: &str) -> impl IntoElement {
         })
         .margin(Gaps::new(0., 0., 0., 32.))
         .child(Icon::new(IconType::ArrowLeft).size(12.))
-        .text(tf("oneclient.layout.back_to", &[&destination]))
+        .text(tf("solace.layout.back_to", &[&destination]))
 }

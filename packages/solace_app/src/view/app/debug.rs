@@ -184,7 +184,7 @@ fn chat_toast(
     NotificationSpec {
         icon: Some(IconType::MessageTextSquare01),
         actions: vec![NotificationAction {
-            label: t("oneclient.chat.notify.open").to_string(),
+            label: t("solace.chat.notify.open").to_string(),
             kind: NotificationActionKind::OpenChat(None),
         }],
         toast_only,
@@ -199,20 +199,20 @@ fn social_toasts() -> Vec<(&'static str, Vec<NotificationSpec>)> {
             "Party: things that happen to you",
             vec![
                 party_toast(
-                    tf("oneclient.components.lobby.toast.invite_received", name),
-                    t("oneclient.components.lobby.toast.invite_received_body"),
+                    tf("solace.components.lobby.toast.invite_received", name),
+                    t("solace.components.lobby.toast.invite_received_body"),
                 ),
                 party_toast(
-                    t("oneclient.components.lobby.toast.you_were_kicked"),
-                    t("oneclient.components.lobby.toast.you_were_kicked_body"),
+                    t("solace.components.lobby.toast.you_were_kicked"),
+                    t("solace.components.lobby.toast.you_were_kicked_body"),
                 ),
                 party_toast(
-                    t("oneclient.components.lobby.toast.disbanded_by_leader"),
-                    t("oneclient.components.lobby.toast.disbanded_by_leader_body"),
+                    t("solace.components.lobby.toast.disbanded_by_leader"),
+                    t("solace.components.lobby.toast.disbanded_by_leader_body"),
                 ),
                 party_toast(
-                    t("oneclient.components.lobby.toast.party_lost"),
-                    t("oneclient.components.lobby.toast.party_lost_body"),
+                    t("solace.components.lobby.toast.party_lost"),
+                    t("solace.components.lobby.toast.party_lost_body"),
                 ),
             ],
         ),
@@ -220,41 +220,41 @@ fn social_toasts() -> Vec<(&'static str, Vec<NotificationSpec>)> {
             "Party: your own actions",
             vec![
                 party_toast(
-                    t("oneclient.components.lobby.toast.created"),
-                    t("oneclient.components.lobby.toast.created_body"),
+                    t("solace.components.lobby.toast.created"),
+                    t("solace.components.lobby.toast.created_body"),
                 ),
                 party_toast(
-                    tf("oneclient.components.lobby.toast.joined", name),
-                    t("oneclient.components.lobby.toast.joined_body"),
+                    tf("solace.components.lobby.toast.joined", name),
+                    t("solace.components.lobby.toast.joined_body"),
                 ),
                 party_toast(
-                    tf("oneclient.components.lobby.toast.invited", name),
-                    t("oneclient.components.lobby.toast.invited_body"),
+                    tf("solace.components.lobby.toast.invited", name),
+                    t("solace.components.lobby.toast.invited_body"),
                 ),
                 NotificationSpec {
                     toast_only: true,
                     ..toast_spec(
-                        tf("oneclient.components.lobby.toast.invite_cancelled", name),
-                        t("oneclient.components.lobby.toast.invite_cancelled_body"),
+                        tf("solace.components.lobby.toast.invite_cancelled", name),
+                        t("solace.components.lobby.toast.invite_cancelled_body"),
                     )
                 },
                 party_toast(
-                    tf("oneclient.components.lobby.toast.kicked", name),
-                    t("oneclient.components.lobby.toast.kicked_body"),
+                    tf("solace.components.lobby.toast.kicked", name),
+                    t("solace.components.lobby.toast.kicked_body"),
                 ),
                 party_toast(
-                    tf("oneclient.components.lobby.toast.promoted", name),
-                    t("oneclient.components.lobby.toast.promoted_body"),
+                    tf("solace.components.lobby.toast.promoted", name),
+                    t("solace.components.lobby.toast.promoted_body"),
                 ),
                 party_toast(
-                    t("oneclient.components.lobby.toast.left"),
-                    t("oneclient.components.lobby.toast.left_body"),
+                    t("solace.components.lobby.toast.left"),
+                    t("solace.components.lobby.toast.left_body"),
                 ),
                 party_toast(
-                    t("oneclient.components.lobby.toast.disbanded"),
-                    t("oneclient.components.lobby.toast.disbanded_body"),
+                    t("solace.components.lobby.toast.disbanded"),
+                    t("solace.components.lobby.toast.disbanded_body"),
                 ),
-                error_toast(t("oneclient.components.lobby.toast.failed"), SAMPLE_ERROR),
+                error_toast(t("solace.components.lobby.toast.failed"), SAMPLE_ERROR),
             ],
         ),
         (
@@ -263,20 +263,20 @@ fn social_toasts() -> Vec<(&'static str, Vec<NotificationSpec>)> {
                 chat_toast(SAMPLE_PLAYER, SAMPLE_MESSAGE, true),
                 chat_toast(
                     tf(
-                        "oneclient.chat.notify.group_message",
+                        "solace.chat.notify.group_message",
                         &[&SAMPLE_PLAYER, &SAMPLE_GROUP],
                     ),
                     SAMPLE_MESSAGE,
                     true,
                 ),
                 chat_toast(
-                    tf("oneclient.chat.notify.invite", name),
-                    t("oneclient.chat.notify.invite_body"),
+                    tf("solace.chat.notify.invite", name),
+                    t("solace.chat.notify.invite_body"),
                     false,
                 ),
                 chat_toast(
-                    tf("oneclient.chat.notify.friend_request", name),
-                    t("oneclient.chat.notify.friend_request_body"),
+                    tf("solace.chat.notify.friend_request", name),
+                    t("solace.chat.notify.friend_request_body"),
                     false,
                 ),
             ],
@@ -285,16 +285,16 @@ fn social_toasts() -> Vec<(&'static str, Vec<NotificationSpec>)> {
             "Joining a world invite",
             vec![
                 error_toast(
-                    t("oneclient.components.invite_join.expired"),
-                    t("oneclient.components.invite_join.expired_body"),
+                    t("solace.components.invite_join.expired"),
+                    t("solace.components.invite_join.expired_body"),
                 ),
                 toast_spec(
-                    t("oneclient.components.invite_join.running_title"),
-                    t("oneclient.components.invite_join.running_body"),
+                    t("solace.components.invite_join.running_title"),
+                    t("solace.components.invite_join.running_body"),
                 ),
                 toast_spec(
-                    t("oneclient.components.invite_join.unknown_title"),
-                    t("oneclient.components.invite_join.unknown_body"),
+                    t("solace.components.invite_join.unknown_title"),
+                    t("solace.components.invite_join.unknown_body"),
                 ),
             ],
         ),
@@ -491,7 +491,7 @@ impl Component for ToastController {
     fn render(&self) -> impl IntoElement {
         let dispatch = use_dispatch();
         let title = use_state(|| "Downloading assets".to_string());
-        let body = use_state(|| "PolyBlock by Polyfrost".to_string());
+        let body = use_state(|| "Solace Client by Solace Lab".to_string());
         let mut progress = use_state(|| 0u64);
 
         let info = dispatch.clone();
@@ -1053,7 +1053,7 @@ const STATUS_PRESETS: [(&str, IconType, ServiceStatus); 4] = [
         ServiceStatus {
             online: false,
             mc_auth_up: false,
-            polyfrost_up: false,
+            solace_up: false,
         },
     ),
     (
@@ -1062,16 +1062,16 @@ const STATUS_PRESETS: [(&str, IconType, ServiceStatus); 4] = [
         ServiceStatus {
             online: true,
             mc_auth_up: false,
-            polyfrost_up: true,
+            solace_up: true,
         },
     ),
     (
-        "Polyfrost down",
+        "Solace down",
         IconType::AlertCircle,
         ServiceStatus {
             online: true,
             mc_auth_up: true,
-            polyfrost_up: false,
+            solace_up: false,
         },
     ),
     (
@@ -1080,7 +1080,7 @@ const STATUS_PRESETS: [(&str, IconType, ServiceStatus); 4] = [
         ServiceStatus {
             online: true,
             mc_auth_up: false,
-            polyfrost_up: false,
+            solace_up: false,
         },
     ),
 ];

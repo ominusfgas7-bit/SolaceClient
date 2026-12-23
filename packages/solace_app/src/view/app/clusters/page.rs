@@ -80,10 +80,10 @@ impl Filter {
 
     pub(crate) fn label(self) -> &'static str {
         match self {
-            Filter::All => t("oneclient.clusters.page.filter.all"),
+            Filter::All => t("solace.clusters.page.filter.all"),
             Filter::SolaceClient => "SolaceClient",
-            Filter::Custom => t("oneclient.clusters.page.filter.custom"),
-            Filter::Modpacks => t("oneclient.clusters.page.filter.modpacks"),
+            Filter::Custom => t("solace.clusters.page.filter.custom"),
+            Filter::Modpacks => t("solace.clusters.page.filter.modpacks"),
         }
     }
 }
@@ -138,12 +138,12 @@ impl Sort {
 
     fn label(self) -> &'static str {
         match self {
-            Sort::RecentFirst => t("oneclient.clusters.page.sort.recent"),
-            Sort::OldestFirst => t("oneclient.clusters.page.sort.oldest"),
-            Sort::NameAsc => t("oneclient.clusters.page.sort.name_asc"),
-            Sort::NameDesc => t("oneclient.clusters.page.sort.name_desc"),
-            Sort::VersionNewest => t("oneclient.clusters.page.sort.version_newest"),
-            Sort::VersionOldest => t("oneclient.clusters.page.sort.version_oldest"),
+            Sort::RecentFirst => t("solace.clusters.page.sort.recent"),
+            Sort::OldestFirst => t("solace.clusters.page.sort.oldest"),
+            Sort::NameAsc => t("solace.clusters.page.sort.name_asc"),
+            Sort::NameDesc => t("solace.clusters.page.sort.name_desc"),
+            Sort::VersionNewest => t("solace.clusters.page.sort.version_newest"),
+            Sort::VersionOldest => t("solace.clusters.page.sort.version_oldest"),
         }
     }
 }
@@ -188,7 +188,7 @@ impl Component for Clusters {
                         .main_align(Alignment::Center)
                         .child(
                             label()
-                                .text(t("oneclient.clusters.page.syncing"))
+                                .text(t("solace.clusters.page.syncing"))
                                 .font_size(text_size(16.))
                                 .color(colors::fg_secondary()),
                         ),
@@ -338,7 +338,7 @@ impl Component for Clusters {
                 };
                 let caption = match (is_selected, &cluster, list.as_slice()) {
                     (true, Some(c), _) | (_, _, [c]) => cluster_caption(c),
-                    _ => tf("oneclient.clusters.page.instance_count", &[&list.len()]),
+                    _ => tf("solace.clusters.page.instance_count", &[&list.len()]),
                 };
                 let on_press = move |_| {
                     selected.set(Some(item));
@@ -443,20 +443,20 @@ impl Component for Clusters {
                                     .append_children((!shown_lines.is_empty()).then(|| {
                                         section(
                                             "SolaceClient",
-                                            t("oneclient.clusters.page.section.solace"),
+                                            t("solace.clusters.page.section.solace"),
                                             fixed_grid(line_cards, columns, item_height, gap),
                                         )
                                     }))
                                     .append_children(
                                         [
                                             (
-                                                t("oneclient.clusters.page.section.custom"),
-                                                t("oneclient.clusters.page.section.custom_caption"),
+                                                t("solace.clusters.page.section.custom"),
+                                                t("solace.clusters.page.section.custom_caption"),
                                                 &shown_custom,
                                             ),
                                             (
-                                                t("oneclient.clusters.page.section.modpacks"),
-                                                t("oneclient.clusters.page.section.modpacks_caption"),
+                                                t("solace.clusters.page.section.modpacks"),
+                                                t("solace.clusters.page.section.modpacks_caption"),
                                                 &shown_packs,
                                             ),
                                         ]
@@ -479,7 +479,7 @@ impl Component for Clusters {
                                     )
                                     .append_children(nothing_shown.then(|| {
                                         label()
-                                            .text(t("oneclient.clusters.page.no_matches"))
+                                            .text(t("solace.clusters.page.no_matches"))
                                             .font_size(text_size(13.))
                                             .color(colors::fg_secondary())
                                             .into_element()
@@ -642,7 +642,7 @@ pub(crate) fn filter_menu(
 
     FilterMenu::new(!picked.is_empty() || sort_by != Sort::RecentFirst)
         .section(
-            t("oneclient.clusters.page.sort_by"),
+            t("solace.clusters.page.sort_by"),
             Sort::ALL.map(|option| {
                 FilterOption::new(option.label(), sort_by == option, move |()| {
                     sort.set(option)
@@ -650,7 +650,7 @@ pub(crate) fn filter_menu(
             }),
         )
         .section(
-            t("oneclient.clusters.page.loader"),
+            t("solace.clusters.page.loader"),
             available.iter().map(|loader| {
                 let name = loader.clone();
                 FilterOption::new(loader.clone(), picked.contains(loader), move |()| {
@@ -683,7 +683,7 @@ pub(crate) fn search_input(query: State<String>, width: Size) -> Element {
         .clearable()
         .width(width)
         .height(Size::px(34.))
-        .placeholder(t("oneclient.clusters.page.search"))
+        .placeholder(t("solace.clusters.page.search"))
         .leading(
             Icon::new(IconType::SearchMd)
                 .size(14.)
@@ -719,7 +719,7 @@ fn line_picker(
             .child(
                 label()
                     .text(tf(
-                        "oneclient.clusters.page.instances_on",
+                        "solace.clusters.page.instances_on",
                         &[&siblings.len(), &line_title(line, siblings)],
                     ))
                     .font_size(text_size(12.))
@@ -770,11 +770,11 @@ impl Sidebar {
             meta: vec![
                 ("Minecraft", cluster.mc_version.clone()),
                 (
-                    t("oneclient.clusters.page.loader"),
+                    t("solace.clusters.page.loader"),
                     cluster.mc_loader.to_string(),
                 ),
                 (
-                    t("oneclient.clusters.page.meta.last_played"),
+                    t("solace.clusters.page.meta.last_played"),
                     last_played_label(cluster.last_played),
                 ),
             ],
@@ -786,13 +786,13 @@ impl Sidebar {
     fn for_instance(cluster: &Cluster, width: f32) -> Self {
         let mut sidebar = Self::base(cluster, width);
         sidebar.type_label = if cluster.linked_modpack_hash.is_some() {
-            t("oneclient.clusters.page.type.modpack")
+            t("solace.clusters.page.type.modpack")
         } else {
-            t("oneclient.clusters.page.type.custom")
+            t("solace.clusters.page.type.custom")
         };
         sidebar.description = cluster.description.clone();
         sidebar.meta.push((
-            t("oneclient.clusters.page.meta.playtime"),
+            t("solace.clusters.page.meta.playtime"),
             format_duration(i64::try_from(cluster.overall_played.as_secs()).unwrap_or(i64::MAX)),
         ));
         sidebar
@@ -914,7 +914,7 @@ impl Component for Sidebar {
                                 Button::new()
                                     .secondary()
                                     .icon()
-                                    .tooltip(t("oneclient.clusters.page.instance_settings"))
+                                    .tooltip(t("solace.clusters.page.instance_settings"))
                                     .on_press(move |_| {
                                         *active_id.write() = Some(cluster_id);
                                         let _ = RouterContext::get()
@@ -1041,14 +1041,14 @@ fn page_header(mut show_create: State<bool>) -> impl IntoElement {
                 .spacing(6.)
                 .child(
                     label()
-                        .text(t("oneclient.clusters.page.title"))
+                        .text(t("solace.clusters.page.title"))
                         .font_size(text_size(32.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_strong()),
                 )
                 .child(
                     label()
-                        .text(t("oneclient.clusters.page.description"))
+                        .text(t("solace.clusters.page.description"))
                         .font_size(text_size(13.))
                         .color(colors::fg_secondary()),
                 ),
@@ -1058,7 +1058,7 @@ fn page_header(mut show_create: State<bool>) -> impl IntoElement {
                 .primary()
                 .on_press(move |_| show_create.set(true))
                 .child(Icon::new(IconType::Plus).size(16.))
-                .text(t("oneclient.clusters.page.new_instance")),
+                .text(t("solace.clusters.page.new_instance")),
         )
 }
 
@@ -1074,13 +1074,13 @@ fn sidebar_error(width: f32) -> Element {
         .background(colors::component_bg())
         .child(
             label()
-                .text(t("oneclient.clusters.page.error.title"))
+                .text(t("solace.clusters.page.error.title"))
                 .font_size(text_size(14.))
                 .color(colors::fg_secondary()),
         )
         .child(
             label()
-                .text(t("oneclient.clusters.page.error.hint"))
+                .text(t("solace.clusters.page.error.hint"))
                 .font_size(text_size(14.))
                 .color(colors::fg_secondary()),
         )

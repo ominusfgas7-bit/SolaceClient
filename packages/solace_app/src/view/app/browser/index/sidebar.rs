@@ -48,7 +48,7 @@ impl Component for CategorySidebar {
             .spacing(8.)
             .child(
                 label()
-                    .text(t("oneclient.browser.index.categories"))
+                    .text(t("solace.browser.index.categories"))
                     .font_size(text_size(11.))
                     .font_weight(FontWeight::MEDIUM)
                     .letter_spacing(1.4)

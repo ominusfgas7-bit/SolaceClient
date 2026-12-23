@@ -101,33 +101,33 @@ fn type_step(mut wizard: Wizard, picks: &Picks) -> Element {
             TypeChoice::SolaceClient,
             IconType::IconLogo,
             "SolaceClient",
-            Some(t("oneclient.clusters.instance.steps.recommended")),
-            t("oneclient.clusters.instance.steps.type.oneclient.blurb"),
-            t("oneclient.clusters.instance.steps.type.oneclient.meta"),
+            Some(t("solace.clusters.instance.steps.recommended")),
+            t("solace.clusters.instance.steps.type.solaceclient.blurb"),
+            t("solace.clusters.instance.steps.type.solaceclient.meta"),
         ),
         (
             TypeChoice::Scratch,
             IconType::Sliders04,
-            t("oneclient.clusters.instance.steps.type.scratch.title"),
+            t("solace.clusters.instance.steps.type.scratch.title"),
             None,
-            t("oneclient.clusters.instance.steps.type.scratch.blurb"),
-            t("oneclient.clusters.instance.steps.own_folder"),
+            t("solace.clusters.instance.steps.type.scratch.blurb"),
+            t("solace.clusters.instance.steps.own_folder"),
         ),
         (
             TypeChoice::Modpack,
             IconType::DownloadCloud02,
-            t("oneclient.clusters.instance.steps.type.modpack.title"),
+            t("solace.clusters.instance.steps.type.modpack.title"),
             None,
-            t("oneclient.clusters.instance.steps.type.modpack.blurb"),
-            t("oneclient.clusters.instance.steps.own_folder"),
+            t("solace.clusters.instance.steps.type.modpack.blurb"),
+            t("solace.clusters.instance.steps.own_folder"),
         ),
         (
             TypeChoice::Import,
             IconType::FolderDownload,
-            t("oneclient.clusters.instance.steps.type.import.title"),
+            t("solace.clusters.instance.steps.type.import.title"),
             None,
-            t("oneclient.clusters.instance.steps.type.import.blurb"),
-            t("oneclient.clusters.instance.steps.own_folder"),
+            t("solace.clusters.instance.steps.type.import.blurb"),
+            t("solace.clusters.instance.steps.own_folder"),
         ),
     ];
 
@@ -170,16 +170,16 @@ fn modpack_step(wizard: Wizard, picks: &Picks) -> Element {
         (
             ModpackOrigin::Browse,
             IconType::Globe01,
-            t("oneclient.clusters.instance.steps.modpack.browse.title"),
-            t("oneclient.clusters.instance.steps.modpack.browse.blurb"),
-            t("oneclient.clusters.instance.steps.modpack.browse.meta"),
+            t("solace.clusters.instance.steps.modpack.browse.title"),
+            t("solace.clusters.instance.steps.modpack.browse.blurb"),
+            t("solace.clusters.instance.steps.modpack.browse.meta"),
         ),
         (
             ModpackOrigin::File,
             IconType::File02,
-            t("oneclient.clusters.instance.steps.modpack.file.title"),
-            t("oneclient.clusters.instance.steps.modpack.file.blurb"),
-            t("oneclient.clusters.instance.steps.modpack.file.meta"),
+            t("solace.clusters.instance.steps.modpack.file.title"),
+            t("solace.clusters.instance.steps.modpack.file.blurb"),
+            t("solace.clusters.instance.steps.modpack.file.meta"),
         ),
     ];
 
@@ -208,23 +208,23 @@ fn import_source_step(wizard: Wizard, picks: &Picks) -> Element {
         (
             ImportSource::File,
             IconType::File02,
-            t("oneclient.clusters.instance.steps.import_source.file.title"),
-            t("oneclient.clusters.instance.steps.import_source.file.blurb"),
-            t("oneclient.clusters.instance.steps.import_source.file.meta"),
+            t("solace.clusters.instance.steps.import_source.file.title"),
+            t("solace.clusters.instance.steps.import_source.file.blurb"),
+            t("solace.clusters.instance.steps.import_source.file.meta"),
         ),
         (
             ImportSource::Code,
             IconType::Users01,
-            t("oneclient.clusters.instance.steps.import_source.code.title"),
-            t("oneclient.clusters.instance.steps.import_source.code.blurb"),
-            t("oneclient.clusters.instance.steps.import_source.code.meta"),
+            t("solace.clusters.instance.steps.import_source.code.title"),
+            t("solace.clusters.instance.steps.import_source.code.blurb"),
+            t("solace.clusters.instance.steps.import_source.code.meta"),
         ),
         (
             ImportSource::Launcher,
             IconType::FolderDownload,
-            t("oneclient.clusters.instance.steps.import_source.launcher.title"),
-            t("oneclient.clusters.instance.steps.import_source.launcher.blurb"),
-            t("oneclient.clusters.instance.steps.import_source.launcher.meta"),
+            t("solace.clusters.instance.steps.import_source.launcher.title"),
+            t("solace.clusters.instance.steps.import_source.launcher.blurb"),
+            t("solace.clusters.instance.steps.import_source.launcher.meta"),
         ),
     ];
 
@@ -250,7 +250,7 @@ fn import_source_step(wizard: Wizard, picks: &Picks) -> Element {
             TextInput::new(wizard.share_code)
                 .width(Size::fill())
                 .placeholder(t(
-                    "oneclient.clusters.instance.steps.import_source.code.placeholder",
+                    "solace.clusters.instance.steps.import_source.code.placeholder",
                 ))
                 .auto_focus(true)
                 .into_element()
@@ -264,30 +264,30 @@ fn import_mode_step(wizard: Wizard, picks: &Picks) -> Element {
         (
             ImportMode::Improve,
             IconType::IconLogo,
-            t("oneclient.clusters.instance.steps.import_mode.improve.title"),
-            Some(t("oneclient.clusters.instance.steps.recommended")),
-            t("oneclient.clusters.instance.steps.import_mode.improve.blurb"),
+            t("solace.clusters.instance.steps.import_mode.improve.title"),
+            Some(t("solace.clusters.instance.steps.recommended")),
+            t("solace.clusters.instance.steps.import_mode.improve.blurb"),
             if pack {
-                t("oneclient.clusters.instance.steps.import_mode.improve.meta_modpack")
+                t("solace.clusters.instance.steps.import_mode.improve.meta_modpack")
             } else {
-                t("oneclient.clusters.instance.steps.import_mode.improve.meta")
+                t("solace.clusters.instance.steps.import_mode.improve.meta")
             },
         ),
         (
             ImportMode::AsIs,
             IconType::FolderDownload,
             if pack {
-                t("oneclient.clusters.instance.steps.import_mode.as_is.title_modpack")
+                t("solace.clusters.instance.steps.import_mode.as_is.title_modpack")
             } else {
-                t("oneclient.clusters.instance.steps.import_mode.as_is.title")
+                t("solace.clusters.instance.steps.import_mode.as_is.title")
             },
             None,
             if pack {
-                t("oneclient.clusters.instance.steps.import_mode.as_is.blurb_modpack")
+                t("solace.clusters.instance.steps.import_mode.as_is.blurb_modpack")
             } else {
-                t("oneclient.clusters.instance.steps.import_mode.as_is.blurb")
+                t("solace.clusters.instance.steps.import_mode.as_is.blurb")
             },
-            t("oneclient.clusters.instance.steps.import_mode.as_is.meta"),
+            t("solace.clusters.instance.steps.import_mode.as_is.meta"),
         ),
     ];
 
@@ -331,18 +331,18 @@ impl Component for FolderStep {
             (
                 FolderChoice::Shared,
                 IconType::Link03,
-                t("oneclient.clusters.instance.steps.folder.shared.title").to_string(),
-                Some(t("oneclient.clusters.instance.steps.recommended")),
-                t("oneclient.clusters.instance.steps.folder.shared.blurb").to_string(),
-                t("oneclient.clusters.instance.steps.folder.shared.meta").to_string(),
+                t("solace.clusters.instance.steps.folder.shared.title").to_string(),
+                Some(t("solace.clusters.instance.steps.recommended")),
+                t("solace.clusters.instance.steps.folder.shared.blurb").to_string(),
+                t("solace.clusters.instance.steps.folder.shared.meta").to_string(),
             ),
             (
                 FolderChoice::Dedicated,
                 IconType::Folder,
-                t("oneclient.clusters.instance.steps.folder.dedicated.title").to_string(),
+                t("solace.clusters.instance.steps.folder.dedicated.title").to_string(),
                 None,
-                t("oneclient.clusters.instance.steps.folder.dedicated.blurb").to_string(),
-                t("oneclient.clusters.instance.steps.folder.dedicated.meta").to_string(),
+                t("solace.clusters.instance.steps.folder.dedicated.blurb").to_string(),
+                t("solace.clusters.instance.steps.folder.dedicated.meta").to_string(),
             ),
         ];
         let custom = groups.into_iter().map(|group| {
@@ -352,10 +352,10 @@ impl Component for FolderStep {
                 .filter(|cluster| cluster.dir_target == target)
                 .count();
             let used_by = match members {
-                0 => t("oneclient.clusters.instance.steps.folder.custom.used_by.none").to_string(),
-                1 => t("oneclient.clusters.instance.steps.folder.custom.used_by.one").to_string(),
+                0 => t("solace.clusters.instance.steps.folder.custom.used_by.none").to_string(),
+                1 => t("solace.clusters.instance.steps.folder.custom.used_by.one").to_string(),
                 n => tf(
-                    "oneclient.clusters.instance.steps.folder.custom.used_by.other",
+                    "solace.clusters.instance.steps.folder.custom.used_by.other",
                     &[&n],
                 ),
             };
@@ -365,7 +365,7 @@ impl Component for FolderStep {
                     IconType::Link03,
                     group,
                     None,
-                    t("oneclient.clusters.instance.steps.folder.custom.blurb").to_string(),
+                    t("solace.clusters.instance.steps.folder.custom.blurb").to_string(),
                     used_by,
                 ),
                 members == 0,
@@ -407,11 +407,11 @@ impl Component for FolderStep {
                     .icon()
                     .tooltip(if empty {
                         tf(
-                            "oneclient.clusters.instance.steps.folder.custom.delete",
+                            "solace.clusters.instance.steps.folder.custom.delete",
                             &[&group],
                         )
                     } else {
-                        t("oneclient.clusters.instance.steps.folder.custom.delete_in_use")
+                        t("solace.clusters.instance.steps.folder.custom.delete_in_use")
                             .to_string()
                     })
                     .enabled(empty)
@@ -431,23 +431,23 @@ impl Component for FolderStep {
                                 Err(_) => false,
                             };
                             let body = if linked {
-                                t("oneclient.clusters.instance.steps.folder.custom.delete_prompt.link")
+                                t("solace.clusters.instance.steps.folder.custom.delete_prompt.link")
                             } else {
-                                t("oneclient.clusters.instance.steps.folder.custom.delete_prompt.body")
+                                t("solace.clusters.instance.steps.folder.custom.delete_prompt.body")
                             };
                             let title = tf(
-                                "oneclient.clusters.instance.steps.folder.custom.delete_prompt.title",
+                                "solace.clusters.instance.steps.folder.custom.delete_prompt.title",
                                 &[&group],
                             );
                             let prompt = Prompt::new(title, body)
                                 .option(
                                     Choice::danger(
                                         "shared_group.delete",
-                                        t("oneclient.common.delete"),
+                                        t("solace.common.delete"),
                                     ),
                                     (),
                                 )
-                                .dismiss(t("oneclient.common.cancel"));
+                                .dismiss(t("solace.common.cancel"));
                             if !matches!(dispatch.events().ask(prompt).await, Ok(Some(_))) {
                                 return;
                             }
@@ -525,17 +525,17 @@ fn loader_step(wizard: Wizard, picks: &Picks) -> Element {
                 blurb: choice.blurb().to_string(),
                 meta: (!offered).then(|| match picks.versions.chosen.as_deref() {
                     _ if incompatible => tf(
-                        "oneclient.clusters.instance.steps.loader.not_migratable",
+                        "solace.clusters.instance.steps.loader.not_migratable",
                         &[&picks
                             .migrate_loader
                             .map(|l| l.to_string())
                             .unwrap_or_default()],
                     ),
                     Some(version) => tf(
-                        "oneclient.clusters.instance.steps.loader.no_build",
+                        "solace.clusters.instance.steps.loader.no_build",
                         &[&version],
                     ),
-                    None => t("oneclient.clusters.instance.steps.loader.no_build_any").to_string(),
+                    None => t("solace.clusters.instance.steps.loader.no_build_any").to_string(),
                 }),
                 corner: loader_mark(choice, chosen == choice, LOADER_MARK_SIZE),
                 selected: offered && chosen == choice,
@@ -595,7 +595,7 @@ fn loader_version_card(mut wizard: Wizard, picks: &Picks, chosen: LoaderChoice) 
                 .child(
                     label()
                         .text(tf(
-                            "oneclient.clusters.instance.steps.loader_version.title",
+                            "solace.clusters.instance.steps.loader_version.title",
                             &[&chosen.name()],
                         ))
                         .font_size(text_size(14.))
@@ -605,7 +605,7 @@ fn loader_version_card(mut wizard: Wizard, picks: &Picks, chosen: LoaderChoice) 
                 .child(
                     label()
                         .text(t(
-                            "oneclient.clusters.instance.steps.loader_version.description",
+                            "solace.clusters.instance.steps.loader_version.description",
                         ))
                         .font_size(text_size(12.))
                         .line_height(1.4)
@@ -662,7 +662,7 @@ fn version_controls(mut wizard: Wizard, picks: &Picks) -> Element {
                 TextInput::new(wizard.query)
                     .search()
                     .clearable()
-                    .placeholder(t("oneclient.clusters.instance.steps.version.search"))
+                    .placeholder(t("solace.clusters.instance.steps.version.search"))
                     .width(Size::fill())
                     .leading(Icon::new(IconType::SearchMd).size(14.)),
             ),
@@ -674,7 +674,7 @@ fn version_controls(mut wizard: Wizard, picks: &Picks) -> Element {
                 .spacing(10.)
                 .child(
                     label()
-                        .text(t("oneclient.clusters.instance.steps.version.show"))
+                        .text(t("solace.clusters.instance.steps.version.show"))
                         .font_size(text_size(12.))
                         .color(colors::fg_secondary()),
                 )
@@ -716,10 +716,10 @@ fn filter_summary(filter: u8) -> String {
         .map(|(name, _)| *name)
         .collect();
     match picked.as_slice() {
-        [] => t("oneclient.clusters.instance.steps.version.filter.none").to_string(),
+        [] => t("solace.clusters.instance.steps.version.filter.none").to_string(),
         [only] => (*only).to_string(),
         all if all.len() == version_kinds().len() => {
-            t("oneclient.clusters.instance.steps.version.filter.all").to_string()
+            t("solace.clusters.instance.steps.version.filter.all").to_string()
         }
         [first, rest @ ..] => format!("{first} +{}", rest.len()),
     }
@@ -730,10 +730,10 @@ fn version_list(mut wizard: Wizard, picks: &Picks) -> Element {
         return centered_failure(error);
     }
     if !picks.versions.loaded {
-        return centered_spinner(t("oneclient.clusters.instance.steps.version.loading"));
+        return centered_spinner(t("solace.clusters.instance.steps.version.loading"));
     }
     if picks.versions.list.is_empty() {
-        return centered_note(t("oneclient.clusters.instance.steps.version.no_matches"));
+        return centered_note(t("solace.clusters.instance.steps.version.no_matches"));
     }
 
     let versions = picks.versions.list.clone();
@@ -794,7 +794,7 @@ fn version_check(
     if let Some(VersionCheck::Done(found, total)) = state {
         return label()
             .text(tf(
-                "oneclient.clusters.instance.steps.version.coverage",
+                "solace.clusters.instance.steps.version.coverage",
                 &[&found, &total],
             ))
             .font_size(text_size(12.))
@@ -803,9 +803,9 @@ fn version_check(
             .into_element();
     }
     let text = match state {
-        Some(VersionCheck::Running) => t("oneclient.clusters.instance.steps.version.checking"),
-        Some(VersionCheck::Failed) => t("oneclient.clusters.instance.steps.version.check_failed"),
-        _ => t("oneclient.clusters.instance.steps.version.check"),
+        Some(VersionCheck::Running) => t("solace.clusters.instance.steps.version.checking"),
+        Some(VersionCheck::Failed) => t("solace.clusters.instance.steps.version.check_failed"),
+        _ => t("solace.clusters.instance.steps.version.check"),
     };
     Button::new()
         .secondary()
@@ -853,7 +853,7 @@ fn centered_failure(message: &str) -> Element {
         .padding(Gaps::new_symmetric(0., 16.))
         .child(note(
             tf(
-                "oneclient.clusters.instance.steps.version.load_failed",
+                "solace.clusters.instance.steps.version.load_failed",
                 &[&message],
             ),
             colors::danger(),
@@ -910,11 +910,11 @@ pub(crate) fn bundle_blurb<'a>(
 
     match total.saturating_sub(3) {
         0 if head.is_empty() => {
-            t("oneclient.clusters.instance.steps.bundle.config_only").to_string()
+            t("solace.clusters.instance.steps.bundle.config_only").to_string()
         }
         0 => head,
         rest => tf(
-            "oneclient.clusters.instance.steps.bundle.more",
+            "solace.clusters.instance.steps.bundle.more",
             &[&head, &rest],
         ),
     }
@@ -954,15 +954,15 @@ fn bundles_step(mut wizard: Wizard, picks: &Picks) -> Element {
     let target = picks.bundle_target().map(|target| target.key.clone());
     if picks.improving && target.is_none() {
         return match &picks.improve_targets {
-            None => centered_spinner(t("oneclient.clusters.instance.steps.bundles.loading")),
-            Some(_) => centered_note(t("oneclient.clusters.instance.steps.bundles.none_improve")),
+            None => centered_spinner(t("solace.clusters.instance.steps.bundles.loading")),
+            Some(_) => centered_note(t("solace.clusters.instance.steps.bundles.none_improve")),
         };
     }
     if picks.bundles.archives.is_empty() {
         return centered_note(if picks.bundles.loaded {
-            t("oneclient.clusters.instance.steps.bundles.none")
+            t("solace.clusters.instance.steps.bundles.none")
         } else {
-            t("oneclient.clusters.instance.steps.bundles.loading")
+            t("solace.clusters.instance.steps.bundles.loading")
         });
     }
 
@@ -994,7 +994,7 @@ fn bundles_step(mut wizard: Wizard, picks: &Picks) -> Element {
             let edit = Button::new()
                 .secondary()
                 .small()
-                .text(t("oneclient.common.edit"))
+                .text(t("solace.common.edit"))
                 .on_press({
                     let name = name.clone();
                     move |e: Event<PressEventData>| {
@@ -1012,9 +1012,9 @@ fn bundles_step(mut wizard: Wizard, picks: &Picks) -> Element {
                     &picks.bundles.names,
                 ),
                 meta: Some(match count {
-                    1 => t("oneclient.clusters.instance.steps.bundle.packages.one").to_string(),
+                    1 => t("solace.clusters.instance.steps.bundle.packages.one").to_string(),
                     many => tf(
-                        "oneclient.clusters.instance.steps.bundle.packages.other",
+                        "solace.clusters.instance.steps.bundle.packages.other",
                         &[&many],
                     ),
                 }),
@@ -1109,7 +1109,7 @@ fn bundle_mods(mut wizard: Wizard, picks: &Picks, archive: &BundleArchive) -> El
                     Button::new()
                         .secondary()
                         .small()
-                        .text(t("oneclient.common.back"))
+                        .text(t("solace.common.back"))
                         .on_press(move |_: Event<PressEventData>| wizard.editing.set(None)),
                 )
                 .child(

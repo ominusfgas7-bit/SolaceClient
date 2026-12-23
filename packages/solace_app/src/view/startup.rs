@@ -37,7 +37,7 @@ impl Component for RecoveryActions {
                     .secondary()
                     .small()
                     .on_press(|_| crate::recovery::open_data_folder())
-                    .text(t("oneclient.startup.recovery.open_data_folder")),
+                    .text(t("solace.startup.recovery.open_data_folder")),
             );
 
         if snapshots > 0 {
@@ -46,7 +46,7 @@ impl Component for RecoveryActions {
                     .primary()
                     .small()
                     .on_press(move |_| crate::recovery::restore_latest(&restore))
-                    .text(t("oneclient.startup.recovery.restore_backup")),
+                    .text(t("solace.startup.recovery.restore_backup")),
             );
         }
 
@@ -55,7 +55,7 @@ impl Component for RecoveryActions {
                 .danger()
                 .small()
                 .on_press(move |_| crate::recovery::reset(&actions))
-                .text(t("oneclient.startup.recovery.reset_database")),
+                .text(t("solace.startup.recovery.reset_database")),
         )
     }
 }
@@ -137,7 +137,7 @@ impl Component for Startup {
             if let Some(err) = launcher.error.as_deref() {
                 let step = if launcher.ready { 2 } else { 1 };
                 (
-                    t("oneclient.startup.error").to_string(),
+                    t("solace.startup.error").to_string(),
                     Some(err.to_string()),
                     step,
                 )
@@ -150,9 +150,9 @@ impl Component for Startup {
                     .or_else(|| entry.progress.map(|(c, t)| format!("{c} / {t}")));
                 (entry.title.clone(), detail, 3)
             } else if launcher.ready {
-                (t("oneclient.startup.fetching").to_string(), None, 2)
+                (t("solace.startup.fetching").to_string(), None, 2)
             } else {
-                (t("oneclient.startup.starting").to_string(), None, 1)
+                (t("solace.startup.starting").to_string(), None, 1)
             };
 
         let is_error = launcher.error.is_some();
@@ -208,7 +208,7 @@ impl Component for Startup {
             .child(crate::theme::wordmark(220., 44., colors::fg_primary()))
             .child(
                 label()
-                    .text(t("oneclient.startup.tagline"))
+                    .text(t("solace.startup.tagline"))
                     .font_size(text_size(15.))
                     .color(colors::fg_primary().with_a(140)),
             )
@@ -234,7 +234,7 @@ impl Component for Startup {
                 })
                 .child(
                     label()
-                        .text(tf("oneclient.startup.data_safe", &[&launcher.data_dir]))
+                        .text(tf("solace.startup.data_safe", &[&launcher.data_dir]))
                         .font_size(text_size(11.))
                         .max_lines(2)
                         .color(colors::fg_secondary().with_a(130)),

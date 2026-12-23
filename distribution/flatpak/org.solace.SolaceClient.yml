@@ -33,11 +33,11 @@ modules:
       - type: file
         url: https://github.com/ominusfgas7-bit/SolaceClient/releases/download/solace-2.14.1/Solace.Client_2.14.1_linux_x86_64.deb
         sha256: 8ac0ea645b78bcd2a9e13cb14e4ab22cc732ddf33b7bea88375cfcba4114d536
-        dest-filename: oneclient.deb
+        dest-filename: solace.deb
       - type: file
         path: org.solace.SolaceClient.metainfo.xml
     build-commands:
-      - ar x oneclient.deb
+      - ar x solace.deb
       - tar xf data.tar.*
       - install -Dm755 usr/bin/solace_app -t /app/bin
       - |

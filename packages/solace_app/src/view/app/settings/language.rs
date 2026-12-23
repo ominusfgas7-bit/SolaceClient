@@ -20,7 +20,7 @@ impl Component for SettingsLanguage {
 
         settings_page()
             .child(section_header(t(
-                "oneclient.settings.language.section.available",
+                "solace.settings.language.section.available",
             )))
             .children(translations::choices().into_iter().map(|code| {
                 let is_selected = code == current;
@@ -71,7 +71,7 @@ fn language_row(code: Option<String>, is_selected: bool, dispatch: Actions) -> i
         .maybe_child(coverage.map(|percentage| {
             label()
                 .text(tf(
-                    "oneclient.onboarding.language.localized",
+                    "solace.onboarding.language.localized",
                     &[&percentage],
                 ))
                 .font_size(text_size(13.))
@@ -91,8 +91,8 @@ inventory::submit! {
     SearchItem {
         id: "language.select",
         icon: IconType::Globe01,
-        title: "oneclient.layout.settings.tab.language",
-        description: "oneclient.layout.search.language.select.description",
+        title: "solace.layout.settings.tab.language",
+        description: "solace.layout.search.language.select.description",
         keywords: &[
             "language", "locale", "english", "spanish", "french", "german", "russian",
             "japanese", "chinese",

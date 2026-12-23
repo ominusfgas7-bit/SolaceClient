@@ -26,11 +26,11 @@ pub fn bundled_install_body(pending: &PendingBundledInstall) -> String {
 
     match &pending.bundled_version {
         Some(bundled) => tf(
-            "oneclient.components.bundled_install_warning.body_pinned",
+            "solace.components.bundled_install_warning.body_pinned",
             &[project, bundled, incoming],
         ),
         None => tf(
-            "oneclient.components.bundled_install_warning.body",
+            "solace.components.bundled_install_warning.body",
             &[project, incoming],
         ),
     }
@@ -82,7 +82,7 @@ impl Component for BundledInstallWarning {
                                     .child(
                                         label()
                                             .text(t(
-                                                "oneclient.components.bundled_install_warning.title",
+                                                "solace.components.bundled_install_warning.title",
                                             ))
                                             .font_size(text_size(16.))
                                             .font_weight(FontWeight::SEMI_BOLD)
@@ -107,7 +107,7 @@ impl Component for BundledInstallWarning {
                                         Button::new()
                                             .secondary()
                                             .on_press(move |_| pending.set(None))
-                                            .text(t("oneclient.common.cancel")),
+                                            .text(t("solace.common.cancel")),
                                     )
                                     .child(
                                         Button::new()
@@ -125,7 +125,7 @@ impl Component for BundledInstallWarning {
                                             })
                                             .child(Icon::new(IconType::Download01).size(14.))
                                             .text(t(
-                                                "oneclient.components.bundled_install_warning.install_anyway",
+                                                "solace.components.bundled_install_warning.install_anyway",
                                             )),
                                     ),
                             ),

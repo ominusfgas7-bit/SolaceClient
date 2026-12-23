@@ -340,7 +340,7 @@ impl Component for AutoScrollFab {
             .icon()
             .width(Size::px(36.))
             .height(Size::px(36.))
-            .tooltip(t("oneclient.components.log_viewer.auto_scroll"))
+            .tooltip(t("solace.components.log_viewer.auto_scroll"))
             .tooltip_placement(TooltipPlacement::Left)
             .on_press(move |_| auto_scroll.toggle())
             .child(Icon::new(IconType::ChevronDown).size(18.));

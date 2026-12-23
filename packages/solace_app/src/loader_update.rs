@@ -67,8 +67,8 @@ pub async fn offer_before_launch(
         LoaderCheck::Nothing => return Some(false),
         LoaderCheck::Updated(loader) => {
             actions
-                .notify(t("oneclient.loader_update.updated.title"))
-                .body(tf("oneclient.loader_update.updated.body", &[&loader]))
+                .notify(t("solace.loader_update.updated.title"))
+                .body(tf("solace.loader_update.updated.body", &[&loader]))
                 .send();
             return Some(true);
         }
@@ -108,20 +108,20 @@ pub async fn offer_before_launch(
 
 fn offer_prompt(current: &str, latest: &str) -> Prompt<Option<PackageUpdateMode>> {
     Prompt::new(
-        t("oneclient.loader_update.title"),
-        tf("oneclient.loader_update.body", &[&latest, &current]),
+        t("solace.loader_update.title"),
+        tf("solace.loader_update.body", &[&latest, &current]),
     )
     .option(
-        Choice::new("loader.update.always", t("oneclient.loader_update.always")),
+        Choice::new("loader.update.always", t("solace.loader_update.always")),
         Some(PackageUpdateMode::Automatic),
     )
     .option(
-        Choice::primary("loader.update.once", t("oneclient.loader_update.once")),
+        Choice::primary("loader.update.once", t("solace.loader_update.once")),
         None,
     )
     .option(
-        Choice::new("loader.update.never", t("oneclient.loader_update.never")),
+        Choice::new("loader.update.never", t("solace.loader_update.never")),
         Some(PackageUpdateMode::Skip),
     )
-    .dismiss(t("oneclient.loader_update.not_now"))
+    .dismiss(t("solace.loader_update.not_now"))
 }

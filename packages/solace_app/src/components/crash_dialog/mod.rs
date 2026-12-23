@@ -143,7 +143,7 @@ fn subtitle(crash: &GameCrash) -> impl IntoElement {
     }
     if crash.played_secs > 0 {
         parts.push(tf(
-            "oneclient.components.crash_dialog.played_for",
+            "solace.components.crash_dialog.played_for",
             &[&format_durations(crash.played_secs as i64)],
         ));
     }
@@ -333,7 +333,7 @@ fn suspects_card(crash: &GameCrash) -> Element {
         .spacing(CARD_SPACING)
         .child(
             label()
-                .text(t("oneclient.components.crash_dialog.suspects.title"))
+                .text(t("solace.components.crash_dialog.suspects.title"))
                 .font_size(text_size(10.))
                 .font_weight(FontWeight::SEMI_BOLD)
                 .color(colors::danger()),
@@ -348,7 +348,7 @@ fn suspects_card(crash: &GameCrash) -> Element {
         )
         .child(
             label()
-                .text(t("oneclient.components.crash_dialog.suspects.hint"))
+                .text(t("solace.components.crash_dialog.suspects.hint"))
                 .font_size(text_size(11.))
                 .width(Size::fill())
                 .max_lines(1)
@@ -375,7 +375,7 @@ fn fixes_section(crash: &GameCrash, confirm: State<Option<String>>) -> Element {
         .child(
             label()
                 .text(tf(
-                    "oneclient.components.crash_dialog.suggestions",
+                    "solace.components.crash_dialog.suggestions",
                     &[&cards.len()],
                 ))
                 .font_size(text_size(11.))
@@ -491,7 +491,7 @@ fn discord_card(mut confirm: State<Option<String>>) -> impl IntoElement {
                 .spacing(2.)
                 .child(
                     label()
-                        .text(t("oneclient.components.crash_dialog.discord.title"))
+                        .text(t("solace.components.crash_dialog.discord.title"))
                         .font_size(text_size(14.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .max_lines(1)
@@ -500,7 +500,7 @@ fn discord_card(mut confirm: State<Option<String>>) -> impl IntoElement {
                 )
                 .child(
                     label()
-                        .text(t("oneclient.components.crash_dialog.discord.body"))
+                        .text(t("solace.components.crash_dialog.discord.body"))
                         .font_size(text_size(12.))
                         .max_lines(1)
                         .width(Size::fill())
@@ -512,7 +512,7 @@ fn discord_card(mut confirm: State<Option<String>>) -> impl IntoElement {
                 .primary()
                 .on_press(move |_| confirm.set(Some(DISCORD_URL.to_string())))
                 .child(Icon::new(IconType::LinkExternal01).size(14.))
-                .text(t("oneclient.components.crash_dialog.discord.join")),
+                .text(t("solace.components.crash_dialog.discord.join")),
         )
 }
 
@@ -580,7 +580,7 @@ fn actions(
         Button::new()
             .ghost()
             .on_press(move |_| close.dismiss_game_crash(cluster_id))
-            .text(t("oneclient.common.close")),
+            .text(t("solace.common.close")),
     )
 }
 
@@ -592,7 +592,7 @@ fn logs_button(cluster_id: i64, dispatch: crate::Actions) -> impl IntoElement {
             let _ = RouterContext::get().push(Route::ClusterLogs { cluster_id });
         })
         .child(Icon::new(IconType::Terminal).size(14.))
-        .text(t("oneclient.components.crash_dialog.view_logs"))
+        .text(t("solace.components.crash_dialog.view_logs"))
 }
 
 fn remedy_button(

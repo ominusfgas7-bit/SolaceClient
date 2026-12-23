@@ -93,18 +93,18 @@ impl Component for NewGroupDialog {
                 .height(Size::fill())
                 .content(Content::Flex)
                 .spacing(14.)
-                .child(dialog_title(t("oneclient.chat.new_group.title"), close))
+                .child(dialog_title(t("solace.chat.new_group.title"), close))
                 .child(
                     TextInput::new(name)
                         .width(Size::fill())
-                        .placeholder(t("oneclient.chat.new_group.name_placeholder")),
+                        .placeholder(t("solace.chat.new_group.name_placeholder")),
                 )
-                .child(section_heading(t("oneclient.chat.new_group.members")))
+                .child(section_heading(t("solace.chat.new_group.members")))
                 .child(member_list(
                     players,
                     chosen,
                     picked,
-                    t("oneclient.chat.new_group.no_friends"),
+                    t("solace.chat.new_group.no_friends"),
                 ))
                 .child(
                     rect()
@@ -115,7 +115,7 @@ impl Component for NewGroupDialog {
                             Button::new()
                                 .primary()
                                 .medium()
-                                .text(t("oneclient.chat.new_group.create"))
+                                .text(t("solace.chat.new_group.create"))
                                 .enabled(can_create)
                                 .on_press(move |_| {
                                     dispatch.create_chat_group(title.clone(), members.clone());
@@ -164,12 +164,12 @@ impl Component for AddMembersDialog {
                 .height(Size::fill())
                 .content(Content::Flex)
                 .spacing(14.)
-                .child(dialog_title(t("oneclient.chat.groups.add_members"), close))
+                .child(dialog_title(t("solace.chat.groups.add_members"), close))
                 .child(member_list(
                     players,
                     chosen,
                     picked,
-                    t("oneclient.chat.groups.no_friends_to_add"),
+                    t("solace.chat.groups.no_friends_to_add"),
                 ))
                 .child(
                     rect()
@@ -180,7 +180,7 @@ impl Component for AddMembersDialog {
                             Button::new()
                                 .primary()
                                 .medium()
-                                .text(t("oneclient.chat.groups.add"))
+                                .text(t("solace.chat.groups.add"))
                                 .enabled(!additions.is_empty())
                                 .on_press(move |_| {
                                     dispatch.add_group_members(group_id, additions.clone());
@@ -222,12 +222,12 @@ impl Component for RenameGroupDialog {
                 .vertical()
                 .width(Size::fill())
                 .spacing(14.)
-                .child(dialog_title(t("oneclient.chat.groups.rename"), close))
+                .child(dialog_title(t("solace.chat.groups.rename"), close))
                 .child(
                     TextInput::new(name)
                         .width(Size::fill())
                         .auto_focus(true)
-                        .placeholder(t("oneclient.chat.new_group.name_placeholder"))
+                        .placeholder(t("solace.chat.new_group.name_placeholder"))
                         .on_submit(move |_| {
                             if can_save {
                                 submit.rename_group(group_id, name.peek().clone());
@@ -244,7 +244,7 @@ impl Component for RenameGroupDialog {
                             Button::new()
                                 .primary()
                                 .medium()
-                                .text(t("oneclient.chat.groups.rename_save"))
+                                .text(t("solace.chat.groups.rename_save"))
                                 .enabled(can_save)
                                 .on_press(move |_| {
                                     dispatch.rename_group(group_id, title.clone());

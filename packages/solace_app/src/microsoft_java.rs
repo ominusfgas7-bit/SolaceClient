@@ -173,30 +173,30 @@ pub async fn offer_for_pinned_cluster(actions: &Actions, cluster_id: ClusterId) 
 
 fn offer_prompt(installed: bool) -> Prompt<MicrosoftJavaAnswer> {
     let closing = if installed {
-        t("oneclient.microsoft_java.offer.closing.installed")
+        t("solace.microsoft_java.offer.closing.installed")
     } else {
-        t("oneclient.microsoft_java.offer.closing.download")
+        t("solace.microsoft_java.offer.closing.download")
     };
 
     Prompt::new(
-        t("oneclient.microsoft_java.offer.title"),
-        tf("oneclient.microsoft_java.offer.body", &[&closing]),
+        t("solace.microsoft_java.offer.title"),
+        tf("solace.microsoft_java.offer.body", &[&closing]),
     )
     .option(
         Choice::new(
             MICROSOFT_JAVA_CHOICE_NEVER,
-            t("oneclient.microsoft_java.offer.never"),
+            t("solace.microsoft_java.offer.never"),
         ),
         MicrosoftJavaAnswer::Never,
     )
     .option(
         Choice::primary(
             MICROSOFT_JAVA_CHOICE_INSTALL,
-            t("oneclient.microsoft_java.offer.proceed"),
+            t("solace.microsoft_java.offer.proceed"),
         ),
         MicrosoftJavaAnswer::Install,
     )
-    .dismiss(t("oneclient.common.cancel"))
+    .dismiss(t("solace.common.cancel"))
 }
 
 fn install_and_unpin(cluster_id: ClusterId, major: u32, refresh: UnboundedSender<()>) {
@@ -212,7 +212,7 @@ fn install_and_unpin(cluster_id: ClusterId, major: u32, refresh: UnboundedSender
             Ok(runtime) => runtime,
             Err(err) => {
                 events
-                    .notify(t("oneclient.microsoft_java.install_failed"))
+                    .notify(t("solace.microsoft_java.install_failed"))
                     .body(err.to_string())
                     .error()
                     .send();
@@ -250,20 +250,20 @@ async fn unpin_to_automatic(
         Ok(_) => {
             let _ = refresh.send(());
             let body = if immediate {
-                tf("oneclient.microsoft_java.switched.immediate", &[&major])
+                tf("solace.microsoft_java.switched.immediate", &[&major])
             } else {
-                tf("oneclient.microsoft_java.switched.next_launch", &[&major])
+                tf("solace.microsoft_java.switched.next_launch", &[&major])
             };
             events
-                .notify(t("oneclient.microsoft_java.switched.title"))
+                .notify(t("solace.microsoft_java.switched.title"))
                 .body(body)
                 .send();
         }
         // Only when installation was successfull and the cluster is not pointing to the new version
         Err(err) => events
-            .notify(t("oneclient.microsoft_java.not_switched.title"))
+            .notify(t("solace.microsoft_java.not_switched.title"))
             .body(tf(
-                "oneclient.microsoft_java.not_switched.body",
+                "solace.microsoft_java.not_switched.body",
                 &[&major, &err],
             ))
             .error()

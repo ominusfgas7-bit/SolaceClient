@@ -51,14 +51,14 @@ impl Component for OnboardingWelcome {
                     .spacing(16.)
                     .child(
                         label()
-                            .text(t("oneclient.onboarding.welcome.title"))
+                            .text(t("solace.onboarding.welcome.title"))
                             .font_size(text_size(56.))
                             .font_weight(FontWeight::BOLD)
                             .color(write_on(colors::fg_primary(), written)),
                     )
                     .child(
                         label()
-                            .text(t("oneclient.onboarding.welcome.subtitle"))
+                            .text(t("solace.onboarding.welcome.subtitle"))
                             .font_size(text_size(18.))
                             .color(colors::fg_secondary())
                             .opacity(rest),

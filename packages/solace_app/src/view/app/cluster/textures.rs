@@ -54,8 +54,8 @@ impl Component for ClusterTextures {
             .child(PacksFolderWatch::new(&cluster, ContentType::ResourcePack))
             .child(
                 PackageManager::new(
-                    t("oneclient.cluster.textures.title"),
-                    t("oneclient.cluster.package_manager.noun.resource_pack.other"),
+                    t("solace.cluster.textures.title"),
+                    t("solace.cluster.package_manager.noun.resource_pack.other"),
                     "texture",
                     ContentType::ResourcePack,
                     self.cluster_id,

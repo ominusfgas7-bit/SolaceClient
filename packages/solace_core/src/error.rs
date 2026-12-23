@@ -218,7 +218,7 @@ mod tests {
 
     #[test]
     fn a_missing_asset_directory_asks_for_a_repair() {
-        let path = "/Users/someone/Library/Application Support/org.Polyfrost.SolaceClient-dev/metadata/assets";
+        let path = "/Users/someone/Library/Application Support/org.SolaceLab.SolaceClient-dev/metadata/assets";
         let err = not_found(path);
 
         assert!(err.indicates_missing_files(), "{err}");

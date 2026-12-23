@@ -148,7 +148,7 @@ impl PackageEntry {
         self.copy_status?;
         let added = chrono::DateTime::parse_from_rfc3339(self.added_at.as_deref()?).ok()?;
         Some(tf(
-            "oneclient.components.package_row.added",
+            "solace.components.package_row.added",
             &[&crate::ui::fmt_local_datetime(added)],
         ))
     }
@@ -156,12 +156,12 @@ impl PackageEntry {
     pub fn copy_badge(&self) -> Option<Element> {
         match self.copy_status? {
             CopyStatus::Loaded => Some(status_tag(
-                t("oneclient.components.package_row.loaded"),
+                t("solace.components.package_row.loaded"),
                 colors::success(),
             )),
             CopyStatus::Skipped => Some(pill(
                 None,
-                t("oneclient.components.package_row.skipped").to_string(),
+                t("solace.components.package_row.skipped").to_string(),
                 colors::fg_secondary(),
             )),
         }
@@ -570,7 +570,7 @@ pub fn package_context_menu(
 ) -> ContextMenu {
     let mut menu = ContextMenu::new(x, y).title(item.name.clone()).action(
         IconType::Check,
-        t("oneclient.components.package_row.select"),
+        t("solace.components.package_row.select"),
         on_select,
     );
 
@@ -580,7 +580,7 @@ pub fn package_context_menu(
         let package_type = package_type.to_string();
         menu = menu.action(
             IconType::LinkExternal01,
-            t("oneclient.components.package_row.view_in_browser"),
+            t("solace.components.package_row.view_in_browser"),
             move |()| {
                 let _ = RouterContext::get().push(Route::BrowserPackage {
                     cluster_id,
@@ -595,7 +595,7 @@ pub fn package_context_menu(
     if let Some(url) = item.github_url.clone() {
         menu = menu.action(
             IconType::LinkExternal01,
-            t("oneclient.components.package_row.view_in_browser"),
+            t("solace.components.package_row.view_in_browser"),
             move |()| {
                 crate::platform::open_url(&url);
             },
@@ -606,7 +606,7 @@ pub fn package_context_menu(
         let file_name = item.cluster_file_name.clone();
         menu = menu.action(
             IconType::Folder,
-            t("oneclient.components.package_row.view_in_folder"),
+            t("solace.components.package_row.view_in_folder"),
             EventHandler::new_current(move |()| {
                 reveal_in_cluster(cluster_id, content_type, file_name.clone())
             }),
@@ -616,7 +616,7 @@ pub fn package_context_menu(
     if let Some(on_check_update) = on_check_update {
         menu = menu.action(
             IconType::RefreshCw01,
-            t("oneclient.components.package_row.check_update"),
+            t("solace.components.package_row.check_update"),
             on_check_update,
         );
     }
@@ -627,13 +627,13 @@ pub fn package_context_menu(
         menu = if item.deleted {
             menu.separator().action(
                 IconType::RefreshCcw02,
-                t("oneclient.components.package_row.restore"),
+                t("solace.components.package_row.restore"),
                 on_bundled,
             )
         } else {
             menu.separator().danger_action(
                 IconType::Trash01,
-                t("oneclient.common.delete"),
+                t("solace.common.delete"),
                 on_bundled,
             )
         };
@@ -650,7 +650,7 @@ pub fn package_context_menu(
         let name = item.name.clone();
         menu = menu.separator().danger_action(
             IconType::Trash01,
-            t("oneclient.common.delete"),
+            t("solace.common.delete"),
             move |()| on_delete.call((name.clone(), hash.clone())),
         );
     }
@@ -877,7 +877,7 @@ fn grid_meta(
         meta_text(item.provider.to_string(), muted)
     } else {
         meta_text(
-            t("oneclient.components.package_row.local_file").to_string(),
+            t("solace.components.package_row.local_file").to_string(),
             muted,
         )
     };
@@ -886,7 +886,7 @@ fn grid_meta(
     if !item.author.is_empty() {
         parts.push(meta_text(
             tf(
-                "oneclient.components.package_row.by_author",
+                "solace.components.package_row.by_author",
                 &[&item.author],
             ),
             muted,
@@ -1053,7 +1053,7 @@ fn package_info(
     let title = item.name.clone();
     let author = (!item.author.is_empty()).then(|| {
         tf(
-            "oneclient.components.package_row.by_author",
+            "solace.components.package_row.by_author",
             &[&item.author],
         )
     });
@@ -1223,7 +1223,7 @@ pub fn github_badge() -> Element {
 
 fn outdated_badge() -> Element {
     status_tag(
-        t("oneclient.components.package_row.update_available"),
+        t("solace.components.package_row.update_available"),
         colors::brand(),
     )
 }
@@ -1240,19 +1240,19 @@ fn copies_button(ignored: usize, on_press: EventHandler<()>) -> Element {
                 .size(12.)
                 .color(colors::brand())
                 .into_element(),
-            tf("oneclient.components.package_row.copies", &[&(ignored + 1)]),
+            tf("solace.components.package_row.copies", &[&(ignored + 1)]),
             colors::brand(),
         ))
         .into_element()
 }
 
 fn new_badge() -> Element {
-    status_tag(t("oneclient.components.package_row.new"), colors::success())
+    status_tag(t("solace.components.package_row.new"), colors::success())
 }
 
 fn updated_badge() -> Element {
     status_tag(
-        t("oneclient.components.package_row.updated"),
+        t("solace.components.package_row.updated"),
         colors::success(),
     )
 }
@@ -1294,7 +1294,7 @@ fn local_badge() -> Element {
             .size(12.)
             .color(colors::fg_secondary())
             .into_element(),
-        t("oneclient.components.package_row.local_file").to_string(),
+        t("solace.components.package_row.local_file").to_string(),
     )
 }
 

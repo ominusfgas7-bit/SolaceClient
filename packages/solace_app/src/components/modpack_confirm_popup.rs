@@ -126,23 +126,23 @@ fn content_line(summary: &ModpackSummary) -> String {
     let parts: Vec<String> = [
         (
             summary.mods,
-            t("oneclient.components.modpack_confirm.content.mods.one"),
-            t("oneclient.components.modpack_confirm.content.mods.other"),
+            t("solace.components.modpack_confirm.content.mods.one"),
+            t("solace.components.modpack_confirm.content.mods.other"),
         ),
         (
             summary.resource_packs,
-            t("oneclient.components.modpack_confirm.content.resource_packs.one"),
-            t("oneclient.components.modpack_confirm.content.resource_packs.other"),
+            t("solace.components.modpack_confirm.content.resource_packs.one"),
+            t("solace.components.modpack_confirm.content.resource_packs.other"),
         ),
         (
             summary.shaders,
-            t("oneclient.components.modpack_confirm.content.shaders.one"),
-            t("oneclient.components.modpack_confirm.content.shaders.other"),
+            t("solace.components.modpack_confirm.content.shaders.one"),
+            t("solace.components.modpack_confirm.content.shaders.other"),
         ),
         (
             summary.other_files,
-            t("oneclient.components.modpack_confirm.content.other_files.one"),
-            t("oneclient.components.modpack_confirm.content.other_files.other"),
+            t("solace.components.modpack_confirm.content.other_files.one"),
+            t("solace.components.modpack_confirm.content.other_files.other"),
         ),
     ]
     .into_iter()
@@ -151,7 +151,7 @@ fn content_line(summary: &ModpackSummary) -> String {
     .collect();
 
     if parts.is_empty() {
-        t("oneclient.components.modpack_confirm.content.configs_only").to_string()
+        t("solace.components.modpack_confirm.content.configs_only").to_string()
     } else {
         parts.join(", ")
     }
@@ -163,8 +163,8 @@ fn notes(summary: &ModpackSummary) -> Vec<(String, Color)> {
         notes.push((
             count_label(
                 summary.optional,
-                t("oneclient.components.modpack_confirm.note.optional.one"),
-                t("oneclient.components.modpack_confirm.note.optional.other"),
+                t("solace.components.modpack_confirm.note.optional.one"),
+                t("solace.components.modpack_confirm.note.optional.other"),
             ),
             colors::fg_secondary(),
         ));
@@ -173,8 +173,8 @@ fn notes(summary: &ModpackSummary) -> Vec<(String, Color)> {
         notes.push((
             count_label(
                 summary.manual,
-                t("oneclient.components.modpack_confirm.note.manual.one"),
-                t("oneclient.components.modpack_confirm.note.manual.other"),
+                t("solace.components.modpack_confirm.note.manual.one"),
+                t("solace.components.modpack_confirm.note.manual.other"),
             ),
             colors::code_warn(),
         ));
@@ -183,8 +183,8 @@ fn notes(summary: &ModpackSummary) -> Vec<(String, Color)> {
         notes.push((
             count_label(
                 summary.unresolved,
-                t("oneclient.components.modpack_confirm.note.unresolved.one"),
-                t("oneclient.components.modpack_confirm.note.unresolved.other"),
+                t("solace.components.modpack_confirm.note.unresolved.one"),
+                t("solace.components.modpack_confirm.note.unresolved.other"),
             ),
             colors::danger(),
         ));
@@ -220,32 +220,32 @@ fn intro(confirm: &ModpackConfirm) -> (String, String) {
     match &confirm.import {
         None => (
             tf(
-                "oneclient.components.modpack_confirm.intro.new.title",
+                "solace.components.modpack_confirm.intro.new.title",
                 &[&confirm.pack_name],
             ),
             tf(
-                "oneclient.components.modpack_confirm.intro.new.body",
+                "solace.components.modpack_confirm.intro.new.body",
                 &[&confirm.source],
             ),
         ),
         Some(import) => {
             let detail = match &import.previous_version {
                 Some(version) if !version.trim().is_empty() => tf(
-                    "oneclient.components.modpack_confirm.intro.replace_version",
+                    "solace.components.modpack_confirm.intro.replace_version",
                     &[version, &import.cluster_name],
                 ),
                 Some(_) => tf(
-                    "oneclient.components.modpack_confirm.intro.replace",
+                    "solace.components.modpack_confirm.intro.replace",
                     &[&import.cluster_name],
                 ),
                 None => tf(
-                    "oneclient.components.modpack_confirm.intro.merge",
+                    "solace.components.modpack_confirm.intro.merge",
                     &[&import.cluster_name],
                 ),
             };
             (
                 tf(
-                    "oneclient.components.modpack_confirm.intro.import.title",
+                    "solace.components.modpack_confirm.intro.import.title",
                     &[&confirm.pack_name, &import.cluster_name],
                 ),
                 detail,
@@ -263,18 +263,18 @@ fn dialog(
 ) -> impl IntoElement {
     let summary = &confirm.summary;
     let version = if confirm.version.trim().is_empty() {
-        t("oneclient.components.modpack_confirm.version_unknown").to_string()
+        t("solace.components.modpack_confirm.version_unknown").to_string()
     } else {
         confirm.version.clone()
     };
 
     let mut facts = vec![
         fact(
-            t("oneclient.components.modpack_confirm.fact.instance"),
+            t("solace.components.modpack_confirm.fact.instance"),
             confirm.instance_name.clone(),
         ),
         fact(
-            t("oneclient.components.modpack_confirm.fact.version"),
+            t("solace.components.modpack_confirm.fact.version"),
             version,
         ),
         fact(
@@ -282,15 +282,15 @@ fn dialog(
             format!("{} · {}", confirm.mc_version, confirm.loader),
         ),
         fact(
-            t("oneclient.components.modpack_confirm.fact.content"),
+            t("solace.components.modpack_confirm.fact.content"),
             content_line(summary),
         ),
     ];
     if summary.download_bytes > 0 {
         facts.push(fact(
-            t("oneclient.components.modpack_confirm.fact.download"),
+            t("solace.components.modpack_confirm.fact.download"),
             tf(
-                "oneclient.components.modpack_confirm.fact.download_size",
+                "solace.components.modpack_confirm.fact.download_size",
                 &[&format_size(summary.download_bytes)],
             ),
         ));
@@ -338,17 +338,17 @@ fn dialog(
         (summary.unverified > 0).then(|| unverified_card(summary.unverified).into_element());
     let unchecked = if confirm.mods_unchecked {
         Some(caution_card(
-            t("oneclient.components.modpack_confirm.unchecked.title"),
-            t("oneclient.components.modpack_confirm.unchecked.body"),
+            t("solace.components.modpack_confirm.unchecked.title"),
+            t("solace.components.modpack_confirm.unchecked.body"),
         ))
     } else if confirm.mods_unconfirmed > 0 {
         Some(caution_card(
             count_label(
                 confirm.mods_unconfirmed,
-                t("oneclient.components.modpack_confirm.unconfirmed.title.one"),
-                t("oneclient.components.modpack_confirm.unconfirmed.title.other"),
+                t("solace.components.modpack_confirm.unconfirmed.title.one"),
+                t("solace.components.modpack_confirm.unconfirmed.title.other"),
             ),
-            t("oneclient.components.modpack_confirm.unconfirmed.body"),
+            t("solace.components.modpack_confirm.unconfirmed.body"),
         ))
     } else {
         None
@@ -367,14 +367,14 @@ fn dialog(
     let add_button = match (warned, importing) {
         (true, true) => add_button
             .danger()
-            .text(t("oneclient.components.modpack_confirm.add_anyway")),
+            .text(t("solace.components.modpack_confirm.add_anyway")),
         (true, false) => add_button
             .danger()
-            .text(t("oneclient.components.modpack_confirm.install_anyway")),
+            .text(t("solace.components.modpack_confirm.install_anyway")),
         (false, _) => add_button
             .primary()
             .child(Icon::new(IconType::Plus).size(15.))
-            .text(t("oneclient.components.modpack_confirm.add")),
+            .text(t("solace.components.modpack_confirm.add")),
     };
 
     rect()
@@ -482,7 +482,7 @@ fn dialog(
                             Button::new()
                                 .ghost()
                                 .on_press(move |_| cancel.cancel_modpack())
-                                .text(t("oneclient.common.cancel")),
+                                .text(t("solace.common.cancel")),
                         )
                         .child(add_button),
                 ),
@@ -494,7 +494,7 @@ fn shared_section(preview: &SharedPreview) -> Element {
     let mut lines = vec![
         label()
             .text(tf(
-                "oneclient.components.modpack_confirm.shared.linked",
+                "solace.components.modpack_confirm.shared.linked",
                 &[&preview.code],
             ))
             .font_size(text_size(12.))
@@ -507,8 +507,8 @@ fn shared_section(preview: &SharedPreview) -> Element {
             label()
                 .text(count_label(
                     unverified,
-                    t("oneclient.components.modpack_confirm.shared.unverified.one"),
-                    t("oneclient.components.modpack_confirm.shared.unverified.other"),
+                    t("solace.components.modpack_confirm.shared.unverified.one"),
+                    t("solace.components.modpack_confirm.shared.unverified.other"),
                 ))
                 .font_size(text_size(12.))
                 .max_lines(3)
@@ -521,8 +521,8 @@ fn shared_section(preview: &SharedPreview) -> Element {
             label()
                 .text(count_label(
                     preview.settings,
-                    t("oneclient.components.modpack_confirm.shared.settings.one"),
-                    t("oneclient.components.modpack_confirm.shared.settings.other"),
+                    t("solace.components.modpack_confirm.shared.settings.one"),
+                    t("solace.components.modpack_confirm.shared.settings.other"),
                 ))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary())
@@ -577,7 +577,7 @@ fn shared_section(preview: &SharedPreview) -> Element {
                 .border(border_all_color(1., colors::component_border()))
                 .child(
                     label()
-                        .text(t("oneclient.components.modpack_confirm.shared.inside"))
+                        .text(t("solace.components.modpack_confirm.shared.inside"))
                         .font_size(text_size(12.5))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_primary()),
@@ -585,7 +585,7 @@ fn shared_section(preview: &SharedPreview) -> Element {
                 .children(rows)
                 .maybe_child(preview.truncated.then(|| {
                     label()
-                        .text(t("oneclient.components.modpack_confirm.shared.more"))
+                        .text(t("solace.components.modpack_confirm.shared.more"))
                         .font_size(text_size(12.))
                         .color(colors::fg_secondary())
                         .into_element()
@@ -611,12 +611,12 @@ fn existing_section(pack: &ExistingPackView, existing: State<ExistingPack>) -> i
             label()
                 .text(if pack.version.trim().is_empty() {
                     tf(
-                        "oneclient.components.modpack_confirm.existing.body",
+                        "solace.components.modpack_confirm.existing.body",
                         &[&pack.name],
                     )
                 } else {
                     tf(
-                        "oneclient.components.modpack_confirm.existing.body_version",
+                        "solace.components.modpack_confirm.existing.body_version",
                         &[&pack.name, &pack.version],
                     )
                 })
@@ -629,12 +629,12 @@ fn existing_section(pack: &ExistingPackView, existing: State<ExistingPack>) -> i
                 .horizontal()
                 .spacing(8.)
                 .child(choice_button(
-                    t("oneclient.components.modpack_confirm.existing.replace"),
+                    t("solace.components.modpack_confirm.existing.replace"),
                     current == ExistingPack::Replace,
                     move || replace.set(ExistingPack::Replace),
                 ))
                 .child(choice_button(
-                    t("oneclient.components.modpack_confirm.existing.keep_both"),
+                    t("solace.components.modpack_confirm.existing.keep_both"),
                     current == ExistingPack::KeepBoth,
                     move || keep_both.set(ExistingPack::KeepBoth),
                 )),
@@ -658,7 +658,7 @@ fn flagged_pack_section(pack_name: &str, flagged: &FlaggedModpack) -> impl IntoE
                 )
                 .child(
                     label()
-                        .text(t("oneclient.components.modpack_confirm.flagged_pack.title"))
+                        .text(t("solace.components.modpack_confirm.flagged_pack.title"))
                         .font_size(text_size(14.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_primary()),
@@ -667,7 +667,7 @@ fn flagged_pack_section(pack_name: &str, flagged: &FlaggedModpack) -> impl IntoE
         .child(
             label()
                 .text(tf(
-                    "oneclient.components.modpack_confirm.flagged_pack.body",
+                    "solace.components.modpack_confirm.flagged_pack.body",
                     &[&pack_name],
                 ))
                 .font_size(text_size(12.))
@@ -686,16 +686,16 @@ fn unlisted_section(mods: &[UnlistedMod]) -> impl IntoElement {
     warning_card(
         count_label(
             mods.len(),
-            t("oneclient.components.modpack_confirm.unlisted.title.one"),
-            t("oneclient.components.modpack_confirm.unlisted.title.other"),
+            t("solace.components.modpack_confirm.unlisted.title.one"),
+            t("solace.components.modpack_confirm.unlisted.title.other"),
         ),
-        t("oneclient.components.modpack_confirm.unlisted.body"),
+        t("solace.components.modpack_confirm.unlisted.body"),
     )
     .child(warning_list(mods.iter().map(|unlisted| {
         let origin = if unlisted.bundled {
-            t("oneclient.components.modpack_confirm.unlisted.bundled")
+            t("solace.components.modpack_confirm.unlisted.bundled")
         } else {
-            t("oneclient.components.modpack_confirm.unlisted.external")
+            t("solace.components.modpack_confirm.unlisted.external")
         };
         (unlisted.name.clone(), Some(origin.to_string()))
     })))
@@ -705,13 +705,13 @@ fn unverified_card(count: usize) -> impl IntoElement {
     warning_card(
         count_label(
             count,
-            t("oneclient.components.modpack_confirm.unverified.title.one"),
-            t("oneclient.components.modpack_confirm.unverified.title.other"),
+            t("solace.components.modpack_confirm.unverified.title.one"),
+            t("solace.components.modpack_confirm.unverified.title.other"),
         ),
         count_label(
             count,
-            t("oneclient.components.modpack_confirm.unverified.body.one"),
-            t("oneclient.components.modpack_confirm.unverified.body.other"),
+            t("solace.components.modpack_confirm.unverified.body.one"),
+            t("solace.components.modpack_confirm.unverified.body.other"),
         ),
     )
 }
@@ -740,8 +740,8 @@ fn flagged_section(
                     label()
                         .text(count_label(
                             count,
-                            t("oneclient.components.modpack_confirm.flagged.title.one"),
-                            t("oneclient.components.modpack_confirm.flagged.title.other"),
+                            t("solace.components.modpack_confirm.flagged.title.one"),
+                            t("solace.components.modpack_confirm.flagged.title.other"),
                         ))
                         .font_size(text_size(14.))
                         .font_weight(FontWeight::SEMI_BOLD)
@@ -750,7 +750,7 @@ fn flagged_section(
         )
         .child(
             label()
-                .text(t("oneclient.components.modpack_confirm.flagged.body"))
+                .text(t("solace.components.modpack_confirm.flagged.body"))
                 .font_size(text_size(12.))
                 .max_lines(3)
                 .color(colors::fg_secondary()),
@@ -815,12 +815,12 @@ impl Component for FlaggedCard {
                             .color(colors::fg_primary()),
                     )
                     .child(choice_button(
-                        t("oneclient.components.modpack_confirm.flagged.skip"),
+                        t("solace.components.modpack_confirm.flagged.skip"),
                         choice == FlaggedChoice::Skip,
                         move || choose(skip_id.clone(), FlaggedChoice::Skip),
                     ))
                     .child(choice_button(
-                        t("oneclient.components.modpack_confirm.flagged.keep"),
+                        t("solace.components.modpack_confirm.flagged.keep"),
                         choice == FlaggedChoice::Keep,
                         move || choose(keep_id.clone(), FlaggedChoice::Keep),
                     )),
@@ -835,7 +835,7 @@ impl Component for FlaggedCard {
                 .child(
                     label()
                         .text(t(
-                            "oneclient.components.modpack_confirm.flagged.alternatives",
+                            "solace.components.modpack_confirm.flagged.alternatives",
                         ))
                         .font_size(text_size(12.))
                         .color(colors::fg_secondary()),
@@ -886,7 +886,7 @@ impl Component for AlternativeChoice {
         let installable = self.alternative.version_id.is_some();
         let version = self.alternative.version_number.clone().unwrap_or_else(|| {
             tf(
-                "oneclient.components.flagged_install_popup.no_version",
+                "solace.components.flagged_install_popup.no_version",
                 &[&self.mc_version],
             )
         });
@@ -904,10 +904,10 @@ impl Component for AlternativeChoice {
             button
                 .primary()
                 .child(Icon::new(IconType::Check).size(14.))
-                .text(t("oneclient.components.modpack_confirm.flagged.selected"))
+                .text(t("solace.components.modpack_confirm.flagged.selected"))
         } else {
             button.secondary().text(t(
-                "oneclient.components.modpack_confirm.flagged.use_instead",
+                "solace.components.modpack_confirm.flagged.use_instead",
             ))
         };
 

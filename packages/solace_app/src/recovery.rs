@@ -27,7 +27,7 @@ pub fn open_data_folder() {
 pub fn restore_latest(actions: &Actions) {
     let Some(path) = database_path() else { return };
     let Some(snapshot) = snapshots().into_iter().next() else {
-        set_error(actions, t("oneclient.recovery.no_snapshots").to_owned());
+        set_error(actions, t("solace.recovery.no_snapshots").to_owned());
         return;
     };
 
@@ -35,7 +35,7 @@ pub fn restore_latest(actions: &Actions) {
     spawn_global(async move {
         match off_ui_blocking(move || solace_db::backup::restore(&path, &snapshot)).await {
             Ok(_) => retry(&actions),
-            Err(err) => set_error(&actions, tf("oneclient.recovery.restore_failed", &[&err])),
+            Err(err) => set_error(&actions, tf("solace.recovery.restore_failed", &[&err])),
         }
     });
 }
@@ -47,7 +47,7 @@ pub fn reset(actions: &Actions) {
     spawn_global(async move {
         match off_ui_blocking(move || solace_db::backup::reset(&path)).await {
             Ok(_) => retry(&actions),
-            Err(err) => set_error(&actions, tf("oneclient.recovery.reset_failed", &[&err])),
+            Err(err) => set_error(&actions, tf("solace.recovery.reset_failed", &[&err])),
         }
     });
 }

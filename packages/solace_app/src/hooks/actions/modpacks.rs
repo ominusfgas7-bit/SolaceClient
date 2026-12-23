@@ -149,41 +149,41 @@ impl ModpackJob {
     fn texts(&self) -> JobTexts {
         match self {
             Self::Install(_) => JobTexts {
-                progress: t("oneclient.actions.modpacks.texts.install.progress"),
-                done: t("oneclient.actions.modpacks.texts.install.done"),
-                problems: t("oneclient.actions.modpacks.texts.install.problems"),
-                failed: t("oneclient.actions.modpacks.texts.install.failed"),
+                progress: t("solace.actions.modpacks.texts.install.progress"),
+                done: t("solace.actions.modpacks.texts.install.done"),
+                problems: t("solace.actions.modpacks.texts.install.problems"),
+                failed: t("solace.actions.modpacks.texts.install.failed"),
             },
             Self::Import { .. } => JobTexts {
-                progress: t("oneclient.actions.modpacks.texts.import.progress"),
-                done: t("oneclient.actions.modpacks.texts.import.done"),
-                problems: t("oneclient.actions.modpacks.texts.import.problems"),
-                failed: t("oneclient.actions.modpacks.texts.import.failed"),
+                progress: t("solace.actions.modpacks.texts.import.progress"),
+                done: t("solace.actions.modpacks.texts.import.done"),
+                problems: t("solace.actions.modpacks.texts.import.problems"),
+                failed: t("solace.actions.modpacks.texts.import.failed"),
             },
             Self::Update { .. } => JobTexts {
-                progress: t("oneclient.actions.modpacks.texts.update.progress"),
-                done: t("oneclient.actions.modpacks.texts.update.done"),
-                problems: t("oneclient.actions.modpacks.texts.update.problems"),
-                failed: t("oneclient.actions.modpacks.texts.update.failed"),
+                progress: t("solace.actions.modpacks.texts.update.progress"),
+                done: t("solace.actions.modpacks.texts.update.done"),
+                problems: t("solace.actions.modpacks.texts.update.problems"),
+                failed: t("solace.actions.modpacks.texts.update.failed"),
             },
             Self::Repair { .. } => JobTexts {
-                progress: t("oneclient.actions.modpacks.texts.repair.progress"),
-                done: t("oneclient.actions.modpacks.texts.repair.done"),
-                problems: t("oneclient.actions.modpacks.texts.repair.problems"),
-                failed: t("oneclient.actions.modpacks.texts.repair.failed"),
+                progress: t("solace.actions.modpacks.texts.repair.progress"),
+                done: t("solace.actions.modpacks.texts.repair.done"),
+                problems: t("solace.actions.modpacks.texts.repair.problems"),
+                failed: t("solace.actions.modpacks.texts.repair.failed"),
             },
         }
     }
 
     fn done_body(&self, cluster_name: &str) -> String {
         match self {
-            Self::Install(_) => tf("oneclient.actions.modpacks.done.install", &[&cluster_name]),
+            Self::Install(_) => tf("solace.actions.modpacks.done.install", &[&cluster_name]),
             Self::Import { import, .. } => tf(
-                "oneclient.actions.modpacks.done.import",
+                "solace.actions.modpacks.done.import",
                 &[&import.pack_name(), &cluster_name],
             ),
-            Self::Update { .. } => tf("oneclient.actions.modpacks.done.update", &[&cluster_name]),
-            Self::Repair { .. } => tf("oneclient.actions.modpacks.done.repair", &[&cluster_name]),
+            Self::Update { .. } => tf("solace.actions.modpacks.done.update", &[&cluster_name]),
+            Self::Repair { .. } => tf("solace.actions.modpacks.done.repair", &[&cluster_name]),
         }
     }
 }
@@ -191,7 +191,7 @@ impl ModpackJob {
 fn confirm_view(prepared: &PreparedModpack) -> ModpackConfirm {
     let manifest = &prepared.manifest;
     let loader = match (&manifest.loader, &manifest.loader_version) {
-        (loader, _) if !loader.is_modded() => t("oneclient.actions.modpacks.vanilla").to_string(),
+        (loader, _) if !loader.is_modded() => t("solace.actions.modpacks.vanilla").to_string(),
         (loader, Some(version)) => format!("{loader} {version}"),
         (loader, None) => loader.to_string(),
     };
@@ -200,7 +200,7 @@ fn confirm_view(prepared: &PreparedModpack) -> ModpackConfirm {
         ModpackSource::File(path) => path
             .file_name()
             .map(|name| name.to_string_lossy().into_owned())
-            .unwrap_or_else(|| t("oneclient.actions.modpacks.a_file").to_string()),
+            .unwrap_or_else(|| t("solace.actions.modpacks.a_file").to_string()),
     };
 
     let (pack_name, version) = match &prepared.share {
@@ -210,7 +210,7 @@ fn confirm_view(prepared: &PreparedModpack) -> ModpackConfirm {
         ),
         Some(shared) => (
             shared.share.name.clone(),
-            t("oneclient.actions.modpacks.shared_instance").to_string(),
+            t("solace.actions.modpacks.shared_instance").to_string(),
         ),
         None if manifest.name.trim().is_empty() => {
             (prepared.instance_name.clone(), manifest.version.clone())
@@ -224,8 +224,8 @@ fn confirm_view(prepared: &PreparedModpack) -> ModpackConfirm {
     {
         notices.push(count_label(
             shared.share.settings.len(),
-            t("oneclient.actions.modpacks.shared_settings.one"),
-            t("oneclient.actions.modpacks.shared_settings.other"),
+            t("solace.actions.modpacks.shared_settings.one"),
+            t("solace.actions.modpacks.shared_settings.other"),
         ));
     }
 
@@ -275,14 +275,14 @@ fn import_notes(import: &PreparedImport) -> Vec<(String, bool)> {
     match &import.loader {
         LoaderPlan::Raise { from, to } => notes.push((
             tf(
-                "oneclient.actions.modpacks.notes.loader_raise",
+                "solace.actions.modpacks.notes.loader_raise",
                 &[&loader, &from, &to],
             ),
             false,
         )),
         LoaderPlan::Behind { current, needed } => notes.push((
             tf(
-                "oneclient.actions.modpacks.notes.loader_behind",
+                "solace.actions.modpacks.notes.loader_behind",
                 &[&loader, &needed, &import.cluster_name, &current],
             ),
             true,
@@ -292,7 +292,7 @@ fn import_notes(import: &PreparedImport) -> Vec<(String, bool)> {
     if import.shared_game_dir {
         notes.push((
             tf(
-                "oneclient.actions.modpacks.notes.shared_game_dir",
+                "solace.actions.modpacks.notes.shared_game_dir",
                 &[&import.cluster_name],
             ),
             false,
@@ -334,8 +334,8 @@ fn split_choices(
 impl Actions {
     fn claim_modpack_job(&self, target: Option<ClusterId>) -> bool {
         if super::external_import::import_running() {
-            self.notify(t("oneclient.actions.modpacks.busy.import"))
-                .body(t("oneclient.actions.modpacks.busy.body"))
+            self.notify(t("solace.actions.modpacks.busy.import"))
+                .body(t("solace.actions.modpacks.busy.body"))
                 .error()
                 .send();
             return false;
@@ -348,8 +348,8 @@ impl Actions {
             _ => false,
         });
         if !claimed {
-            self.notify(t("oneclient.actions.modpacks.busy.install"))
-                .body(t("oneclient.actions.modpacks.busy.body"))
+            self.notify(t("solace.actions.modpacks.busy.install"))
+                .body(t("solace.actions.modpacks.busy.body"))
                 .error()
                 .send();
             return false;
@@ -408,8 +408,8 @@ impl Actions {
             && (super::external_import::import_running() || !modpack_job_idle())
         {
             waiting().push_back((source, choices));
-            self.notify(t("oneclient.actions.modpacks.queued.title"))
-                .body(t("oneclient.actions.modpacks.queued.body"))
+            self.notify(t("solace.actions.modpacks.queued.title"))
+                .body(t("solace.actions.modpacks.queued.body"))
                 .send();
             return;
         }
@@ -452,7 +452,7 @@ impl Actions {
                     }
                     let session = GroupedProgressSession::start(
                         &state.services.events,
-                        t("oneclient.actions.modpacks.reading"),
+                        t("solace.actions.modpacks.reading"),
                     );
                     let prepared = prepare_modpack(&state, &source, Some(&session)).await;
                     session.finish();
@@ -473,7 +473,7 @@ impl Actions {
                     let mut view = confirm_view(&prepared);
                     if queued {
                         view.notices
-                            .insert(0, t("oneclient.actions.modpacks.queued_notice").to_string());
+                            .insert(0, t("solace.actions.modpacks.queued_notice").to_string());
                     }
                     with_slot(|slot| *slot = JobSlot::AwaitingConfirm(Box::new(prepared)));
                     actions.with_engine(move |app| app.notifications.open_modpack_confirm(view));
@@ -481,7 +481,7 @@ impl Actions {
                 Err(err) => {
                     tracing::warn!(error = %err, "could not read the modpack");
                     actions
-                        .notify(t("oneclient.actions.modpacks.read_failed"))
+                        .notify(t("solace.actions.modpacks.read_failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -530,7 +530,7 @@ impl Actions {
                 async move {
                     let session = GroupedProgressSession::start(
                         &state.services.events,
-                        t("oneclient.actions.modpacks.reading"),
+                        t("solace.actions.modpacks.reading"),
                     );
                     let prepared =
                         prepare_modpack_import(&state, cluster_id, &source, Some(&session)).await;
@@ -549,7 +549,7 @@ impl Actions {
                 Err(err) => {
                     tracing::warn!(cluster_id, error = %err, "could not prepare the modpack import");
                     actions
-                        .notify(t("oneclient.actions.modpacks.texts.import.failed"))
+                        .notify(t("solace.actions.modpacks.texts.import.failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -614,15 +614,15 @@ impl Actions {
             match removed {
                 Ok(failed) if failed.is_empty() => {
                     actions
-                        .notify(t("oneclient.actions.modpacks.removed.title"))
-                        .body(tf("oneclient.actions.modpacks.removed.body", &[&name]))
+                        .notify(t("solace.actions.modpacks.removed.title"))
+                        .body(tf("solace.actions.modpacks.removed.body", &[&name]))
                         .send();
                 }
                 Ok(failed) => {
                     actions
-                        .notify(t("oneclient.actions.modpacks.partly_removed.title"))
+                        .notify(t("solace.actions.modpacks.partly_removed.title"))
                         .body(tf(
-                            "oneclient.actions.modpacks.partly_removed.body",
+                            "solace.actions.modpacks.partly_removed.body",
                             &[&failed.len(), &name],
                         ))
                         .error()
@@ -631,7 +631,7 @@ impl Actions {
                 Err(err) => {
                     tracing::warn!(cluster_id, error = %err, "could not remove the modpack");
                     actions
-                        .notify(t("oneclient.actions.modpacks.remove_failed"))
+                        .notify(t("solace.actions.modpacks.remove_failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -664,7 +664,7 @@ impl Actions {
             crate::hooks::invalidate_cluster_queries().await;
             if let Some(reason) = failure {
                 actions
-                    .notify(tf("oneclient.mutations.take_bundles_failed", &[&name]))
+                    .notify(tf("solace.mutations.take_bundles_failed", &[&name]))
                     .body(reason)
                     .error()
                     .send();
@@ -678,8 +678,8 @@ impl Actions {
             .await
             .is_some();
         if syncing {
-            self.notify(t("oneclient.actions.launch.syncing"))
-                .body(t("oneclient.actions.modpacks.sync_busy"))
+            self.notify(t("solace.actions.launch.syncing"))
+                .body(t("solace.actions.modpacks.sync_busy"))
                 .error()
                 .send();
             self.release_modpack_job();
@@ -719,22 +719,22 @@ impl Actions {
 
     fn refuse_while_running(&self, cluster_id: ClusterId) -> bool {
         if super::share::exporting(cluster_id) {
-            self.notify(t("oneclient.actions.modpacks.blocked.exporting.title"))
-                .body(t("oneclient.actions.modpacks.blocked.exporting.body"))
+            self.notify(t("solace.actions.modpacks.blocked.exporting.title"))
+                .body(t("solace.actions.modpacks.blocked.exporting.body"))
                 .error()
                 .send();
             return true;
         }
         if solace_core::clusters::is_resetting(cluster_id) {
-            self.notify(t("oneclient.actions.modpacks.blocked.resetting.title"))
-                .body(t("oneclient.actions.modpacks.blocked.resetting.body"))
+            self.notify(t("solace.actions.modpacks.blocked.resetting.title"))
+                .body(t("solace.actions.modpacks.blocked.resetting.body"))
                 .error()
                 .send();
             return true;
         }
         if self.station.peek().installs.cluster_installing(cluster_id) {
-            self.notify(t("oneclient.actions.modpacks.blocked.installing.title"))
-                .body(t("oneclient.actions.modpacks.blocked.installing.body"))
+            self.notify(t("solace.actions.modpacks.blocked.installing.title"))
+                .body(t("solace.actions.modpacks.blocked.installing.body"))
                 .error()
                 .send();
             return true;
@@ -745,8 +745,8 @@ impl Actions {
         let running = self.station.peek().game.is_launch_pending(cluster_id)
             || launcher::state().is_ok_and(|state| state.games.is_active(cluster_id));
         if running {
-            self.notify(t("oneclient.actions.modpacks.blocked.running.title"))
-                .body(t("oneclient.actions.modpacks.blocked.running.body"))
+            self.notify(t("solace.actions.modpacks.blocked.running.title"))
+                .body(t("solace.actions.modpacks.blocked.running.body"))
                 .error()
                 .send();
         }
@@ -896,10 +896,10 @@ impl Actions {
                             crate::hooks::invalidate_cluster_queries().await;
                             match removed {
                                 Ok(()) => {
-                                    tf("oneclient.actions.modpacks.failed.install_removed", &[&err])
+                                    tf("solace.actions.modpacks.failed.install_removed", &[&err])
                                 }
                                 Err(_) => {
-                                    tf("oneclient.actions.modpacks.failed.install_kept", &[&err])
+                                    tf("solace.actions.modpacks.failed.install_kept", &[&err])
                                 }
                             }
                         }
@@ -920,7 +920,7 @@ impl Actions {
                                 format!(
                                     " {}",
                                     tf(
-                                        "oneclient.actions.modpacks.failed.replacements",
+                                        "solace.actions.modpacks.failed.replacements",
                                         &[&listed(picked.into_iter())],
                                     )
                                 )
@@ -929,17 +929,17 @@ impl Actions {
                                 && import.target_bundle_name(*existing) == import.bundle_name;
                             if updating {
                                 tf(
-                                    "oneclient.actions.modpacks.failed.import_updating",
+                                    "solace.actions.modpacks.failed.import_updating",
                                     &[&err, &replacements],
                                 )
                             } else {
                                 tf(
-                                    "oneclient.actions.modpacks.failed.import_new",
+                                    "solace.actions.modpacks.failed.import_new",
                                     &[&err, &replacements],
                                 )
                             }
                         }
-                        _ => tf("oneclient.actions.modpacks.failed.other", &[&err]),
+                        _ => tf("solace.actions.modpacks.failed.other", &[&err]),
                     };
                     events.notify(texts.failed).body(body).error().send();
                     actions.release_modpack_job();
@@ -999,9 +999,9 @@ impl Actions {
             return;
         }
 
-        self.notify(t("oneclient.actions.modpacks.blocked_downloads.title"))
+        self.notify(t("solace.actions.modpacks.blocked_downloads.title"))
             .body(tf(
-                "oneclient.actions.modpacks.blocked_downloads.body",
+                "solace.actions.modpacks.blocked_downloads.body",
                 &[
                     &blocked.cluster_name,
                     &listed(missing.iter().map(|file| file.project_name.clone())),
@@ -1054,7 +1054,7 @@ impl Actions {
                 Err(err) => {
                     tracing::warn!(cluster_id, error = %err, "could not add a manual download");
                     actions
-                        .notify(t("oneclient.actions.modpacks.blocked_downloads.add_failed"))
+                        .notify(t("solace.actions.modpacks.blocked_downloads.add_failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -1073,8 +1073,8 @@ fn notify_outcome(
     let texts = job.texts();
     let kept = match report.kept.len() {
         0 => String::new(),
-        1 => format!(" {}", tf("oneclient.actions.modpacks.kept.one", &[&1])),
-        n => format!(" {}", tf("oneclient.actions.modpacks.kept.other", &[&n])),
+        1 => format!(" {}", tf("solace.actions.modpacks.kept.one", &[&1])),
+        n => format!(" {}", tf("solace.actions.modpacks.kept.other", &[&n])),
     };
     let duplicates = if report.disabled_duplicates.is_empty() {
         String::new()
@@ -1082,7 +1082,7 @@ fn notify_outcome(
         format!(
             " {}",
             tf(
-                "oneclient.actions.modpacks.duplicates",
+                "solace.actions.modpacks.duplicates",
                 &[&listed(report.disabled_duplicates.iter().cloned())],
             )
         )
@@ -1114,7 +1114,7 @@ fn notify_outcome(
     actions
         .notify(texts.problems)
         .body(tf(
-            "oneclient.actions.modpacks.outcome.failed",
+            "solace.actions.modpacks.outcome.failed",
             &[
                 &cluster_name,
                 &listed(report.failed.iter().cloned()),

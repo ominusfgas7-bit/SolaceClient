@@ -161,7 +161,7 @@ impl Component for PieChart {
                 self.unit.format(self.values[i]),
             ),
             _ => (
-                t("oneclient.components.charts.total").to_string(),
+                t("solace.components.charts.total").to_string(),
                 self.unit.format(total),
             ),
         };
@@ -347,7 +347,7 @@ impl Component for BarChart {
             _ => {
                 let total: i64 = self.values.iter().sum();
                 (
-                    t("oneclient.components.charts.total").to_string(),
+                    t("solace.components.charts.total").to_string(),
                     unit.format(total),
                 )
             }

@@ -213,7 +213,7 @@ async fn a_cached_jar_that_changed_on_disk_stays_out_of_the_modrinth_index() {
         .unwrap();
 
     let entries = polyio::read_zip_file_entries(&dest, |name| {
-        name == "modrinth.index.json" || name == "oneclient.cluster.json"
+        name == "modrinth.index.json" || name == "solace.cluster.json"
     })
     .await
     .unwrap();
@@ -231,7 +231,7 @@ async fn a_cached_jar_that_changed_on_disk_stays_out_of_the_modrinth_index() {
         !indexed,
         "other launchers would get a hash that doesn't match"
     );
-    let downloads = json("oneclient.cluster.json")["downloads"].clone();
+    let downloads = json("solace.cluster.json")["downloads"].clone();
     let download = downloads
         .as_array()
         .unwrap()
@@ -265,7 +265,7 @@ async fn a_crafted_share_cannot_write_outside_its_folder_or_reach_unknown_hosts(
         vec![
             ("modrinth.index.json".into(), serde_json::to_vec(&index).unwrap()),
             (
-                "oneclient.cluster.json".into(),
+                "solace.cluster.json".into(),
                 br#"{"format":1,"name":"Crafted","kind":"modded","mc_version":"1.21.1","mc_loader":"Fabric"}"#.to_vec(),
             ),
             (
@@ -366,7 +366,7 @@ fn bundle_content_is_counted_with_the_instances_own_mods() {
     let share: ClusterShare = serde_json::from_value(serde_json::json!({
         "format": 1,
         "name": "Mine",
-        "kind": "one_client",
+        "kind": "solace_client",
         "mc_version": "1.21.1",
         "mc_loader": "Fabric"
     }))
@@ -434,7 +434,7 @@ async fn a_shared_solace_instance_counts_its_bundle_mods() {
     let share = serde_json::json!({
         "format": 1,
         "name": "Bundled",
-        "kind": "one_client",
+        "kind": "solace_client",
         "mc_version": group.mc_version,
         "mc_loader": loader
     });
@@ -446,7 +446,7 @@ async fn a_shared_solace_instance_counts_its_bundle_mods() {
                 serde_json::to_vec(&index).unwrap(),
             ),
             (
-                "oneclient.cluster.json".into(),
+                "solace.cluster.json".into(),
                 serde_json::to_vec(&share).unwrap(),
             ),
             ("overrides/mods/own.jar".into(), jar("own")),
@@ -590,7 +590,7 @@ async fn compatibility_exports_write_bundle_mods_out_as_plain_mods() {
     .unwrap();
 
     let read_share = |path: std::path::PathBuf| async move {
-        let entries = polyio::read_zip_file_entries(&path, |name| name == "oneclient.cluster.json")
+        let entries = polyio::read_zip_file_entries(&path, |name| name == "solace.cluster.json")
             .await
             .unwrap();
         serde_json::from_slice::<ClusterShare>(&entries[0].1).unwrap()
@@ -816,7 +816,7 @@ async fn crafted_download_names_in_a_share_are_refused() {
                 serde_json::to_vec(&index).unwrap(),
             ),
             (
-                "oneclient.cluster.json".into(),
+                "solace.cluster.json".into(),
                 serde_json::to_vec(&share).unwrap(),
             ),
         ],
@@ -866,7 +866,7 @@ async fn ornithe_exports_name_fabric_for_other_launchers() {
         .unwrap();
 
     let entries = polyio::read_zip_file_entries(&dest, |name| {
-        name == "modrinth.index.json" || name == "oneclient.cluster.json"
+        name == "modrinth.index.json" || name == "solace.cluster.json"
     })
     .await
     .unwrap();
@@ -881,7 +881,7 @@ async fn ornithe_exports_name_fabric_for_other_launchers() {
     let index: serde_json::Value = serde_json::from_slice(&read("modrinth.index.json")).unwrap();
     assert_eq!(index["dependencies"]["fabric-loader"], "0.16.5");
     assert!(index["dependencies"].get("ornithe").is_none());
-    let share: ClusterShare = serde_json::from_slice(&read("oneclient.cluster.json")).unwrap();
+    let share: ClusterShare = serde_json::from_slice(&read("solace.cluster.json")).unwrap();
     assert_eq!(share.mc_loader, GameLoader::Ornithe);
 
     let prepared = prepare_modpack(&state, &ModpackSource::File(dest), None)

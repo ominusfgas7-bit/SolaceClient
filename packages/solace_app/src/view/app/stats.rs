@@ -18,7 +18,7 @@ impl Component for Stats {
         let body: Element = match &analytics {
             None => loading_state(),
             Some(a) if a.playtime.session_count == 0 => {
-                analytics_placeholder(t("oneclient.stats.empty"))
+                analytics_placeholder(t("solace.stats.empty"))
             }
             Some(a) => analytics_body(a),
         };
@@ -51,14 +51,14 @@ fn header() -> Element {
         .spacing(2.)
         .child(
             label()
-                .text(t("oneclient.stats.title"))
+                .text(t("solace.stats.title"))
                 .font_size(text_size(32.))
                 .font_weight(FontWeight::BOLD)
                 .color(colors::fg_primary()),
         )
         .child(
             label()
-                .text(t("oneclient.stats.description"))
+                .text(t("solace.stats.description"))
                 .font_size(text_size(13.))
                 .color(colors::fg_secondary()),
         )
@@ -66,5 +66,5 @@ fn header() -> Element {
 }
 
 fn loading_state() -> Element {
-    centered_note(t("oneclient.stats.loading"))
+    centered_note(t("solace.stats.loading"))
 }

@@ -27,8 +27,8 @@ impl Component for OnboardingAccount {
             .width(Size::fill())
             .spacing(24.)
             .child(step_heading(
-                t("oneclient.onboarding.account.title"),
-                t("oneclient.onboarding.account.subtitle"),
+                t("solace.onboarding.account.title"),
+                t("solace.onboarding.account.subtitle"),
             ))
             .child(match &account {
                 Some(account) => account_preview(account).into_element(),
@@ -47,7 +47,7 @@ impl Component for OnboardingAccount {
                                     let _ = RouterContext::get()
                                         .replace(Route::OnboardingBundlePicker {});
                                 })
-                                .text(t("oneclient.onboarding.account.skip")),
+                                .text(t("solace.onboarding.account.skip")),
                         )
                         .into_element()
                 }
@@ -126,9 +126,9 @@ fn sign_in_card(
                 .on_press(on_add)
                 .child(Icon::new(IconType::Globe01).size(16.))
                 .text(if pending {
-                    t("oneclient.onboarding.account.signing_in")
+                    t("solace.onboarding.account.signing_in")
                 } else {
-                    t("oneclient.onboarding.account.add")
+                    t("solace.onboarding.account.add")
                 }),
         )
         .maybe_child(error.map(|message| {

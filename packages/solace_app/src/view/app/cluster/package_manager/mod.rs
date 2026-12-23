@@ -330,7 +330,7 @@ pub fn folder_pack_rows(
             true,
         );
         row.installed = true;
-        row.version = Some(t("oneclient.cluster.package_manager.folder_pack").to_string());
+        row.version = Some(t("solace.cluster.package_manager.folder_pack").to_string());
         row.description = pack.description.unwrap_or_default();
         row
     })
@@ -411,9 +411,9 @@ pub(crate) fn make_row(
 
 pub(super) fn noun_one(content_type: ContentType) -> &'static str {
     match content_type {
-        ContentType::Shader => t("oneclient.cluster.package_manager.noun.shader.one"),
-        ContentType::ResourcePack => t("oneclient.cluster.package_manager.noun.resource_pack.one"),
-        _ => t("oneclient.cluster.package_manager.noun.mod.one"),
+        ContentType::Shader => t("solace.cluster.package_manager.noun.shader.one"),
+        ContentType::ResourcePack => t("solace.cluster.package_manager.noun.resource_pack.one"),
+        _ => t("solace.cluster.package_manager.noun.mod.one"),
     }
 }
 
@@ -440,7 +440,7 @@ fn export_line(item: &PackageEntry, content_type: ContentType) -> String {
         .map(|version| {
             if item.in_bundle() {
                 tf(
-                    "oneclient.cluster.package_manager.export.bundled",
+                    "solace.cluster.package_manager.export.bundled",
                     &[&version],
                 )
             } else {
@@ -455,15 +455,15 @@ fn export_line(item: &PackageEntry, content_type: ContentType) -> String {
     segments.extend(version);
     if !item.author.is_empty() {
         segments.push(tf(
-            "oneclient.cluster.package_manager.export.author",
+            "solace.cluster.package_manager.export.author",
             &[&item.author],
         ));
     }
     segments.push(
         if item.enabled {
-            t("oneclient.cluster.package_manager.export.enabled")
+            t("solace.cluster.package_manager.export.enabled")
         } else {
-            t("oneclient.cluster.package_manager.export.disabled")
+            t("solace.cluster.package_manager.export.disabled")
         }
         .to_string(),
     );
@@ -525,11 +525,11 @@ pub(super) enum Tab {
 impl Tab {
     pub(super) fn label(&self) -> String {
         match self {
-            Tab::All => t("oneclient.cluster.package_manager.tab.all").to_string(),
+            Tab::All => t("solace.cluster.package_manager.tab.all").to_string(),
             Tab::Category(c) => c.clone(),
-            Tab::Browser => t("oneclient.cluster.package_manager.tab.browser").to_string(),
-            Tab::Local => t("oneclient.cluster.package_manager.tab.local").to_string(),
-            Tab::Deleted => t("oneclient.cluster.package_manager.tab.deleted").to_string(),
+            Tab::Browser => t("solace.cluster.package_manager.tab.browser").to_string(),
+            Tab::Local => t("solace.cluster.package_manager.tab.local").to_string(),
+            Tab::Deleted => t("solace.cluster.package_manager.tab.deleted").to_string(),
         }
     }
 
@@ -882,7 +882,7 @@ impl Component for PackageManager {
                     [] => return,
                     [only] => only.name.clone(),
                     _ => tf(
-                        "oneclient.cluster.package_manager.count",
+                        "solace.cluster.package_manager.count",
                         &[&targets.len(), &noun_plural],
                     ),
                 };
@@ -933,28 +933,28 @@ impl Component for PackageManager {
             };
             let shared = shares_content == Some(true);
             let body = match (deletable.is_empty(), bundled_deletable.is_empty(), shared) {
-                (_, true, false) => t("oneclient.cluster.package_manager.delete.body").to_string(),
+                (_, true, false) => t("solace.cluster.package_manager.delete.body").to_string(),
                 (_, true, true) => tf(
-                    "oneclient.cluster.package_manager.delete.body.shared",
+                    "solace.cluster.package_manager.delete.body.shared",
                     &[&noun_plural],
                 ),
                 (true, false, _) => tf(
-                    "oneclient.cluster.package_manager.delete.body.bundled",
+                    "solace.cluster.package_manager.delete.body.bundled",
                     &[&noun_plural],
                 ),
                 (false, false, false) => tf(
-                    "oneclient.cluster.package_manager.delete.body.mixed",
+                    "solace.cluster.package_manager.delete.body.mixed",
                     &[&noun_plural],
                 ),
                 (false, false, true) => tf(
-                    "oneclient.cluster.package_manager.delete.body.mixed_shared",
+                    "solace.cluster.package_manager.delete.body.mixed_shared",
                     &[&noun_plural, &noun_plural],
                 ),
             };
             let warnings = disable_warnings(&warnings_query);
             confirm_dialog(
                 tf(
-                    "oneclient.cluster.package_manager.delete.title",
+                    "solace.cluster.package_manager.delete.title",
                     &[&count, &noun],
                 ),
                 body,
@@ -988,7 +988,7 @@ impl Component for PackageManager {
                         &targets,
                         match (deletable.as_slice(), targets.as_slice()) {
                             ([], [only]) => only.name.clone(),
-                            _ => tf("oneclient.cluster.package_manager.count", &[&count, &noun]),
+                            _ => tf("solace.cluster.package_manager.count", &[&count, &noun]),
                         },
                         EssentialGuardKind::Remove,
                         warnings.clone(),

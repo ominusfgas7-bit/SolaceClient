@@ -57,9 +57,9 @@ fn unpublished_rows(
 ) -> impl Iterator<Item = (String, Option<String>)> + '_ {
     mods.iter().map(|file| {
         let note = if file.enabled {
-            t("oneclient.components.unpublished_import.local_file")
+            t("solace.components.unpublished_import.local_file")
         } else {
-            t("oneclient.components.unpublished_import.disabled")
+            t("solace.components.unpublished_import.disabled")
         };
         (file.name.clone(), Some(note.to_string()))
     })
@@ -75,13 +75,13 @@ fn dialog(
     let total = import.instances.len() + import.others;
     let title = match (import.instances.as_slice(), total) {
         ([only], 1) => tf(
-            "oneclient.components.unpublished_import.title.named",
+            "solace.components.unpublished_import.title.named",
             &[&only.name],
         ),
         _ => count_label(
             total,
-            t("oneclient.components.unpublished_import.title.one"),
-            t("oneclient.components.unpublished_import.title.other"),
+            t("solace.components.unpublished_import.title.one"),
+            t("solace.components.unpublished_import.title.other"),
         ),
     };
     let subtitle = if import
@@ -91,14 +91,14 @@ fn dialog(
     {
         count_label(
             total,
-            t("oneclient.components.unpublished_import.subtitle.unpublished.one"),
-            t("oneclient.components.unpublished_import.subtitle.unpublished.other"),
+            t("solace.components.unpublished_import.subtitle.unpublished.one"),
+            t("solace.components.unpublished_import.subtitle.unpublished.other"),
         )
     } else {
         count_label(
             total,
-            t("oneclient.components.unpublished_import.subtitle.unchecked.one"),
-            t("oneclient.components.unpublished_import.subtitle.unchecked.other"),
+            t("solace.components.unpublished_import.subtitle.unchecked.one"),
+            t("solace.components.unpublished_import.subtitle.unchecked.other"),
         )
     };
 
@@ -108,8 +108,8 @@ fn dialog(
             .on_press(move |_| on_import_others())
             .text(count_label(
                 import.others,
-                t("oneclient.components.unpublished_import.import_others.one"),
-                t("oneclient.components.unpublished_import.import_others.other"),
+                t("solace.components.unpublished_import.import_others.one"),
+                t("solace.components.unpublished_import.import_others.other"),
             ))
             .into_element()
     });
@@ -120,16 +120,16 @@ fn dialog(
             .secondary()
             .on_press(move |_| on_import_without())
             .text(if unpublished == 1 {
-                t("oneclient.components.unpublished_import.import_without.one")
+                t("solace.components.unpublished_import.import_without.one")
             } else {
-                t("oneclient.components.unpublished_import.import_without.other")
+                t("solace.components.unpublished_import.import_without.other")
             })
             .into_element()
     });
     let all_text = if import.others > 0 {
-        t("oneclient.components.unpublished_import.import_all")
+        t("solace.components.unpublished_import.import_all")
     } else {
-        t("oneclient.components.unpublished_import.import_anyway")
+        t("solace.components.unpublished_import.import_anyway")
     };
 
     rect()
@@ -193,7 +193,7 @@ fn dialog(
                     Button::new()
                         .ghost()
                         .on_press(move |_| on_cancel())
-                        .text(t("oneclient.common.cancel")),
+                        .text(t("solace.common.cancel")),
                 )
                 .maybe_child(others)
                 .maybe_child(without)
@@ -210,19 +210,19 @@ fn instance_card(instance: &UnpublishedInstance) -> Element {
     if instance.unconfirmed > 0 {
         let title = if instance.unconfirmed == 1 {
             tf(
-                "oneclient.components.unpublished_import.unconfirmed.title.one",
+                "solace.components.unpublished_import.unconfirmed.title.one",
                 &[&instance.name, &instance.unconfirmed],
             )
         } else {
             tf(
-                "oneclient.components.unpublished_import.unconfirmed.title.other",
+                "solace.components.unpublished_import.unconfirmed.title.other",
                 &[&instance.name, &instance.unconfirmed],
             )
         };
         return caution_card(
             title,
             tf(
-                "oneclient.components.unpublished_import.unconfirmed.body",
+                "solace.components.unpublished_import.unconfirmed.body",
                 &[&instance.game],
             ),
         )
@@ -230,19 +230,19 @@ fn instance_card(instance: &UnpublishedInstance) -> Element {
     }
     let title = if instance.mods.len() == 1 {
         tf(
-            "oneclient.components.unpublished_import.unpublished.title.one",
+            "solace.components.unpublished_import.unpublished.title.one",
             &[&instance.name, &instance.mods.len()],
         )
     } else {
         tf(
-            "oneclient.components.unpublished_import.unpublished.title.other",
+            "solace.components.unpublished_import.unpublished.title.other",
             &[&instance.name, &instance.mods.len()],
         )
     };
     warning_card(
         title,
         tf(
-            "oneclient.components.unpublished_import.unpublished.body",
+            "solace.components.unpublished_import.unpublished.body",
             &[&instance.game],
         ),
     )
