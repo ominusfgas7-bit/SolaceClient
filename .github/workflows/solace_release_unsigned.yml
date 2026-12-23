@@ -1,0 +1,64 @@
+name: SolaceClient Release (Unsigned)
+
+# Push a tag like v2.14.1 (or run this by hand and give a tag) and this builds
+# Windows (x64 + ARM) installers, then attaches them to a GitHub Release.
+# (macOS/Linux are switched off for now: change `only_os` below, or remove it.) Installers are unsigned, so Windows
+# SmartScreen / macOS Gatekeeper will warn on first launch.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to release (created on the selected branch if it does not exist)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/solace_nightly.yml
+    with:
+      only_os: windows
+    permissions:
+      contents: read
+      actions: write
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    steps:
+      - name: Download build artifacts
+        run: gh run download "$GITHUB_RUN_ID" --dir artifacts
+
+      - name: Pick installers
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          find artifacts -type f \( -name '*.dmg' -o -name '*.deb' -o -name '*.rpm' \
+            -o -name '*.AppImage' -o -name '*-setup.exe' \) -exec cp -n {} release/ \;
+          ls -la release
+          test -n "$(ls -A release)" || { echo "::error::no installers found"; exit 1; }
+          (cd release && sha256sum * > SHA256SUMS.txt)
+
+      - name: Create GitHub Release
+        run: |
+          set -euo pipefail
+          FLAGS=""
+          case "$TAG" in *-*) FLAGS="--prerelease" ;; esac
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/* --clobber
+          else
+            gh release create "$TAG" release/* --target "$GITHUB_SHA" \
+              --title "Solace Client $TAG" --generate-notes $FLAGS
+          fi
