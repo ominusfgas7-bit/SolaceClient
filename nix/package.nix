@@ -20,7 +20,7 @@ let
   desktopItem = makeDesktopItem {
     name = pname;
     desktopName = "SolaceClient";
-    comment = "Minecraft client and launcher by Solace Mission";
+    comment = "Minecraft client and launcher by Solace Lab";
     exec = "${pname} %U";
     icon = pname;
     terminal = false;
@@ -62,7 +62,7 @@ appimageTools.wrapType2 {
   '';
 
   meta = {
-    description = "SolaceClient, Minecraft client and launcher by Solace Mission";
+    description = "SolaceClient, Minecraft client and launcher by Solace Lab";
     homepage = "https://github.com/ominusfgas7-bit/SolaceClient";
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     platforms = [ "x86_64-linux" ];

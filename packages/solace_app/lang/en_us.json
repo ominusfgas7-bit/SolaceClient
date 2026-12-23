@@ -1981,7 +1981,7 @@
   "oneclient.layout.game_error.copied": "Error message copied to your clipboard.",
   "oneclient.layout.game_error.description": "Minecraft could not be launched. Error details:",
   "oneclient.layout.game_error.title": "Game failed to launch",
-  "oneclient.layout.onboarding.copyright": "© 2026 Solace Mission",
+  "oneclient.layout.onboarding.copyright": "© 2026 Solace Lab",
   "oneclient.layout.pending_launch.already_running": "Minecraft is already running",
   "oneclient.layout.pending_launch.already_starting": "Minecraft is already starting",
   "oneclient.layout.pending_launch.another_version": "Another version",

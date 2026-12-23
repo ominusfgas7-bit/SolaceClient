@@ -1,4 +1,4 @@
-# Maintainer: Solace Mission <ominusfgas7-bit@users.noreply.github.com>
+# Maintainer: Solace Lab <ominusfgas7-bit@users.noreply.github.com>
 pkgname=solace-bin
 _appname=SolaceClient
 pkgver=2.0.1

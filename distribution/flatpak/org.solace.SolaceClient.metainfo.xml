@@ -4,12 +4,12 @@
   <name>SolaceClient</name>
   <summary>Next-generation open source Minecraft launcher</summary>
   <developer id="org.solace">
-    <name>Solace Mission</name>
+    <name>Solace Lab</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
   <description>
-    <p>Solace Client is an open source Minecraft client and launcher by Solace Mission, based on OneLauncher by Polyfrost.</p>
+    <p>Solace Client is an open source Minecraft client and launcher by Solace Lab, based on OneLauncher by Polyfrost.</p>
   </description>
   <launchable type="desktop-id">org.solace.SolaceClient.desktop</launchable>
   <url type="homepage">https://github.com/ominusfgas7-bit/SolaceClient</url>

@@ -39,5 +39,5 @@ ln -s solace_app %{buildroot}%{_bindir}/solace
 %{_datadir}/icons/hicolor/*/apps/*
 
 %changelog
-* Wed Sep 09 2026 Solace Mission <ominusfgas7-bit@users.noreply.github.com> - 2.0.1-1
+* Wed Sep 09 2026 Solace Lab <ominusfgas7-bit@users.noreply.github.com> - 2.0.1-1
 - See upstream release notes.

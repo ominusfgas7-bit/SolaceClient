@@ -2,9 +2,9 @@
 
 # Solace Client
 
-A Minecraft client and launcher written in Rust, by **Solace Mission**.
+A Minecraft client and launcher written in Rust, by **Solace Lab**.
 
-> Copyright © 2026 Solace Mission. Based on OneLauncher / OneClient © Polyfrost and contributors, licensed under GPL-3.0.
+> Copyright © 2026 Solace Lab. Based on OneLauncher / OneClient © Polyfrost and contributors, licensed under GPL-3.0.
 
 ## Download
 
