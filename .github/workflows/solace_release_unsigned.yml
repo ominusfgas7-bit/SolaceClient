@@ -1,8 +1,8 @@
 name: SolaceClient Release (Unsigned)
 
 # Push a tag like v2.14.1 (or run this by hand and give a tag) and this builds
-# Windows (x64 + ARM), macOS (Apple Silicon + Intel) and Linux installers, then
-# attaches them to a GitHub Release. Installers are unsigned, so Windows
+# Windows (x64 + ARM) installers, then attaches them to a GitHub Release.
+# (macOS/Linux are switched off for now: change `only_os` below, or remove it.) Installers are unsigned, so Windows
 # SmartScreen / macOS Gatekeeper will warn on first launch.
 on:
   push:
@@ -21,6 +21,8 @@ permissions:
 jobs:
   build:
     uses: ./.github/workflows/solace_nightly.yml
+    with:
+      only_os: windows
     permissions:
       contents: read
       actions: write
