@@ -5,10 +5,10 @@ fn main() {
         res.set_icon("icons/icon.ico");
 
         let version = env!("CARGO_PKG_VERSION");
-        res.set("CompanyName", "Polyfrost Inc.");
+        res.set("CompanyName", "Solace Lab");
         res.set("ProductName", "SolaceClient");
         res.set("FileDescription", "SolaceClient");
-        res.set("LegalCopyright", "© 2026 Polyfrost Inc.");
+        res.set("LegalCopyright", "© 2026 Solace Lab");
         res.set("OriginalFilename", "solace_app.exe");
         res.set("InternalName", "solace_app");
         res.set("FileVersion", version);

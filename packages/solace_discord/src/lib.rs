@@ -202,7 +202,7 @@ impl Worker {
             )
             .buttons(vec![Button::new(
                 self.strings.website_button.as_str(),
-                "https://polyfrost.org/",
+                "https://github.com/ominusfgas7-bit/SolaceClient",
             )]);
 
         if let Err(err) = self.client.set_activity(activity) {

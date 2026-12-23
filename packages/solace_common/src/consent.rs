@@ -5,6 +5,7 @@ const GATED_DOMAINS: &[&str] = &["polyfrost.org", "sentry.io"];
 
 /// Hosts that are allowed even if someone didn't accept TOS
 const ALLOWED_HOSTS: &[&str] = &[
+    "solace.auracloud.dpdns.org",
     "data-v2.polyfrost.org",
     "meta.polyfrost.org",
     "status.polyfrost.org",
@@ -88,6 +89,8 @@ mod tests {
     #[test]
     fn lets_the_exempt_hosts_through() {
         for url in [
+            "https://solace.auracloud.dpdns.org/oneclient/tos.json",
+            "https://solace.auracloud.dpdns.org/status/index.json",
             "https://data-v2.polyfrost.org/oneclient/bundles/stable/metadata.json",
             "https://data-v2.polyfrost.org/oneclient/versions/art/Tricky_Trials.jpg",
             "https://data-v2.polyfrost.org/oneclient/tos.json",

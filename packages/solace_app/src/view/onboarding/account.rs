@@ -1,4 +1,5 @@
 use freya::prelude::*;
+use freya::router::RouterContext;
 use solace_auth::MinecraftAccount;
 
 use crate::components::{Avatar, Button, Icon, IconType, use_microsoft_login};
@@ -33,7 +34,21 @@ impl Component for OnboardingAccount {
                 Some(account) => account_preview(account).into_element(),
                 None => {
                     let start = msa.clone();
-                    sign_in_card(msa.pending, msa.error.clone(), move |_| start.start())
+                    rect()
+                        .vertical()
+                        .spacing(12.)
+                        .child(sign_in_card(msa.pending, msa.error.clone(), move |_| {
+                            start.start()
+                        }))
+                        .child(
+                            Button::new()
+                                .secondary()
+                                .on_press(|_| {
+                                    let _ = RouterContext::get()
+                                        .replace(Route::OnboardingBundlePicker {});
+                                })
+                                .text(t("oneclient.onboarding.account.skip")),
+                        )
                         .into_element()
                 }
             })

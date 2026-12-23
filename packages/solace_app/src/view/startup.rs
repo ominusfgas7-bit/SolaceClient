@@ -201,10 +201,11 @@ impl Component for Startup {
             .child(
                 SvgViewer::new(("logo.svg", logo.read().cloned()))
                     .show_loader(false)
-                    .width(Size::px(288.))
-                    .height(Size::px(60.))
+                    .width(Size::px(96.))
+                    .height(Size::px(96.))
                     .color(colors::fg_primary()),
             )
+            .child(crate::theme::wordmark(220., 44., colors::fg_primary()))
             .child(
                 label()
                     .text(t("oneclient.startup.tagline"))

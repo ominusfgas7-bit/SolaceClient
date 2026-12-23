@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=SolaceClient
-Comment=Next-generation open source Minecraft launcher
+Name=Solace Client
+Comment=Solace Client - Minecraft client and launcher
 Exec={{exec}}
 Icon={{icon}}
 Type=Application

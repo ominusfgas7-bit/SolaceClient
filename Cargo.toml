@@ -6,8 +6,8 @@ resolver = "3"
 
 [workspace.package]
 authors = [
-  "Solace",
-  "Polyfrost Contributors (upstream OneLauncher)",
+  "Solace Lab",
+  "Polyfrost and Contributors (upstream OneLauncher)",
 ]
 documentation = "https://github.com/ominusfgas7-bit/SolaceClient"
 edition = "2024"

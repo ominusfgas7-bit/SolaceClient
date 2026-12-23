@@ -12,7 +12,7 @@ change_templates = [
 ]
 
 [github]
-owner = "Polyfrost"
+owner = "ominusfgas7-bit"
 repo = "SolaceClient"
 
 [[workflows]]
