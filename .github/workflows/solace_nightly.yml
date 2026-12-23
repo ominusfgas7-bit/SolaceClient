@@ -11,6 +11,10 @@ on:
         description: Build only this os_key (windows, darwin, linux); empty builds everything
         type: string
         default: ''
+      only_arch:
+        description: Build only this arch (x86_64, aarch64); empty builds all
+        type: string
+        default: ''
 
 concurrency:
   group: solace-nightly-${{ github.ref }}
@@ -42,6 +46,7 @@ jobs:
         shell: bash
         env:
           ONLY_OS: ${{ inputs.only_os }}
+          ONLY_ARCH: ${{ inputs.only_arch }}
         run: |
           all='[
             {"platform":"macos-latest","target":"aarch64-apple-darwin","os_key":"darwin","arch":"aarch64","formats":"app,dmg","macos_deployment_target":""},
@@ -52,9 +57,11 @@ jobs:
           ]'
           if [ -n "${ONLY_OS:-}" ]; then
             all="$(echo "$all" | jq -c --arg o "$ONLY_OS" 'map(select(.os_key == $o))')"
-          else
-            all="$(echo "$all" | jq -c .)"
           fi
+          if [ -n "${ONLY_ARCH:-}" ]; then
+            all="$(echo "$all" | jq -c --arg a "$ONLY_ARCH" 'map(select(.arch == $a))')"
+          fi
+          all="$(echo "$all" | jq -c .)"
           echo "matrix=$all" >> "$GITHUB_OUTPUT"
 
   build:
