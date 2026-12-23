@@ -736,7 +736,7 @@ pub fn report_startup_failure(station: &RadioStation<AppState, AppChannel>, err:
         inbox,
         Event::Notification(solace_events::Notification::Message(
             solace_events::Message {
-                title: t("oneclient.events.launcher_failed").into(),
+                title: t("solace.events.launcher_failed").into(),
                 body: message,
                 level: solace_events::Level::Error,
                 link: None,

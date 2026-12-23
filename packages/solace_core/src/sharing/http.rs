@@ -269,7 +269,7 @@ fn sharing_error(err: Remote, code: Option<&ShareCode>, size: u64) -> SharingErr
 #[async_trait]
 impl ShareStore for HttpShareStore {
     fn name(&self) -> &'static str {
-        "polyfrost"
+        "solace"
     }
 
     async fn publish(

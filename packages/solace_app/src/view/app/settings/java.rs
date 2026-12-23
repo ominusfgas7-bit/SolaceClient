@@ -28,11 +28,11 @@ impl Component for SettingsJava {
 
         let mut shell = settings_page()
             .child(section_header(t(
-                "oneclient.settings.java.section.add_runtime",
+                "solace.settings.java.section.add_runtime",
             )))
             .child(AddRow { show_manager }.into_element())
             .child(section_header(t(
-                "oneclient.settings.java.section.installed_runtimes",
+                "solace.settings.java.section.installed_runtimes",
             )))
             .child(runtimes_table(runtimes, pending_remove));
 
@@ -76,7 +76,7 @@ impl Component for AddRow {
             let dispatch = pick_dispatch.clone();
             spawn(async move {
                 if let Some(handle) = rfd::AsyncFileDialog::new()
-                    .set_title(t("oneclient.settings.java.picker_title"))
+                    .set_title(t("solace.settings.java.picker_title"))
                     .pick_folder()
                     .await
                 {
@@ -91,8 +91,8 @@ impl Component for AddRow {
             spawn(async move {
                 invalidate_java_queries().await;
                 dispatch
-                    .notify(t("oneclient.settings.java.refreshed.title"))
-                    .body(t("oneclient.settings.java.refreshed.body"))
+                    .notify(t("solace.settings.java.refreshed.title"))
+                    .body(t("solace.settings.java.refreshed.body"))
                     .info()
                     .toast_only()
                     .send();
@@ -108,21 +108,21 @@ impl Component for AddRow {
                     .primary()
                     .on_press(move |_| show_manager.set(true))
                     .child(Icon::new(IconType::Download01).size(14.))
-                    .text(t("oneclient.settings.java.install_manager")),
+                    .text(t("solace.settings.java.install_manager")),
             )
             .child(
                 Button::new()
                     .secondary()
                     .on_press(pick)
                     .child(Icon::new(IconType::Folder).size(14.))
-                    .text(t("oneclient.settings.java.add_from_folder")),
+                    .text(t("solace.settings.java.add_from_folder")),
             )
             .child(
                 Button::new()
                     .secondary()
                     .on_press(refresh)
                     .child(Icon::new(IconType::RefreshCcw02).size(14.))
-                    .text(t("oneclient.common.refresh")),
+                    .text(t("solace.common.refresh")),
             )
     }
 }
@@ -139,7 +139,7 @@ fn runtimes_table(
             .background(colors::page_elevated())
             .child(
                 label()
-                    .text(t("oneclient.settings.java.empty"))
+                    .text(t("solace.settings.java.empty"))
                     .font_size(text_size(12.))
                     .color(colors::fg_secondary()),
             )
@@ -193,17 +193,17 @@ fn table_header() -> impl IntoElement {
         .padding(Gaps::new_symmetric(8., 14.))
         .background(colors::component_bg())
         .child(head(
-            t("oneclient.settings.java.table.vendor"),
+            t("solace.settings.java.table.vendor"),
             Size::px(130.),
         ))
         .child(head(
-            t("oneclient.settings.java.table.version"),
+            t("solace.settings.java.table.version"),
             Size::px(90.),
         ))
         .child(
             rect().width(Size::flex(1.0)).child(
                 label()
-                    .text(t("oneclient.settings.java.table.path"))
+                    .text(t("solace.settings.java.table.path"))
                     .font_size(text_size(11.))
                     .font_weight(FontWeight::MEDIUM)
                     .color(colors::fg_secondary()),
@@ -318,19 +318,19 @@ fn confirm_remove_modal(
     let remove_path = path.clone();
 
     let consequence = if managed {
-        t("oneclient.settings.java.remove.managed")
+        t("solace.settings.java.remove.managed")
     } else {
-        t("oneclient.settings.java.remove.unmanaged")
+        t("solace.settings.java.remove.unmanaged")
     };
 
     let confirm = if managed {
         Button::new()
             .danger()
-            .text(t("oneclient.settings.java.remove.delete_files"))
+            .text(t("solace.settings.java.remove.delete_files"))
     } else {
         Button::new()
             .primary()
-            .text(t("oneclient.settings.java.remove.from_list"))
+            .text(t("solace.settings.java.remove.from_list"))
     };
 
     OverlayPopup::new()
@@ -351,7 +351,7 @@ fn confirm_remove_modal(
                         .background(colors::page_elevated())
                         .child(
                             label()
-                                .text(t("oneclient.settings.java.remove.title"))
+                                .text(t("solace.settings.java.remove.title"))
                                 .font_size(text_size(16.))
                                 .font_weight(FontWeight::SEMI_BOLD)
                                 .color(colors::fg_primary()),
@@ -382,7 +382,7 @@ fn confirm_remove_modal(
                                     Button::new()
                                         .secondary()
                                         .on_press(move |_| pending.set(None))
-                                        .text(t("oneclient.common.cancel")),
+                                        .text(t("solace.common.cancel")),
                                 )
                                 .child(confirm.on_press(move |_| {
                                     dispatch.remove_java_runtime(remove_path.clone());
@@ -419,8 +419,8 @@ inventory::submit! {
     SearchItem {
         id: "java.install",
         icon: IconType::Download01,
-        title: "oneclient.layout.search.java.install.title",
-        description: "oneclient.layout.search.java.install.description",
+        title: "solace.layout.search.java.install.title",
+        description: "solace.layout.search.java.install.description",
         keywords: &["java", "runtime", "temurin", "zulu", "install manager"],
         route: Route::SettingsJava {},
     }
@@ -430,8 +430,8 @@ inventory::submit! {
     SearchItem {
         id: "java.add_folder",
         icon: IconType::Folder,
-        title: "oneclient.layout.search.java.add_folder.title",
-        description: "oneclient.layout.search.java.add_folder.description",
+        title: "solace.layout.search.java.add_folder.title",
+        description: "solace.layout.search.java.add_folder.description",
         keywords: &["java", "runtime", "custom", "folder", "path"],
         route: Route::SettingsJava {},
     }

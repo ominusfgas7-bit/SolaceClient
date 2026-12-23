@@ -53,7 +53,7 @@ pub(super) fn use_game_folder_in_use(cluster: Option<&Cluster>) -> bool {
 
 pub(super) fn notify_in_use(dispatch: &crate::Actions, body: &'static str) {
     dispatch
-        .notify(t("oneclient.cluster.folder_list.in_use.title"))
+        .notify(t("solace.cluster.folder_list.in_use.title"))
         .body(body)
         .error()
         .send();
@@ -98,7 +98,7 @@ pub(super) fn search_input(search: State<String>) -> Element {
     TextInput::new(search)
         .search()
         .clearable()
-        .placeholder(t("oneclient.cluster.package_manager.search"))
+        .placeholder(t("solace.cluster.package_manager.search"))
         .width(Size::px(SEARCH_W))
         .leading(
             Icon::new(IconType::SearchMd)
@@ -437,13 +437,13 @@ pub(crate) fn confirm_dialog(
             Button::new()
                 .secondary()
                 .on_press(move |_| cancel())
-                .text(t("oneclient.common.cancel"))
+                .text(t("solace.common.cancel"))
                 .into_element(),
             Button::new()
                 .danger()
                 .on_press(move |_| on_confirm())
                 .child(Icon::new(IconType::Trash01).size(14.))
-                .text(t("oneclient.common.delete"))
+                .text(t("solace.common.delete"))
                 .into_element(),
         ],
     )

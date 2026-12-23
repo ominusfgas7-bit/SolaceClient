@@ -126,7 +126,7 @@ impl Component for ListPane {
                             .width(Size::fill())
                             .height(Size::px(32.))
                             .font_size(text_size(12.))
-                            .placeholder(t("oneclient.chat.list.search_placeholder"))
+                            .placeholder(t("solace.chat.list.search_placeholder"))
                             .leading(
                                 Icon::new(IconType::SearchMd)
                                     .size(14.)
@@ -175,12 +175,12 @@ impl Component for PanelHeader {
         let (dot, status) = match (self.connected, picked) {
             (false, _) => (
                 colors::fg_secondary(),
-                t("oneclient.chat.status.offline"),
+                t("solace.chat.status.offline"),
             ),
-            (true, PlayerStatus::Online) => (colors::success(), t("oneclient.chat.status.online")),
+            (true, PlayerStatus::Online) => (colors::success(), t("solace.chat.status.online")),
             (true, PlayerStatus::Offline) => (
                 colors::fg_secondary(),
-                t("oneclient.chat.status.invisible"),
+                t("solace.chat.status.invisible"),
             ),
         };
         let pop_out = dispatch.clone();
@@ -244,17 +244,17 @@ impl Component for PanelHeader {
                     .cross_align(Alignment::Center)
                     .maybe_child((self.mode == PanelMode::Launcher).then(|| HeaderButton {
                         icon: IconType::LinkExternal01,
-                        tooltip: t("oneclient.chat.list.pop_out"),
+                        tooltip: t("solace.chat.list.pop_out"),
                         on_press: EventHandler::new(move |_| pop_out.pop_out_social()),
                     }))
                     .maybe_child((self.mode == PanelMode::Window).then(|| HeaderButton {
                         icon: IconType::LayoutRight,
-                        tooltip: t("oneclient.chat.list.dock"),
+                        tooltip: t("solace.chat.list.dock"),
                         on_press: EventHandler::new(move |_| dock.dock_social()),
                     }))
                     .maybe_child((self.mode == PanelMode::Launcher).then(|| HeaderButton {
                         icon: IconType::XClose,
-                        tooltip: t("oneclient.chat.common.close"),
+                        tooltip: t("solace.chat.common.close"),
                         on_press: EventHandler::new(move |_| close.close_social()),
                     })),
             )
@@ -333,13 +333,13 @@ impl Component for StatusMenu {
             .shadow(popup_shadow())
             .child(option(
                 PlayerStatus::Online,
-                t("oneclient.chat.status.online"),
-                t("oneclient.chat.status.online_hint"),
+                t("solace.chat.status.online"),
+                t("solace.chat.status.online_hint"),
             ))
             .child(option(
                 PlayerStatus::Offline,
-                t("oneclient.chat.status.invisible"),
-                t("oneclient.chat.status.invisible_hint"),
+                t("solace.chat.status.invisible"),
+                t("solace.chat.status.invisible_hint"),
             ))
     }
 }
@@ -451,7 +451,7 @@ impl Component for ErrorBanner {
                             .on_press(move |_| dispatch.retry_chat())
                             .child(
                                 label()
-                                    .text(t("oneclient.chat.common.try_again"))
+                                    .text(t("solace.chat.common.try_again"))
                                     .font_size(text_size(11.))
                                     .font_weight(FontWeight::MEDIUM)
                                     .color(colors::fg_primary()),
@@ -459,7 +459,7 @@ impl Component for ErrorBanner {
                     )
                     .child(HeaderButton {
                         icon: IconType::XClose,
-                        tooltip: t("oneclient.chat.common.dismiss"),
+                        tooltip: t("solace.chat.common.dismiss"),
                         on_press: EventHandler::new(move |_| dismiss.clear_chat_error()),
                     }),
             )
@@ -512,7 +512,7 @@ impl Component for InvitesCard {
                             )
                             .child(
                                 label()
-                                    .text(t("oneclient.chat.invites.title"))
+                                    .text(t("solace.chat.invites.title"))
                                     .font_size(text_size(12.))
                                     .font_weight(FontWeight::MEDIUM)
                                     .color(colors::fg_primary())
@@ -546,7 +546,7 @@ impl Component for InvitesCard {
                                 .border(edge_border(colors::component_border(), 1., 0., 0.))
                                 .child(
                                     label()
-                                        .text(t("oneclient.chat.invites.in_game_only"))
+                                        .text(t("solace.chat.invites.in_game_only"))
                                         .font_size(text_size(11.))
                                         .width(Size::fill())
                                         .color(colors::fg_secondary()),
@@ -597,7 +597,7 @@ impl Component for InviteRow {
                     .spacing(3.)
                     .child(
                         label()
-                            .text(t("oneclient.chat.invites.world_invite"))
+                            .text(t("solace.chat.invites.world_invite"))
                             .font_size(text_size(12.))
                             .font_weight(FontWeight::MEDIUM)
                             .color(colors::fg_primary())
@@ -606,7 +606,7 @@ impl Component for InviteRow {
                     )
                     .child(
                         label()
-                            .text(tf("oneclient.chat.invites.from", &[&from]))
+                            .text(tf("solace.chat.invites.from", &[&from]))
                             .font_size(text_size(11.))
                             .color(colors::fg_secondary())
                             .max_lines(1)
@@ -620,12 +620,12 @@ impl Component for InviteRow {
                     .cross_align(Alignment::Center)
                     .on_press(|e: Event<PressEventData>| e.stop_propagation())
                     .child(accent_button(
-                        t("oneclient.chat.invites.join"),
+                        t("solace.chat.invites.join"),
                         move |_| join.join_invite(id),
                     ))
                     .child(HeaderButton {
                         icon: IconType::XClose,
-                        tooltip: t("oneclient.chat.common.decline"),
+                        tooltip: t("solace.chat.common.decline"),
                         on_press: EventHandler::new(move |_| decline.decline_chat_invite(id)),
                     }),
             )
@@ -715,15 +715,15 @@ fn tab_strip(
                 .content(Content::Flex)
                 .corner_radius(rounded(ROW_RADIUS_PX))
                 .background(colors::component_bg())
-                .child(tab(PanelTab::Chats, t("oneclient.chat.tabs.chats"), unread))
+                .child(tab(PanelTab::Chats, t("solace.chat.tabs.chats"), unread))
                 .child(tab(
                     PanelTab::Friends,
-                    t("oneclient.chat.tabs.friends"),
+                    t("solace.chat.tabs.friends"),
                     incoming,
                 ))
-                .child(tab(PanelTab::Groups, t("oneclient.chat.tabs.groups"), 0))
+                .child(tab(PanelTab::Groups, t("solace.chat.tabs.groups"), 0))
                 .maybe_child(special.map(|unread| {
-                    tab(PanelTab::Special, t("oneclient.chat.tabs.special"), unread)
+                    tab(PanelTab::Special, t("solace.chat.tabs.special"), unread)
                 })),
         )
 }
@@ -809,9 +809,9 @@ fn list_hint(text: impl Into<String>) -> Element {
 fn chats_tab(pane: &ListPane, query: &str) -> Element {
     if pane.loading || pane.conversations.is_empty() {
         return list_hint(if pane.loading {
-            t("oneclient.chat.list.loading")
+            t("solace.chat.list.loading")
         } else {
-            t("oneclient.chat.list.empty")
+            t("solace.chat.list.empty")
         });
     }
 
@@ -827,7 +827,7 @@ fn chats_tab(pane: &ListPane, query: &str) -> Element {
     if count == 0 {
         return rect()
             .width(Size::fill())
-            .child(list_hint(t("oneclient.chat.list.no_results")))
+            .child(list_hint(t("solace.chat.list.no_results")))
             .maybe_child(pane.more_at()(0, 0))
             .into_element();
     }
@@ -884,9 +884,9 @@ impl Component for ChatRow {
         let preview = self.conversation.preview.as_deref().map(|text| {
             let text = crate::chat::expand_shortcodes(text);
             if self.conversation.preview_sender == Some(self.own_id) {
-                tf("oneclient.chat.list.preview_you", &[&text])
+                tf("solace.chat.list.preview_you", &[&text])
             } else if is_group && self.conversation.preview_sender.is_some() {
-                tf("oneclient.chat.list.preview_sender", &[&sender_name, &text])
+                tf("solace.chat.list.preview_sender", &[&sender_name, &text])
             } else {
                 text
             }
@@ -971,7 +971,7 @@ impl Component for ChatRow {
                             .child(
                                 label()
                                     .text(preview.unwrap_or_else(|| {
-                                        t("oneclient.chat.list.no_messages").to_string()
+                                        t("solace.chat.list.no_messages").to_string()
                                     }))
                                     .font_size(text_size(12.))
                                     .color(colors::fg_secondary())
@@ -1001,8 +1001,8 @@ pub(super) fn conversation_title(
         .clone()
         .or(resolved)
         .unwrap_or_else(|| match conversation.kind {
-            kind if kind.is_shared() => t("oneclient.chat.list.kind_group").to_string(),
-            _ => t("oneclient.chat.list.kind_direct").to_string(),
+            kind if kind.is_shared() => t("solace.chat.list.kind_group").to_string(),
+            _ => t("solace.chat.list.kind_direct").to_string(),
         })
 }
 
@@ -1085,16 +1085,16 @@ impl Component for FriendsTab {
 
         if !requests.is_empty() {
             section(
-                tf("oneclient.chat.friends.requests_heading", &[&requests.len()]),
+                tf("solace.chat.friends.requests_heading", &[&requests.len()]),
                 requests,
             );
         }
         section(
-            tf("oneclient.chat.friends.online_heading", &[&online.len()]),
+            tf("solace.chat.friends.online_heading", &[&online.len()]),
             friends(&online, true),
         );
         section(
-            tf("oneclient.chat.friends.offline_heading", &[&offline.len()]),
+            tf("solace.chat.friends.offline_heading", &[&offline.len()]),
             friends(&offline, false),
         );
 
@@ -1168,11 +1168,11 @@ impl Component for AddFriend {
         let (note, note_color) = match &status {
             FriendRequestStatus::Idle => (None, colors::fg_secondary()),
             FriendRequestStatus::Sending(username) => (
-                Some(tf("oneclient.chat.friends.request_sending", &[&username])),
+                Some(tf("solace.chat.friends.request_sending", &[&username])),
                 colors::fg_secondary(),
             ),
             FriendRequestStatus::Sent(username) => (
-                Some(tf("oneclient.chat.friends.request_sent", &[&username])),
+                Some(tf("solace.chat.friends.request_sent", &[&username])),
                 colors::fg_secondary(),
             ),
             FriendRequestStatus::Failed(error) => (Some(error.clone()), colors::danger()),
@@ -1194,7 +1194,7 @@ impl Component for AddFriend {
                 .width(Size::fill())
                 .child(chip_button(
                     IconType::Plus,
-                    t("oneclient.chat.friends.add"),
+                    t("solace.chat.friends.add"),
                     move |_| {
                         reset.reset_friend_request();
                         open.set(true);
@@ -1220,15 +1220,15 @@ impl Component for AddFriend {
                             .height(Size::px(32.))
                             .font_size(text_size(12.))
                             .auto_focus(true)
-                            .placeholder(t("oneclient.chat.friends.username_placeholder"))
+                            .placeholder(t("solace.chat.friends.username_placeholder"))
                             .on_submit(move |_| send_request(&send_key, name, open)),
                     )
-                    .child(accent_button(t("oneclient.chat.common.send"), move |_| {
+                    .child(accent_button(t("solace.chat.common.send"), move |_| {
                         send_request(&dispatch, name, open)
                     }))
                     .child(HeaderButton {
                         icon: IconType::XClose,
-                        tooltip: t("oneclient.chat.common.cancel"),
+                        tooltip: t("solace.chat.common.cancel"),
                         on_press: EventHandler::new(move |_| {
                             let mut name = name;
                             name.set(String::new());
@@ -1266,9 +1266,9 @@ impl Component for RequestRow {
         let id = self.request.id;
         let age = relative_since(self.request.created_at.with_timezone(&chrono::Utc));
         let sub = if self.incoming {
-            tf("oneclient.chat.friends.incoming_request", &[&age])
+            tf("solace.chat.friends.incoming_request", &[&age])
         } else {
-            tf("oneclient.chat.friends.outgoing_request", &[&age])
+            tf("solace.chat.friends.outgoing_request", &[&age])
         };
 
         let accept = dispatch.clone();
@@ -1278,7 +1278,7 @@ impl Component for RequestRow {
             .maybe_child(incoming.then(|| {
                 square_button(
                     IconType::Check,
-                    t("oneclient.chat.common.accept"),
+                    t("solace.chat.common.accept"),
                     true,
                     move |_| accept.accept_friend_request(id),
                 )
@@ -1286,9 +1286,9 @@ impl Component for RequestRow {
             .child(square_button(
                 IconType::XClose,
                 if incoming {
-                    t("oneclient.chat.common.decline")
+                    t("solace.chat.common.decline")
                 } else {
-                    t("oneclient.chat.friends.cancel_request")
+                    t("solace.chat.friends.cancel_request")
                 },
                 false,
                 move |_| {
@@ -1400,9 +1400,9 @@ impl Component for FriendRow {
         let mut view = self.view;
 
         let activity = if online {
-            t("oneclient.chat.status.online")
+            t("solace.chat.status.online")
         } else {
-            t("oneclient.chat.status.offline")
+            t("solace.chat.status.offline")
         };
 
         let open = dispatch.clone();
@@ -1416,7 +1416,7 @@ impl Component for FriendRow {
                 .on_close(move |_| menu.set(None))
                 .action(
                     IconType::MessageTextSquare01,
-                    t("oneclient.chat.friends.message"),
+                    t("solace.chat.friends.message"),
                     move |()| {
                         message.start_direct_message(player);
                         view.set(PanelView::Chat);
@@ -1425,12 +1425,12 @@ impl Component for FriendRow {
                 .separator()
                 .danger_action(
                     IconType::Trash01,
-                    t("oneclient.chat.friends.remove"),
+                    t("solace.chat.friends.remove"),
                     move |()| remove.remove_friend(player),
                 )
                 .danger_action(
                     IconType::XClose,
-                    t("oneclient.chat.friends.block"),
+                    t("solace.chat.friends.block"),
                     move |()| block.block_player(player),
                 )
                 .into_element()
@@ -1515,7 +1515,7 @@ impl Component for BlockedLink {
             .on_press(move |_| view.set(PanelView::Blocked))
             .child(
                 label()
-                    .text(t("oneclient.chat.blocked.title"))
+                    .text(t("solace.chat.blocked.title"))
                     .font_size(text_size(12.))
                     .color(color)
                     .width(Size::flex(1.0)),
@@ -1550,7 +1550,7 @@ fn groups_tab(pane: &ListPane, query: &str, on_create: EventHandler<()>) -> Elem
     let more_if_empty = more_at(0, 0).filter(|_| count == 0);
 
     let list = if groups.is_empty() {
-        hint(t("oneclient.chat.groups.empty")).into_element()
+        hint(t("solace.chat.groups.empty")).into_element()
     } else {
         ScrollArea::new()
             .width(Size::fill())
@@ -1578,7 +1578,7 @@ fn groups_tab(pane: &ListPane, query: &str, on_create: EventHandler<()>) -> Elem
                 .padding(PINNED_PADDING)
                 .child(chip_button(
                     IconType::Plus,
-                    t("oneclient.chat.groups.create"),
+                    t("solace.chat.groups.create"),
                     move |_| on_create.call(()),
                 )),
         )
@@ -1624,7 +1624,7 @@ fn special_tab(pane: &ListPane, query: &str, filter: State<SpecialFilter>) -> El
     let more_if_empty = more_at(0, 0).filter(|_| count == 0);
 
     let list = if chats.is_empty() {
-        hint(t("oneclient.chat.special.empty")).into_element()
+        hint(t("solace.chat.special.empty")).into_element()
     } else {
         ScrollArea::new()
             .width(Size::fill())
@@ -1663,11 +1663,11 @@ fn special_tab(pane: &ListPane, query: &str, filter: State<SpecialFilter>) -> El
                         .height(32.)
                         .equal_width(88.)
                         .segments([
-                            Segment::new(SpecialFilter::All).label(t("oneclient.chat.special.all")),
+                            Segment::new(SpecialFilter::All).label(t("solace.chat.special.all")),
                             Segment::new(SpecialFilter::Awaiting)
-                                .label(t("oneclient.chat.special.awaiting")),
+                                .label(t("solace.chat.special.awaiting")),
                             Segment::new(SpecialFilter::Responded)
-                                .label(t("oneclient.chat.special.responded")),
+                                .label(t("solace.chat.special.responded")),
                         ]),
                 ),
         )
@@ -1692,7 +1692,7 @@ impl Component for GroupRow {
         let view = self.view;
         let members = self.conversation.members.len();
         let sub = tf(
-            "oneclient.chat.groups.members_online",
+            "solace.chat.groups.members_online",
             &[&online, &members],
         );
 
@@ -1774,12 +1774,12 @@ impl Component for BlockedPane {
                     .border(edge_border(colors::component_border(), 0., 0., 1.))
                     .child(HeaderButton {
                         icon: IconType::ArrowLeft,
-                        tooltip: t("oneclient.chat.common.back"),
+                        tooltip: t("solace.chat.common.back"),
                         on_press: EventHandler::new(move |_| view.set(PanelView::List)),
                     })
                     .child(
                         label()
-                            .text(t("oneclient.chat.blocked.title"))
+                            .text(t("solace.chat.blocked.title"))
                             .font_size(text_size(14.))
                             .font_weight(FontWeight::MEDIUM)
                             .color(colors::fg_primary()),
@@ -1791,7 +1791,7 @@ impl Component for BlockedPane {
                     .padding(Gaps::new(12., 16., 4., 16.))
                     .child(
                         label()
-                            .text(t("oneclient.chat.blocked.description"))
+                            .text(t("solace.chat.blocked.description"))
                             .font_size(text_size(12.))
                             .width(Size::fill())
                             .color(colors::fg_secondary()),
@@ -1802,7 +1802,7 @@ impl Component for BlockedPane {
                     .width(Size::fill())
                     .height(Size::flex(1.0))
                     .padding(Gaps::new_all(8.))
-                    .child(hint(t("oneclient.chat.blocked.empty")))
+                    .child(hint(t("solace.chat.blocked.empty")))
                     .into_element()
             } else {
                 ScrollArea::new()
@@ -1847,7 +1847,7 @@ impl Component for BlockedRow {
                     .on_press(move |_| dispatch.unblock_player(player))
                     .child(
                         label()
-                            .text(t("oneclient.chat.blocked.unblock"))
+                            .text(t("solace.chat.blocked.unblock"))
                             .font_size(text_size(12.))
                             .font_weight(FontWeight::MEDIUM)
                             .color(colors::fg_primary()),

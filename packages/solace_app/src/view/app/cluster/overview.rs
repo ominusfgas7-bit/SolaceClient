@@ -29,9 +29,9 @@ impl Component for ClusterOverview {
         let analytics = try_cluster_analytics(&query);
 
         let body: Element = match &analytics {
-            None => centered_note(t("oneclient.cluster.overview.loading")),
+            None => centered_note(t("solace.cluster.overview.loading")),
             Some(a) if a.playtime.session_count == 0 => {
-                analytics_placeholder(t("oneclient.cluster.overview.empty"))
+                analytics_placeholder(t("solace.cluster.overview.empty"))
             }
             Some(a) => analytics_body(a),
         };
@@ -61,14 +61,14 @@ fn overview_header(name: &str) -> Element {
         .spacing(2.)
         .child(
             label()
-                .text(t("oneclient.cluster.overview.title"))
+                .text(t("solace.cluster.overview.title"))
                 .font_size(text_size(20.))
                 .font_weight(FontWeight::SEMI_BOLD)
                 .color(colors::fg_primary()),
         )
         .child(
             label()
-                .text(tf("oneclient.cluster.overview.subtitle", &[&name]))
+                .text(tf("solace.cluster.overview.subtitle", &[&name]))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary()),
         )

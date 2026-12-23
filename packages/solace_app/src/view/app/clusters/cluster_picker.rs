@@ -157,15 +157,15 @@ impl Component for ClusterPickerModal {
         for (section, caption) in [
             (
                 Filter::SolaceClient,
-                t("oneclient.clusters.picker.caption.solace"),
+                t("solace.clusters.picker.caption.solace"),
             ),
             (
                 Filter::Custom,
-                t("oneclient.clusters.picker.caption.custom"),
+                t("solace.clusters.picker.caption.custom"),
             ),
             (
                 Filter::Modpacks,
-                t("oneclient.clusters.picker.caption.modpacks"),
+                t("solace.clusters.picker.caption.modpacks"),
             ),
         ] {
             if !current.shows(section) {
@@ -191,10 +191,10 @@ impl Component for ClusterPickerModal {
         let selected = self.selected;
         let on_pick = self.on_pick.clone();
         let body = if loading {
-            centered_spinner(t("oneclient.clusters.picker.loading"))
+            centered_spinner(t("solace.clusters.picker.loading"))
         } else if sections.is_empty() {
             label()
-                .text(t("oneclient.clusters.picker.empty"))
+                .text(t("solace.clusters.picker.empty"))
                 .font_size(text_size(13.))
                 .color(colors::fg_secondary())
                 .into_element()

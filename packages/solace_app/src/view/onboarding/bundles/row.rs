@@ -76,7 +76,7 @@ impl Component for OnboardingModCard {
                         el.child(
                             label()
                                 .text(tf(
-                                    "oneclient.onboarding.bundles.mod.author",
+                                    "solace.onboarding.bundles.mod.author",
                                     &[&self.author],
                                 ))
                                 .font_size(text_size(10.))

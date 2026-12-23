@@ -203,7 +203,7 @@ impl Component for GalleryViewer {
             // A full-size fetch separate from the tile's cached copy a failed fetch is not loading
             .maybe_child(query_is_busy(&query).then(|| {
                 label()
-                    .text(t("oneclient.browser.package.gallery.loading"))
+                    .text(t("solace.browser.package.gallery.loading"))
                     .font_size(text_size(13.))
                     .color(colors::fg_secondary())
                     .into_element()
@@ -313,7 +313,7 @@ fn header_row(
     let title = image
         .title
         .clone()
-        .unwrap_or_else(|| tf("oneclient.browser.package.gallery.image", &[&(idx + 1)]));
+        .unwrap_or_else(|| tf("solace.browser.package.gallery.image", &[&(idx + 1)]));
 
     rect()
         .horizontal()
@@ -337,7 +337,7 @@ fn header_row(
                     el.child(
                         label()
                             .text(tf(
-                                "oneclient.browser.package.gallery.position",
+                                "solace.browser.package.gallery.position",
                                 &[&(idx + 1), &len],
                             ))
                             .font_size(text_size(11.))
@@ -349,7 +349,7 @@ fn header_row(
             Button::new()
                 .ghost()
                 .icon()
-                .tooltip(t("oneclient.common.close"))
+                .tooltip(t("solace.common.close"))
                 .on_press(on_close)
                 .child(Icon::new(IconType::XClose).size(18.)),
         )

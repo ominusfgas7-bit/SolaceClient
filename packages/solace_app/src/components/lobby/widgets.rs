@@ -44,9 +44,9 @@ impl Component for LobbyHeroChip {
         };
 
         let text = match party.members.len().saturating_sub(1) {
-            0 => t("oneclient.components.lobby.hero.alone").to_string(),
-            1 => t("oneclient.components.lobby.hero.one_friend").to_string(),
-            count => tf("oneclient.components.lobby.hero.friends", &[&count]),
+            0 => t("solace.components.lobby.hero.alone").to_string(),
+            1 => t("solace.components.lobby.hero.one_friend").to_string(),
+            count => tf("solace.components.lobby.hero.friends", &[&count]),
         };
 
         rect()

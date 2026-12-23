@@ -51,12 +51,12 @@ impl Component for FlaggedInstallPopup {
 fn dialog(prompt: FlaggedInstallPrompt, dispatch: crate::Actions) -> impl IntoElement {
     let description = if prompt.alternatives.is_empty() {
         tf(
-            "oneclient.components.flagged_install_popup.description",
+            "solace.components.flagged_install_popup.description",
             &[&prompt.name],
         )
     } else {
         tf(
-            "oneclient.components.flagged_install_popup.description_alternatives",
+            "solace.components.flagged_install_popup.description_alternatives",
             &[&prompt.name],
         )
     };
@@ -90,7 +90,7 @@ fn dialog(prompt: FlaggedInstallPrompt, dispatch: crate::Actions) -> impl IntoEl
                         )
                         .child(
                             label()
-                                .text(t("oneclient.components.flagged_install_popup.title"))
+                                .text(t("solace.components.flagged_install_popup.title"))
                                 .font_size(text_size(16.))
                                 .font_weight(FontWeight::SEMI_BOLD)
                                 .color(colors::fg_primary()),
@@ -122,14 +122,14 @@ fn dialog(prompt: FlaggedInstallPrompt, dispatch: crate::Actions) -> impl IntoEl
                 Button::new()
                     .secondary()
                     .on_press(move |_| cancel.dismiss_flagged_install())
-                    .text(t("oneclient.common.cancel")),
+                    .text(t("solace.common.cancel")),
             )
             .child(
                 Button::new()
                     .danger()
                     .on_press(move |_| anyway.install_flagged_anyway(prompt.clone()))
                     .text(t(
-                        "oneclient.components.flagged_install_popup.install_anyway",
+                        "solace.components.flagged_install_popup.install_anyway",
                     )),
             ),
     )
@@ -180,7 +180,7 @@ impl Component for AlternativeRow {
         let icon = remote_icon(self.alternative.icon_url.as_deref(), &icon_query, ICON_SIZE);
         let version = self.alternative.version_number.clone().unwrap_or_else(|| {
             tf(
-                "oneclient.components.flagged_install_popup.no_version",
+                "solace.components.flagged_install_popup.no_version",
                 &[&self.mc_version],
             )
         });
@@ -255,7 +255,7 @@ fn alternative_row(
                     });
                 })
                 .child(Icon::new(IconType::ArrowRight).size(14.))
-                .text(t("oneclient.components.flagged_install_popup.go_to_page")),
+                .text(t("solace.components.flagged_install_popup.go_to_page")),
         )
 }
 

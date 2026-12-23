@@ -137,7 +137,7 @@ impl Component for CrashModRows {
                 name: name.unwrap_or_else(|| line.row.name.clone()),
                 version: line.row.version.clone(),
                 note: if enabled_since {
-                    t("oneclient.components.crash_dialog.mods.enabled").to_string()
+                    t("solace.components.crash_dialog.mods.enabled").to_string()
                 } else {
                     line.row.note.clone()
                 },
@@ -155,7 +155,7 @@ impl Component for CrashModRows {
             .spacing(CARD_SPACING)
             .child(
                 label()
-                    .text(t("oneclient.components.crash_dialog.mods.title"))
+                    .text(t("solace.components.crash_dialog.mods.title"))
                     .font_size(text_size(13.))
                     .max_lines(1)
                     .color(colors::danger()),
@@ -172,7 +172,7 @@ impl Component for CrashModRows {
             body = body.child(
                 label()
                     .text(tf(
-                        "oneclient.components.crash_dialog.mods.more",
+                        "solace.components.crash_dialog.mods.more",
                         &[&self.hidden],
                     ))
                     .font_size(text_size(11.))
@@ -225,7 +225,7 @@ impl Component for CrashModRow {
             );
         let resolved = self.resolved || installed_now;
         let note = if installed_now {
-            t("oneclient.components.crash_dialog.mods.installed").to_string()
+            t("solace.components.crash_dialog.mods.installed").to_string()
         } else {
             self.note.clone()
         };
@@ -254,7 +254,7 @@ impl Component for CrashModRow {
                         enabled: true,
                     });
                 })
-                .text(t("oneclient.components.crash_dialog.mods.enable"))
+                .text(t("solace.components.crash_dialog.mods.enable"))
                 .into_element(),
             CrashModAction::Install { mod_id, range } => {
                 let name = self.name.clone();
@@ -271,9 +271,9 @@ impl Component for CrashModRow {
                         );
                     })
                     .text(if installing {
-                        t("oneclient.components.crash_dialog.mods.installing")
+                        t("solace.components.crash_dialog.mods.installing")
                     } else {
-                        t("oneclient.common.install")
+                        t("solace.common.install")
                     })
                     .into_element()
             }

@@ -472,7 +472,7 @@ impl Actions {
                 Ok(target) => target,
                 Err(err) => {
                     actions
-                        .notify(t("oneclient.actions.release_migration.simulation_failed"))
+                        .notify(t("solace.actions.release_migration.simulation_failed"))
                         .body(err.to_string())
                         .level(Level::Error)
                         .send();
@@ -489,9 +489,9 @@ impl Actions {
                 Ok(OfferLookup::Offer(offer)) => offer,
                 Ok(OfferLookup::NoSources | OfferLookup::MissingCluster) => {
                     actions
-                        .notify(t("oneclient.actions.release_migration.nothing.title"))
+                        .notify(t("solace.actions.release_migration.nothing.title"))
                         .body(t(
-                            "oneclient.actions.release_migration.nothing.all_migrated",
+                            "solace.actions.release_migration.nothing.all_migrated",
                         ))
                         .level(Level::Error)
                         .send();
@@ -499,7 +499,7 @@ impl Actions {
                 }
                 Err(err) => {
                     actions
-                        .notify(t("oneclient.actions.release_migration.simulation_failed"))
+                        .notify(t("solace.actions.release_migration.simulation_failed"))
                         .body(err.to_string())
                         .level(Level::Error)
                         .send();
@@ -513,9 +513,9 @@ impl Actions {
                     SourcePlans::Ready { sources, plans } => (sources, plans),
                     SourcePlans::Nothing => {
                         actions
-                            .notify(t("oneclient.actions.release_migration.nothing.title"))
+                            .notify(t("solace.actions.release_migration.nothing.title"))
                             .body(t(
-                                "oneclient.actions.release_migration.nothing.all_migrated",
+                                "solace.actions.release_migration.nothing.all_migrated",
                             ))
                             .level(Level::Error)
                             .send();
@@ -523,8 +523,8 @@ impl Actions {
                     }
                     SourcePlans::Unreachable => {
                         actions
-                            .notify(t("oneclient.actions.release_migration.simulation_failed"))
-                            .body(t("oneclient.actions.release_migration.unreachable"))
+                            .notify(t("solace.actions.release_migration.simulation_failed"))
+                            .body(t("solace.actions.release_migration.unreachable"))
                             .level(Level::Error)
                             .send();
                         return;
@@ -597,7 +597,7 @@ impl Actions {
             Ok(None) => return,
             Err(err) => {
                 tracing::warn!(error = %err, home_cluster_id, "manual migration lookup failed");
-                self.notify(t("oneclient.actions.release_migration.check_failed.title"))
+                self.notify(t("solace.actions.release_migration.check_failed.title"))
                     .body(err.to_string())
                     .level(Level::Error)
                     .send();
@@ -608,8 +608,8 @@ impl Actions {
         let Some(direction) =
             opening_direction(&partners.inbound, &partners.outbound, direction, picked)
         else {
-            self.notify(t("oneclient.actions.release_migration.nothing.title"))
-                .body(t("oneclient.actions.release_migration.nothing.no_packages"))
+            self.notify(t("solace.actions.release_migration.nothing.title"))
+                .body(t("solace.actions.release_migration.nothing.no_packages"))
                 .send();
             return;
         };
@@ -689,17 +689,17 @@ impl Actions {
                 ];
                 actions
                     .notify(tf(
-                        "oneclient.actions.release_migration.builds_added.title",
+                        "solace.actions.release_migration.builds_added.title",
                         &[&install.mc_version],
                     ))
                     .body(if install.names.len() == 1 {
                         tf(
-                            "oneclient.actions.release_migration.builds_added.body.one",
+                            "solace.actions.release_migration.builds_added.body.one",
                             &args,
                         )
                     } else {
                         tf(
-                            "oneclient.actions.release_migration.builds_added.body.other",
+                            "solace.actions.release_migration.builds_added.body.other",
                             &args,
                         )
                     })
@@ -740,8 +740,8 @@ impl Actions {
         }
         match prompt.origin {
             PromptOrigin::Fake => {
-                self.notify(t("oneclient.actions.release_migration.fake.title"))
-                    .body(t("oneclient.actions.release_migration.fake.body"))
+                self.notify(t("solace.actions.release_migration.fake.title"))
+                    .body(t("solace.actions.release_migration.fake.body"))
                     .send();
                 return;
             }
@@ -802,7 +802,7 @@ impl Actions {
             let session = solace_events::GroupedProgressSession::start(
                 &state.services.events,
                 tf(
-                    "oneclient.actions.release_migration.migrating",
+                    "solace.actions.release_migration.migrating",
                     &[&target.name],
                 ),
             );
@@ -890,22 +890,22 @@ impl Actions {
             let session_id = session.detach();
             let spec = Some(NotificationSpec {
                 title: tf(
-                    "oneclient.actions.release_migration.migrated.title",
+                    "solace.actions.release_migration.migrated.title",
                     &[&target.name],
                 ),
                 body: if failed == 0 && migrated == 1 {
                     tf(
-                        "oneclient.actions.release_migration.migrated.body.one",
+                        "solace.actions.release_migration.migrated.body.one",
                         &[&migrated, &target.name],
                     )
                 } else if failed == 0 {
                     tf(
-                        "oneclient.actions.release_migration.migrated.body.other",
+                        "solace.actions.release_migration.migrated.body.other",
                         &[&migrated, &target.name],
                     )
                 } else {
                     tf(
-                        "oneclient.actions.release_migration.migrated.partial",
+                        "solace.actions.release_migration.migrated.partial",
                         &[&migrated, &total, &failed],
                     )
                 },

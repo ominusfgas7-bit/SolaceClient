@@ -3,9 +3,9 @@ use std::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 pub const CODE_LENGTH: usize = 8;
-pub const SHARE_LINK_BASE: &str = "https://polyfrost.org/share/";
+pub const SHARE_LINK_BASE: &str = "https://solace.auracloud.dpdns.org/share/";
 pub const SHARE_LINK_HOSTS: &[&str] =
-    &["polyfrost.org", "www.polyfrost.org", "share.polyfrost.org"];
+    &["solace.auracloud.dpdns.org"];
 pub const APP_LINK_HOST: &str = "share";
 
 const APP_SCHEMES: &[&str] = &["solace", "solace-dev"];

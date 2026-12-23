@@ -70,7 +70,7 @@ impl Component for ActiveClusterPanel {
                 .main_align(Alignment::Center)
                 .child(
                     label()
-                        .text(t("oneclient.components.active_cluster_panel.empty"))
+                        .text(t("solace.components.active_cluster_panel.empty"))
                         .font_size(text_size(24.))
                         .color(colors::on_art_secondary()),
                 )
@@ -163,7 +163,7 @@ fn cluster_settings_button(cluster_id: i64) -> impl IntoElement {
         .ghost()
         .icon()
         .foreground(colors::on_art())
-        .tooltip(t("oneclient.components.active_cluster_panel.settings"))
+        .tooltip(t("solace.components.active_cluster_panel.settings"))
         .on_press(move |_| {
             let _ = RouterContext::get().push(Route::ClusterOverview { cluster_id });
         })

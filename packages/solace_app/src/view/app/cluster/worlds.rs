@@ -106,18 +106,18 @@ impl Component for ClusterWorlds {
         } else if all.is_empty() {
             Some(
                 empty_shell(IconType::Globe01)
-                    .child(empty_title(t("oneclient.cluster.worlds.empty.title")))
-                    .child(empty_hint(t("oneclient.cluster.worlds.empty.hint")))
+                    .child(empty_title(t("solace.cluster.worlds.empty.title")))
+                    .child(empty_hint(t("solace.cluster.worlds.empty.hint")))
                     .into_element(),
             )
         } else {
             Some(
                 empty_shell(IconType::SearchMd)
                     .child(empty_title(t(
-                        "oneclient.cluster.worlds.search_empty.title",
+                        "solace.cluster.worlds.search_empty.title",
                     )))
                     .child(empty_hint(t(
-                        "oneclient.cluster.package_manager.search_empty.hint",
+                        "solace.cluster.package_manager.search_empty.hint",
                     )))
                     .into_element(),
             )
@@ -135,22 +135,22 @@ impl Component for ClusterWorlds {
             if datapacks {
                 context = context.action(
                     IconType::Database01,
-                    t("oneclient.cluster.worlds.menu.datapacks"),
+                    t("solace.cluster.worlds.menu.datapacks"),
                     move |()| open_datapacks(cluster_id, open_world.clone(), remembered),
                 );
             }
             context
                 .action(
                     IconType::Folder,
-                    t("oneclient.cluster.datapacks.menu.open_folder"),
+                    t("solace.cluster.datapacks.menu.open_folder"),
                     move |()| crate::platform::open_path(&path.to_string_lossy()),
                 )
                 .separator()
-                .danger_action(IconType::Trash01, t("oneclient.common.delete"), {
+                .danger_action(IconType::Trash01, t("solace.common.delete"), {
                     let dispatch = dispatch.clone();
                     move |()| {
                         if in_use {
-                            notify_in_use(&dispatch, t("oneclient.cluster.worlds.in_use"));
+                            notify_in_use(&dispatch, t("solace.cluster.worlds.in_use"));
                         } else {
                             pending_delete.set(Some(target_world.clone()));
                         }
@@ -163,12 +163,12 @@ impl Component for ClusterWorlds {
         let confirm_overlay = pending_delete.read().clone().map(|world| {
             let target_world = world.clone();
             let body = if shared {
-                t("oneclient.cluster.worlds.delete.body.shared")
+                t("solace.cluster.worlds.delete.body.shared")
             } else {
-                t("oneclient.cluster.worlds.delete.body")
+                t("solace.cluster.worlds.delete.body")
             };
             confirm_dialog(
-                tf("oneclient.cluster.datapacks.delete.title", &[&world]),
+                tf("solace.cluster.datapacks.delete.title", &[&world]),
                 body.to_string(),
                 move || pending_delete.set(None),
                 {
@@ -176,12 +176,12 @@ impl Component for ClusterWorlds {
                     move || {
                         pending_delete.set(None);
                         if in_use {
-                            notify_in_use(&dispatch, t("oneclient.cluster.worlds.in_use"));
+                            notify_in_use(&dispatch, t("solace.cluster.worlds.in_use"));
                             return;
                         }
                         spawn_world_task(
                             dispatch.clone(),
-                            t("oneclient.cluster.worlds.delete_failed"),
+                            t("solace.cluster.worlds.delete_failed"),
                             delete_world(cluster_id, target_world.clone()),
                         );
                     }
@@ -198,7 +198,7 @@ impl Component for ClusterWorlds {
                 row,
                 empty,
                 shared
-                    .then(|| t("oneclient.cluster.worlds.shared_notice").to_string())
+                    .then(|| t("solace.cluster.worlds.shared_notice").to_string())
                     .into_iter()
                     .collect(),
             ))
@@ -232,7 +232,7 @@ impl Component for WorldCard {
             if grid { GRID_ICON } else { LIST_ICON },
         );
         let last_played = tf(
-            "oneclient.cluster.worlds.last_played",
+            "solace.cluster.worlds.last_played",
             &[&fmt_date(info.last_played)],
         );
         let on_press = self.on_press.clone();

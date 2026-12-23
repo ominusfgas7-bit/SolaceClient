@@ -61,27 +61,27 @@ impl Component for InviteJoinPopup {
                             }
                         })
                         .text(if unlinked {
-                            t("oneclient.components.invite_join.add_polyplus")
+                            t("solace.components.invite_join.add_polyplus")
                         } else {
-                            t("oneclient.components.invite_join.create_solace")
+                            t("solace.components.invite_join.create_solace")
                         })
                         .into_element()
                 });
 
                 let (title, body) = if unlinked {
                     (
-                        tf("oneclient.components.invite_join.unlinked_title", &[&game]),
-                        t("oneclient.components.invite_join.unlinked_body"),
+                        tf("solace.components.invite_join.unlinked_title", &[&game]),
+                        t("solace.components.invite_join.unlinked_body"),
                     )
                 } else {
                     (
-                        tf("oneclient.components.invite_join.none_title", &[&game]),
+                        tf("solace.components.invite_join.none_title", &[&game]),
                         if solace {
-                            t("oneclient.components.invite_join.none_body")
+                            t("solace.components.invite_join.none_body")
                         } else if custom_loader(loader) {
-                            t("oneclient.components.invite_join.none_body_unsupported")
+                            t("solace.components.invite_join.none_body_unsupported")
                         } else {
-                            t("oneclient.components.invite_join.none_body_no_custom")
+                            t("solace.components.invite_join.none_body_no_custom")
                         },
                     )
                 };
@@ -106,7 +106,7 @@ impl Component for InviteJoinPopup {
                                         loader,
                                     );
                                 })
-                                .text(t("oneclient.components.invite_join.create_custom"))
+                                .text(t("solace.components.invite_join.create_custom"))
                                 .into_element()
                         }))
                         .child(
@@ -114,7 +114,7 @@ impl Component for InviteJoinPopup {
                                 .ghost()
                                 .width(Size::fill())
                                 .on_press(move |_| on_close.call(()))
-                                .text(t("oneclient.common.cancel")),
+                                .text(t("solace.common.cancel")),
                         ),
                 )
             }

@@ -104,8 +104,8 @@ impl Drop for RunningImport {
         self.hold(&dropped);
         discard_workdir_set(std::mem::take(&mut self.workdirs));
         self.actions
-            .notify(t("oneclient.actions.external_import.stopped.title"))
-            .body(t("oneclient.actions.external_import.stopped.body"))
+            .notify(t("solace.actions.external_import.stopped.title"))
+            .body(t("solace.actions.external_import.stopped.body"))
             .error()
             .send();
         self.actions.resume_imports();
@@ -211,7 +211,7 @@ impl Actions {
                             session.get_or_insert_with(|| {
                                 GroupedProgressSession::start(
                                     &state.services.events,
-                                    t("oneclient.actions.external_import.checking"),
+                                    t("solace.actions.external_import.checking"),
                                 )
                             });
                             find_unpublished_mods(&state, &instance).await
@@ -302,16 +302,16 @@ impl Actions {
                 .lock()
                 .unwrap_or_else(PoisonError::into_inner)
                 .extend(jobs);
-            self.notify(t("oneclient.actions.external_import.queued.title"))
-                .body(t("oneclient.actions.external_import.queued.after_install"))
+            self.notify(t("solace.actions.external_import.queued.title"))
+                .body(t("solace.actions.external_import.queued.after_install"))
                 .send();
             return;
         }
         let jobs = match admit(jobs) {
             Admission::Start(jobs) => jobs,
             Admission::Queued => {
-                self.notify(t("oneclient.actions.external_import.queued.title"))
-                    .body(t("oneclient.actions.external_import.queued.after_import"))
+                self.notify(t("solace.actions.external_import.queued.title"))
+                    .body(t("solace.actions.external_import.queued.after_import"))
                     .send();
                 return;
             }
@@ -354,12 +354,12 @@ impl Actions {
                         async move {
                             let title = if total > 1 {
                                 tf(
-                                    "oneclient.actions.external_import.importing_batch",
+                                    "solace.actions.external_import.importing_batch",
                                     &[&instance.name, &position, &total],
                                 )
                             } else {
                                 tf(
-                                    "oneclient.actions.external_import.importing",
+                                    "solace.actions.external_import.importing",
                                     &[&instance.name],
                                 )
                             };
@@ -420,7 +420,7 @@ impl Actions {
                             tracing::warn!(instance = %name, error = %err, "could not import instance");
                             actions
                                 .notify(tf(
-                                    "oneclient.actions.external_import.import_failed",
+                                    "solace.actions.external_import.import_failed",
                                     &[&name],
                                 ))
                                 .body(err.to_string())
@@ -483,18 +483,18 @@ impl Actions {
                         .file_name()
                         .map(|name| name.to_string_lossy().into_owned())
                         .unwrap_or_else(|| {
-                            t("oneclient.actions.external_import.the_file").to_string()
+                            t("solace.actions.external_import.the_file").to_string()
                         });
                     if let Some(reason) = &reason {
                         tracing::warn!(file, error = %reason, "could not read the dropped file");
                     }
                     actions
                         .notify(tf(
-                            "oneclient.actions.external_import.unsupported.title",
+                            "solace.actions.external_import.unsupported.title",
                             &[&file],
                         ))
                         .body(reason.unwrap_or_else(|| {
-                            t("oneclient.actions.external_import.unsupported.body").to_string()
+                            t("solace.actions.external_import.unsupported.body").to_string()
                         }))
                         .error()
                         .send();
@@ -512,7 +512,7 @@ impl Actions {
             let file = path
                 .file_name()
                 .map(|name| name.to_string_lossy().into_owned())
-                .unwrap_or_else(|| t("oneclient.actions.external_import.the_file").to_string());
+                .unwrap_or_else(|| t("solace.actions.external_import.the_file").to_string());
 
             let opened = off_ui({
                 let state = state.clone();
@@ -520,10 +520,10 @@ impl Actions {
                 async move {
                     let session = GroupedProgressSession::start(
                         &state.services.events,
-                        tf("oneclient.actions.external_import.reading", &[&file]),
+                        tf("solace.actions.external_import.reading", &[&file]),
                     );
                     let child = session.child(
-                        t("oneclient.actions.external_import.unpacking"),
+                        t("solace.actions.external_import.unpacking"),
                         1,
                         TaskCategory::Packages,
                     );
@@ -548,7 +548,7 @@ impl Actions {
                     tracing::warn!(file, error = %err, "could not open an instance export");
                     actions
                         .notify(tf(
-                            "oneclient.actions.external_import.open_failed",
+                            "solace.actions.external_import.open_failed",
                             &[&file],
                         ))
                         .body(err.to_string())
@@ -636,8 +636,8 @@ impl Drop for HeldForCheck {
         };
         discard_workdir_set(jobs.into_iter().filter_map(|job| job.workdir).collect());
         self.actions
-            .notify(t("oneclient.actions.external_import.stopped.title"))
-            .body(t("oneclient.actions.external_import.stopped.check_failed"))
+            .notify(t("solace.actions.external_import.stopped.title"))
+            .body(t("solace.actions.external_import.stopped.check_failed"))
             .error()
             .send();
     }
@@ -651,12 +651,12 @@ fn notify_summary(actions: &Actions, imported: &[ExternalImportReport], unavaila
     let names = listed(imported.iter().map(|r| r.cluster_name.clone()));
     let mut body = if imported.len() == 1 {
         tf(
-            "oneclient.actions.external_import.summary.ready.one",
+            "solace.actions.external_import.summary.ready.one",
             &[&names],
         )
     } else {
         tf(
-            "oneclient.actions.external_import.summary.ready.other",
+            "solace.actions.external_import.summary.ready.other",
             &[&names],
         )
     };
@@ -672,7 +672,7 @@ fn notify_summary(actions: &Actions, imported: &[ExternalImportReport], unavaila
     if !failed.is_empty() {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.actions.external_import.summary.content_failed",
+            "solace.actions.external_import.summary.content_failed",
             &[&listed(failed.into_iter())],
         ));
     }
@@ -680,12 +680,12 @@ fn notify_summary(actions: &Actions, imported: &[ExternalImportReport], unavaila
         body.push(' ');
         body.push_str(&if skipped == 1 {
             tf(
-                "oneclient.actions.external_import.summary.skipped.one",
+                "solace.actions.external_import.summary.skipped.one",
                 &[&skipped],
             )
         } else {
             tf(
-                "oneclient.actions.external_import.summary.skipped.other",
+                "solace.actions.external_import.summary.skipped.other",
                 &[&skipped],
             )
         });
@@ -694,12 +694,12 @@ fn notify_summary(actions: &Actions, imported: &[ExternalImportReport], unavaila
         body.push(' ');
         body.push_str(&if left_out == 1 {
             tf(
-                "oneclient.actions.external_import.summary.left_out.one",
+                "solace.actions.external_import.summary.left_out.one",
                 &[&left_out],
             )
         } else {
             tf(
-                "oneclient.actions.external_import.summary.left_out.other",
+                "solace.actions.external_import.summary.left_out.other",
                 &[&left_out],
             )
         });
@@ -707,19 +707,19 @@ fn notify_summary(actions: &Actions, imported: &[ExternalImportReport], unavaila
     if !unavailable.is_empty() {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.actions.external_import.summary.unavailable",
+            "solace.actions.external_import.summary.unavailable",
             &[&listed(unavailable.iter().cloned())],
         ));
     }
     if blocked > 0 {
         body.push(' ');
-        body.push_str(t("oneclient.actions.external_import.summary.blocked"));
+        body.push_str(t("solace.actions.external_import.summary.blocked"));
     }
     for report in imported {
         if !report.parts_skipped.is_empty() {
             body.push(' ');
             body.push_str(&tf(
-                "oneclient.actions.external_import.summary.parts_skipped",
+                "solace.actions.external_import.summary.parts_skipped",
                 &[
                     &report.cluster_name,
                     &listed(report.parts_skipped.iter().cloned()),
@@ -729,14 +729,14 @@ fn notify_summary(actions: &Actions, imported: &[ExternalImportReport], unavaila
         if let Some(major) = report.java_pinned {
             body.push(' ');
             body.push_str(&tf(
-                "oneclient.actions.external_import.summary.java_pinned",
+                "solace.actions.external_import.summary.java_pinned",
                 &[&report.cluster_name, &major],
             ));
         }
         if let Some(major) = report.jvm_args_dropped_for {
             body.push(' ');
             body.push_str(&tf(
-                "oneclient.actions.external_import.summary.jvm_args_dropped",
+                "solace.actions.external_import.summary.jvm_args_dropped",
                 &[&report.cluster_name, &major],
             ));
         }
@@ -749,15 +749,15 @@ fn notify_summary(actions: &Actions, imported: &[ExternalImportReport], unavaila
         tracing::warn!(files = ?unreadable, "import skipped files it could not read");
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.actions.external_import.summary.unreadable",
+            "solace.actions.external_import.summary.unreadable",
             &[&listed(unreadable.into_iter())],
         ));
     }
 
     let title = match imported.len() {
-        1 => t("oneclient.actions.external_import.summary.title.one").to_string(),
+        1 => t("solace.actions.external_import.summary.title.one").to_string(),
         n => tf(
-            "oneclient.actions.external_import.summary.title.other",
+            "solace.actions.external_import.summary.title.other",
             &[&n],
         ),
     };
@@ -773,9 +773,9 @@ fn listed(names: impl Iterator<Item = String>) -> String {
         ([one], 0) => one.clone(),
         (many, 0) => {
             let (last, head) = many.split_last().expect("non-empty");
-            tf("oneclient.actions.listed.and", &[&head.join(", "), &last])
+            tf("solace.actions.listed.and", &[&head.join(", "), &last])
         }
-        (many, rest) => tf("oneclient.actions.listed.more", &[&many.join(", "), &rest]),
+        (many, rest) => tf("solace.actions.listed.more", &[&many.join(", "), &rest]),
     }
 }
 

@@ -73,23 +73,23 @@ fn sorts() -> [(SearchSort, &'static str); 4] {
     [
         (
             SearchSort::Relevance,
-            t("oneclient.browser.index.sort.relevance"),
+            t("solace.browser.index.sort.relevance"),
         ),
         (
             SearchSort::Downloads,
-            t("oneclient.browser.index.sort.downloads"),
+            t("solace.browser.index.sort.downloads"),
         ),
-        (SearchSort::Newest, t("oneclient.browser.index.sort.newest")),
+        (SearchSort::Newest, t("solace.browser.index.sort.newest")),
         (
             SearchSort::Updated,
-            t("oneclient.browser.index.sort.updated"),
+            t("solace.browser.index.sort.updated"),
         ),
     ]
 }
 
 fn loaders() -> [(Option<GameLoader>, &'static str); 4] {
     [
-        (None, t("oneclient.browser.index.loader.any")),
+        (None, t("solace.browser.index.loader.any")),
         (Some(GameLoader::Fabric), "Fabric"),
         (Some(GameLoader::Forge), "Forge"),
         (Some(GameLoader::NeoForge), "NeoForge"),
@@ -98,29 +98,29 @@ fn loaders() -> [(Option<GameLoader>, &'static str); 4] {
 
 fn sides() -> [(Option<SearchSide>, &'static str); 4] {
     [
-        (None, t("oneclient.browser.index.side.any")),
+        (None, t("solace.browser.index.side.any")),
         (
             Some(SearchSide::Client),
-            t("oneclient.browser.index.side.client"),
+            t("solace.browser.index.side.client"),
         ),
         (
             Some(SearchSide::Server),
-            t("oneclient.browser.index.side.server"),
+            t("solace.browser.index.side.server"),
         ),
         (
             Some(SearchSide::Both),
-            t("oneclient.browser.index.side.both"),
+            t("solace.browser.index.side.both"),
         ),
     ]
 }
 
 fn browse_types() -> [(&'static str, &'static str); 5] {
     [
-        ("mod", t("oneclient.browser.index.type.mods")),
-        ("texture", t("oneclient.browser.index.type.textures")),
-        ("shader", t("oneclient.browser.index.type.shaders")),
-        ("datapack", t("oneclient.browser.index.type.datapacks")),
-        ("modpack", t("oneclient.browser.index.type.modpacks")),
+        ("mod", t("solace.browser.index.type.mods")),
+        ("texture", t("solace.browser.index.type.textures")),
+        ("shader", t("solace.browser.index.type.shaders")),
+        ("datapack", t("solace.browser.index.type.datapacks")),
+        ("modpack", t("solace.browser.index.type.modpacks")),
     ]
 }
 
@@ -150,7 +150,7 @@ fn type_title(package_type: &str) -> &'static str {
     browse_types()
         .iter()
         .find(|(slug, _)| *slug == package_type)
-        .map_or(t("oneclient.browser.index.type.mods"), |(_, title)| *title)
+        .map_or(t("solace.browser.index.type.mods"), |(_, title)| *title)
 }
 
 pub(super) fn state_key(cluster_id: i64, package_type: &str, pick_cluster: bool) -> String {
@@ -462,9 +462,9 @@ impl Component for BrowserBody {
                     .filter(|_| targets_cluster || cluster_modpacks)
                     .map(|c| {
                         let verb = if cluster_modpacks {
-                            t("oneclient.browser.index.target.adding")
+                            t("solace.browser.index.target.adding")
                         } else {
-                            t("oneclient.browser.index.target.installing")
+                            t("solace.browser.index.target.installing")
                         };
                         (verb, c.name.clone())
                     }),
@@ -592,7 +592,7 @@ fn header(
                 .child(
                     label()
                         .text(tf(
-                            "oneclient.browser.index.title",
+                            "solace.browser.index.title",
                             &[&type_title(package_type)],
                         ))
                         .font_size(text_size(32.))
@@ -623,7 +623,7 @@ fn header(
                     if curseforge_blocked && *provider == ProviderId::CurseForge {
                         segment = segment
                             .disabled(true)
-                            .tooltip(t("oneclient.browser.index.curseforge_blocked"));
+                            .tooltip(t("solace.browser.index.curseforge_blocked"));
                     }
                     if show_provider_labels {
                         segment.label(provider.to_string())
@@ -638,7 +638,7 @@ fn header(
                 .search()
                 .clearable()
                 .width(Size::px(search_width))
-                .placeholder(t("oneclient.browser.index.search"))
+                .placeholder(t("solace.browser.index.search"))
                 .leading(
                     Icon::new(IconType::SearchMd)
                         .size(14.)
@@ -688,9 +688,9 @@ fn results_toolbar(
     let summary = match (pending, pages) {
         (false, Some(pages)) => tf(
             if total == 1 {
-                "oneclient.browser.index.summary.one"
+                "solace.browser.index.summary.one"
             } else {
-                "oneclient.browser.index.summary"
+                "solace.browser.index.summary"
             },
             &[
                 &abbreviate_number(total as u64),
@@ -740,7 +740,7 @@ impl Component for SortPicker {
         let selected = sorts()
             .iter()
             .find(|(s, _)| *s == current)
-            .map_or(t("oneclient.browser.index.sort.relevance"), |(_, l)| *l);
+            .map_or(t("solace.browser.index.sort.relevance"), |(_, l)| *l);
 
         Dropdown::new(selected, labels)
             .width(Size::px(132.))
@@ -772,7 +772,7 @@ impl Component for LoaderPicker {
         let selected = loaders()
             .iter()
             .find(|(l, _)| *l == current)
-            .map_or(t("oneclient.browser.index.loader.any"), |(_, l)| *l);
+            .map_or(t("solace.browser.index.loader.any"), |(_, l)| *l);
 
         Dropdown::new(selected, labels)
             .width(Size::px(132.))
@@ -799,12 +799,12 @@ impl Component for SidePicker {
         let selected = sides()
             .iter()
             .find(|(s, _)| *s == current)
-            .map_or(t("oneclient.browser.index.side.any"), |(_, l)| *l);
+            .map_or(t("solace.browser.index.side.any"), |(_, l)| *l);
 
         Dropdown::new(selected, labels)
             .width(Size::px(132.))
             .height(Size::px(30.))
-            .tooltip(t("oneclient.browser.index.side.tooltip"))
+            .tooltip(t("solace.browser.index.side.tooltip"))
             .on_select(move |idx: usize| {
                 if let Some((picked, _)) = sides().get(idx) {
                     side.set(*picked);
@@ -911,7 +911,7 @@ impl Component for ClusterPicker {
             .iter()
             .find(|c| c.id == self.cluster_id)
             .map(|c| format!("{} · {}", c.name, version_name(&metadata, c)))
-            .unwrap_or_else(|| t("oneclient.browser.index.select_version").to_string());
+            .unwrap_or_else(|| t("solace.browser.index.select_version").to_string());
 
         let package_type = self.package_type.clone();
         let from_key = state_key(self.cluster_id, &package_type, true);

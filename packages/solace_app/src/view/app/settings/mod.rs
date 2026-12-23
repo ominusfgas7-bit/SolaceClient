@@ -154,9 +154,9 @@ impl<T: Clone + PartialEq + 'static> Component for ResetButton<T> {
             .icon()
             .disabled(at_default)
             .alt(if at_default {
-                t("oneclient.settings.reset.at_default")
+                t("solace.settings.reset.at_default")
             } else {
-                t("oneclient.settings.reset.to_default")
+                t("solace.settings.reset.to_default")
             })
             .on_press(move |_| {
                 for (value, default) in &values {

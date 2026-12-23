@@ -44,14 +44,14 @@ impl Component for ResetInstanceModal {
             .is_some_and(|c| c.linked_modpack_hash.is_some());
 
         let warning = match (shared, modpack) {
-            (true, false) => tf("oneclient.clusters.reset.warning.shared", &[&self.name]),
+            (true, false) => tf("solace.clusters.reset.warning.shared", &[&self.name]),
             (true, true) => tf(
-                "oneclient.clusters.reset.warning.shared_modpack",
+                "solace.clusters.reset.warning.shared_modpack",
                 &[&self.name],
             ),
-            (false, false) => tf("oneclient.clusters.reset.warning.dedicated", &[&self.name]),
+            (false, false) => tf("solace.clusters.reset.warning.dedicated", &[&self.name]),
             (false, true) => tf(
-                "oneclient.clusters.reset.warning.dedicated_modpack",
+                "solace.clusters.reset.warning.dedicated_modpack",
                 &[&self.name],
             ),
         };
@@ -80,7 +80,7 @@ impl Component for ResetInstanceModal {
                             .border(border_all_color(1., colors::component_border()))
                             .child(
                                 label()
-                                    .text(t("oneclient.clusters.reset.title"))
+                                    .text(t("solace.clusters.reset.title"))
                                     .font_size(text_size(18.))
                                     .font_weight(FontWeight::SEMI_BOLD)
                                     .color(colors::fg_primary()),
@@ -93,14 +93,14 @@ impl Component for ResetInstanceModal {
                             )
                             .maybe_child(shared.then(|| {
                                 label()
-                                    .text(t("oneclient.clusters.reset.shared_note"))
+                                    .text(t("solace.clusters.reset.shared_note"))
                                     .font_size(text_size(12.))
                                     .color(colors::fg_secondary())
                                     .into_element()
                             }))
                             .maybe_child(running.then(|| {
                                 label()
-                                    .text(t("oneclient.clusters.reset.running"))
+                                    .text(t("solace.clusters.reset.running"))
                                     .font_size(text_size(12.))
                                     .color(colors::fg_secondary())
                                     .into_element()
@@ -115,7 +115,7 @@ impl Component for ResetInstanceModal {
                                         Button::new()
                                             .ghost()
                                             .on_press(move |_| close_cancel.call(()))
-                                            .text(t("oneclient.common.cancel")),
+                                            .text(t("solace.common.cancel")),
                                     )
                                     .child(
                                         Button::new()
@@ -125,7 +125,7 @@ impl Component for ResetInstanceModal {
                                                 on_reset.call(());
                                                 close_reset.call(());
                                             })
-                                            .text(t("oneclient.common.reset")),
+                                            .text(t("solace.common.reset")),
                                     ),
                             ),
                     ),

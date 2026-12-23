@@ -22,14 +22,14 @@ impl Component for NotFound {
             .spacing(16.)
             .child(
                 label()
-                    .text(t("oneclient.not_found.title"))
+                    .text(t("solace.not_found.title"))
                     .font_size(text_size(32.))
                     .font_weight(FontWeight::BOLD)
                     .color(theme::colors::fg_primary()),
             )
             .child(
                 label()
-                    .text(t("oneclient.not_found.description"))
+                    .text(t("solace.not_found.description"))
                     .font_size(text_size(16.))
                     .color(theme::colors::fg_secondary()),
             )

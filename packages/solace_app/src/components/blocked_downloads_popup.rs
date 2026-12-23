@@ -172,19 +172,19 @@ fn folder_label(path: &Path) -> String {
 fn watched_text(downloads: Option<&Path>, chosen: Option<&Path>) -> String {
     match (downloads, chosen) {
         (Some(_), Some(chosen)) => tf(
-            "oneclient.components.blocked_downloads.watched_both",
+            "solace.components.blocked_downloads.watched_both",
             &[&chosen.display()],
         ),
         (Some(downloads), None) => downloads.display().to_string(),
         (None, Some(chosen)) => chosen.display().to_string(),
-        (None, None) => t("oneclient.components.blocked_downloads.watched_none").to_string(),
+        (None, None) => t("solace.components.blocked_downloads.watched_none").to_string(),
     }
 }
 
 fn pick_extra_folder(cluster_id: i64, start: Option<PathBuf>, mut extra: ExtraFolder) {
     spawn(async move {
         let mut picker = rfd::AsyncFileDialog::new().set_title(t(
-            "oneclient.components.blocked_downloads.folder_picker_title",
+            "solace.components.blocked_downloads.folder_picker_title",
         ));
         if let Some(start) = start {
             picker = picker.set_directory(start);
@@ -233,7 +233,7 @@ fn folder_row(
                         .spacing(2.)
                         .child(
                             label()
-                                .text(t("oneclient.components.blocked_downloads.watching"))
+                                .text(t("solace.components.blocked_downloads.watching"))
                                 .font_size(text_size(11.))
                                 .color(colors::fg_secondary()),
                         )
@@ -251,9 +251,9 @@ fn folder_row(
                         .small()
                         .on_press(move |_| pick_extra_folder(cluster_id, start.clone(), extra))
                         .text(if has_extra {
-                            t("oneclient.components.blocked_downloads.change_folder")
+                            t("solace.components.blocked_downloads.change_folder")
                         } else {
-                            t("oneclient.components.blocked_downloads.add_folder")
+                            t("solace.components.blocked_downloads.add_folder")
                         }),
                 )
                 .maybe_child(has_extra.then(|| {
@@ -262,7 +262,7 @@ fn folder_row(
                         .ghost()
                         .small()
                         .on_press(move |_| extra.set(None))
-                        .text(t("oneclient.common.remove"))
+                        .text(t("solace.common.remove"))
                         .into_element()
                 })),
         )
@@ -290,41 +290,41 @@ fn dialog(
     let done = added == count;
     let where_to = match (downloads, chosen) {
         (_, Some(chosen)) => tf(
-            "oneclient.components.blocked_downloads.where_to.chosen",
+            "solace.components.blocked_downloads.where_to.chosen",
             &[&folder_label(chosen)],
         ),
         (Some(_), None) => {
-            t("oneclient.components.blocked_downloads.where_to.downloads").to_string()
+            t("solace.components.blocked_downloads.where_to.downloads").to_string()
         }
-        (None, None) => t("oneclient.components.blocked_downloads.where_to.none").to_string(),
+        (None, None) => t("solace.components.blocked_downloads.where_to.none").to_string(),
     };
     let subtitle = match (done, count == 1) {
         (true, true) => tf(
-            "oneclient.components.blocked_downloads.ready.one",
+            "solace.components.blocked_downloads.ready.one",
             &[&count, &blocked.cluster_name],
         ),
         (true, false) => tf(
-            "oneclient.components.blocked_downloads.ready.other",
+            "solace.components.blocked_downloads.ready.other",
             &[&count, &blocked.cluster_name],
         ),
         (false, true) => tf(
-            "oneclient.components.blocked_downloads.blocked.one",
+            "solace.components.blocked_downloads.blocked.one",
             &[&count, &blocked.cluster_name, &where_to],
         ),
         (false, false) => tf(
-            "oneclient.components.blocked_downloads.blocked.other",
+            "solace.components.blocked_downloads.blocked.other",
             &[&count, &blocked.cluster_name, &where_to],
         ),
     };
     let title = if done {
-        t("oneclient.components.blocked_downloads.title.done").to_string()
+        t("solace.components.blocked_downloads.title.done").to_string()
     } else if added > 0 {
         tf(
-            "oneclient.components.blocked_downloads.title.progress",
+            "solace.components.blocked_downloads.title.progress",
             &[&added, &count],
         )
     } else {
-        t("oneclient.components.blocked_downloads.title").to_string()
+        t("solace.components.blocked_downloads.title").to_string()
     };
 
     let cluster_id = blocked.cluster_id;
@@ -396,7 +396,7 @@ fn dialog(
                                 .primary()
                                 .on_press(move |_| close.close_blocked_downloads())
                                 .child(Icon::new(IconType::Check).size(15.))
-                                .text(t("oneclient.common.done")),
+                                .text(t("solace.common.done")),
                         )
                         .into_element()
                 } else {
@@ -424,7 +424,7 @@ fn footer(
             Button::new()
                 .ghost()
                 .on_press(move |_| close.close_blocked_downloads())
-                .text(t("oneclient.components.blocked_downloads.skip")),
+                .text(t("solace.components.blocked_downloads.skip")),
         )
         .child(
             Button::new()
@@ -436,7 +436,7 @@ fn footer(
                     let start = browse_start.clone();
                     spawn(async move {
                         let mut picker = rfd::AsyncFileDialog::new().set_title(t(
-                            "oneclient.components.blocked_downloads.files_picker_title",
+                            "solace.components.blocked_downloads.files_picker_title",
                         ));
                         if let Some(start) = start {
                             picker = picker.set_directory(start);
@@ -451,7 +451,7 @@ fn footer(
                     });
                 })
                 .child(Icon::new(IconType::Folder).size(15.))
-                .text(t("oneclient.components.blocked_downloads.browse")),
+                .text(t("solace.components.blocked_downloads.browse")),
         )
 }
 
@@ -491,7 +491,7 @@ fn file_row(file: &BlockedFile, added: bool) -> impl IntoElement {
             )
             .child(
                 label()
-                    .text(t("oneclient.components.blocked_downloads.added"))
+                    .text(t("solace.components.blocked_downloads.added"))
                     .font_size(text_size(12.))
                     .font_weight(FontWeight::SEMI_BOLD)
                     .color(colors::success()),
@@ -508,7 +508,7 @@ fn file_row(file: &BlockedFile, added: bool) -> impl IntoElement {
                 }
             })
             .child(Icon::new(IconType::LinkExternal01).size(13.))
-            .text(t("oneclient.components.blocked_downloads.open_page"))
+            .text(t("solace.components.blocked_downloads.open_page"))
             .into_element()
     };
 

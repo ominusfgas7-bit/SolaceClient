@@ -55,25 +55,25 @@ fn run_check(cluster_id: i64, mut check: State<UpdateCheck>) {
 
 fn update_description(current: Option<&ModpackRelease>, check: &UpdateCheck) -> String {
     let status = match check {
-        UpdateCheck::Idle => t("oneclient.cluster.modpack_settings.update.idle").to_string(),
+        UpdateCheck::Idle => t("solace.cluster.modpack_settings.update.idle").to_string(),
         UpdateCheck::Checking => {
-            t("oneclient.cluster.modpack_settings.update.checking").to_string()
+            t("solace.cluster.modpack_settings.update.checking").to_string()
         }
         UpdateCheck::UpToDate => {
-            t("oneclient.cluster.modpack_settings.update.up_to_date").to_string()
+            t("solace.cluster.modpack_settings.update.up_to_date").to_string()
         }
         UpdateCheck::Available { label, .. } => tf(
-            "oneclient.cluster.modpack_settings.update.available",
+            "solace.cluster.modpack_settings.update.available",
             &[label],
         ),
         UpdateCheck::Unpublished => {
-            t("oneclient.cluster.modpack_settings.update.unpublished").to_string()
+            t("solace.cluster.modpack_settings.update.unpublished").to_string()
         }
-        UpdateCheck::Failed(err) => tf("oneclient.cluster.modpack_settings.update.failed", &[err]),
+        UpdateCheck::Failed(err) => tf("solace.cluster.modpack_settings.update.failed", &[err]),
     };
     match current {
         Some(release) => tf(
-            "oneclient.cluster.modpack_settings.update.installed",
+            "solace.cluster.modpack_settings.update.installed",
             &[&release.name, &status],
         ),
         None => status,
@@ -113,35 +113,35 @@ impl Component for ModpackUpdateRow {
                 .small()
                 .secondary()
                 .enabled(false)
-                .text(t("oneclient.cluster.modpack_settings.working")),
+                .text(t("solace.cluster.modpack_settings.working")),
             (UpdateCheck::Available { version_id, .. }, false) => {
                 let version_id = version_id.clone();
                 Button::new()
                     .small()
                     .primary()
                     .on_press(move |_| dispatch.update_modpack(cluster_id, version_id.clone()))
-                    .text(t("oneclient.cluster.modpack_settings.update.button"))
+                    .text(t("solace.cluster.modpack_settings.update.button"))
             }
             (UpdateCheck::Checking, false) => {
                 Button::new().small().secondary().enabled(false).text(t(
-                    "oneclient.cluster.modpack_settings.update.checking_button",
+                    "solace.cluster.modpack_settings.update.checking_button",
                 ))
             }
             (UpdateCheck::Unpublished, false) => Button::new()
                 .small()
                 .secondary()
                 .enabled(false)
-                .text(t("oneclient.cluster.modpack_settings.update.check")),
+                .text(t("solace.cluster.modpack_settings.update.check")),
             (_, false) => Button::new()
                 .small()
                 .secondary()
                 .on_press(move |_| run_check(cluster_id, check))
-                .text(t("oneclient.cluster.modpack_settings.update.check")),
+                .text(t("solace.cluster.modpack_settings.update.check")),
         };
 
         settings_row(
             IconType::DownloadCloud02,
-            t("oneclient.cluster.modpack_settings.update.title"),
+            t("solace.cluster.modpack_settings.update.title"),
             description,
             button,
         )
@@ -167,15 +167,15 @@ impl Component for ModpackRepairRow {
                 el.on_press(move |_| dispatch.repair_modpack(cluster_id))
             })
             .text(if busy {
-                t("oneclient.cluster.modpack_settings.working")
+                t("solace.cluster.modpack_settings.working")
             } else {
-                t("oneclient.cluster.modpack_settings.repair.button")
+                t("solace.cluster.modpack_settings.repair.button")
             });
 
         settings_row(
             IconType::RefreshCw01,
-            t("oneclient.cluster.modpack_settings.repair.title"),
-            t("oneclient.cluster.modpack_settings.repair.description"),
+            t("solace.cluster.modpack_settings.repair.title"),
+            t("solace.cluster.modpack_settings.repair.description"),
             button,
         )
     }

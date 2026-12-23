@@ -39,17 +39,17 @@ impl Component for EssentialConfirmOverlay {
         let (title, confirm_label) = match request.kind {
             EssentialGuardKind::Disable => (
                 tf(
-                    "oneclient.components.essential_confirm.disable.title",
+                    "solace.components.essential_confirm.disable.title",
                     &[&request.name],
                 ),
-                t("oneclient.components.essential_confirm.disable.confirm"),
+                t("solace.components.essential_confirm.disable.confirm"),
             ),
             EssentialGuardKind::Remove => (
                 tf(
-                    "oneclient.components.essential_confirm.remove.title",
+                    "solace.components.essential_confirm.remove.title",
                     &[&request.name],
                 ),
-                t("oneclient.components.essential_confirm.remove.confirm"),
+                t("solace.components.essential_confirm.remove.confirm"),
             ),
         };
 
@@ -128,7 +128,7 @@ impl Component for EssentialConfirmOverlay {
                                         Button::new()
                                             .primary()
                                             .on_press(move |_| pending.set(None))
-                                            .text(t("oneclient.components.essential_confirm.keep")),
+                                            .text(t("solace.components.essential_confirm.keep")),
                                     ),
                             ),
                     ),

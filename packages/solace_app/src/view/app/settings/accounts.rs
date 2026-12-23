@@ -118,7 +118,7 @@ impl Component for SettingsAccounts {
                 },
             ))
             .child(section_header(t(
-                "oneclient.settings.accounts.section.your_accounts",
+                "solace.settings.accounts.section.your_accounts",
             )))
             .children(rows)
             .maybe_child(show_offline.read().then(|| {
@@ -146,12 +146,12 @@ fn hero(
     let (name, subtitle) = match &account {
         Some(account) if account.needs_sign_in() => (
             account.username.clone(),
-            t("oneclient.settings.accounts.hero.signed_out"),
+            t("solace.settings.accounts.hero.signed_out"),
         ),
         Some(account) => (account.username.clone(), kind_label(account.kind)),
         None => (
-            t("oneclient.settings.accounts.hero.no_account").to_string(),
-            t("oneclient.settings.accounts.hero.no_account_hint"),
+            t("solace.settings.accounts.hero.no_account").to_string(),
+            t("solace.settings.accounts.hero.no_account_hint"),
         ),
     };
 
@@ -177,7 +177,7 @@ fn hero(
                         .spacing(2.)
                         .child(
                             label()
-                                .text(t("oneclient.settings.accounts.hero.active_account"))
+                                .text(t("solace.settings.accounts.hero.active_account"))
                                 .font_size(text_size(11.))
                                 .font_weight(FontWeight::MEDIUM)
                                 .color(colors::fg_secondary()),
@@ -216,9 +216,9 @@ fn hero(
                                         .on_press(on_add_microsoft)
                                         .child(Icon::new(IconType::Globe01).size(16.))
                                         .text(if microsoft_pending {
-                                            t("oneclient.settings.accounts.signing_in")
+                                            t("solace.settings.accounts.signing_in")
                                         } else {
-                                            t("oneclient.settings.accounts.add_microsoft")
+                                            t("solace.settings.accounts.add_microsoft")
                                         }),
                                 )
                                 .child(
@@ -227,7 +227,7 @@ fn hero(
                                         .enabled(has_microsoft)
                                         .on_press(on_open_offline)
                                         .child(Icon::new(IconType::Plus).size(16.))
-                                        .text(t("oneclient.settings.accounts.add_offline")),
+                                        .text(t("solace.settings.accounts.add_offline")),
                                 ),
                         )
                         .map(error, |el, msg| {
@@ -236,7 +236,7 @@ fn hero(
                         .maybe(!has_microsoft, |el| {
                             el.child(hint_line(
                                 IconType::InfoCircle,
-                                t("oneclient.settings.accounts.microsoft_required").to_string(),
+                                t("solace.settings.accounts.microsoft_required").to_string(),
                                 colors::fg_secondary(),
                             ))
                         }),
@@ -273,7 +273,7 @@ fn model_frame(id: Option<Uuid>) -> impl IntoElement {
         )
         .maybe_child(id.map(|_| {
             label()
-                .text(t("oneclient.settings.accounts.drag_to_rotate"))
+                .text(t("solace.settings.accounts.drag_to_rotate"))
                 .font_size(text_size(10.))
                 .color(colors::fg_secondary())
                 .into_element()
@@ -321,7 +321,7 @@ fn offline_dialog(
                         .border(border_all_color(1., colors::component_border()))
                         .child(
                             label()
-                                .text(t("oneclient.settings.accounts.offline.title"))
+                                .text(t("solace.settings.accounts.offline.title"))
                                 .font_size(text_size(18.))
                                 .font_weight(FontWeight::SEMI_BOLD)
                                 .color(colors::fg_primary()),
@@ -332,10 +332,10 @@ fn offline_dialog(
                                 .width(Size::fill())
                                 .spacing(6.)
                                 .child(field_label(t(
-                                    "oneclient.settings.accounts.offline.username",
+                                    "solace.settings.accounts.offline.username",
                                 )))
                                 .child(TextInput::new(username).placeholder(t(
-                                    "oneclient.settings.accounts.offline.username_placeholder",
+                                    "solace.settings.accounts.offline.username_placeholder",
                                 ))),
                         )
                         .child(
@@ -364,14 +364,14 @@ fn offline_dialog(
                                     Button::new()
                                         .ghost()
                                         .on_press(move |_| show_offline.set(false))
-                                        .text(t("oneclient.common.cancel")),
+                                        .text(t("solace.common.cancel")),
                                 )
                                 .child(
                                     Button::new()
                                         .primary()
                                         .on_press(on_confirm)
                                         .child(Icon::new(IconType::Plus).size(16.))
-                                        .text(t("oneclient.settings.accounts.offline.confirm")),
+                                        .text(t("solace.settings.accounts.offline.confirm")),
                                 ),
                         ),
                 ),
@@ -547,7 +547,7 @@ impl Component for AccountRow {
                     .child(
                         label()
                             .text(if signed_out {
-                                t("oneclient.settings.accounts.session_expired").to_string()
+                                t("solace.settings.accounts.session_expired").to_string()
                             } else {
                                 format!("{} · {id}", kind_label(self.kind))
                             })
@@ -561,16 +561,16 @@ impl Component for AccountRow {
                 Button::new()
                     .secondary()
                     .enabled(!pending)
-                    .tooltip(t("oneclient.settings.accounts.sign_in_again"))
+                    .tooltip(t("solace.settings.accounts.sign_in_again"))
                     .on_press(move |e: Event<PressEventData>| {
                         e.stop_propagation();
                         sign_in.start();
                     })
                     .child(Icon::new(IconType::Globe01).size(16.))
                     .text(if pending {
-                        t("oneclient.settings.accounts.signing_in")
+                        t("solace.settings.accounts.signing_in")
                     } else {
-                        t("oneclient.settings.accounts.sign_in")
+                        t("solace.settings.accounts.sign_in")
                     })
                     .into_element()
             }))
@@ -578,7 +578,7 @@ impl Component for AccountRow {
                 Button::new()
                     .ghost()
                     .icon()
-                    .tooltip(t("oneclient.settings.accounts.refresh"))
+                    .tooltip(t("solace.settings.accounts.refresh"))
                     .on_press(move |e: Event<PressEventData>| {
                         e.stop_propagation();
                         if *refreshing.peek() {
@@ -608,7 +608,7 @@ impl Component for AccountRow {
                     .ghost()
                     .icon()
                     .enabled(false)
-                    .tooltip(t("oneclient.common.edit"))
+                    .tooltip(t("solace.common.edit"))
                     .child(
                         Icon::new(IconType::Pencil01)
                             .size(18.)
@@ -619,7 +619,7 @@ impl Component for AccountRow {
                 Button::new()
                     .ghost()
                     .icon()
-                    .tooltip(t("oneclient.settings.accounts.remove"))
+                    .tooltip(t("solace.settings.accounts.remove"))
                     .on_press(move |e: Event<PressEventData>| {
                         e.stop_propagation();
                         remove.mutate(RemoveAccountKeys { id });
@@ -637,7 +637,7 @@ impl Component for AccountRow {
 fn kind_label(kind: AccountKind) -> &'static str {
     match kind {
         AccountKind::Microsoft => "Microsoft",
-        AccountKind::Offline => t("oneclient.settings.accounts.kind.offline"),
+        AccountKind::Offline => t("solace.settings.accounts.kind.offline"),
     }
 }
 
@@ -647,7 +647,7 @@ fn default_badge() -> impl IntoElement {
             .size(12.)
             .color(colors::brand())
             .into_element(),
-        t("oneclient.common.default").to_string(),
+        t("solace.common.default").to_string(),
         colors::brand(),
         colors::brand(),
     )
@@ -659,7 +659,7 @@ fn expired_badge() -> impl IntoElement {
             .size(12.)
             .color(colors::danger())
             .into_element(),
-        t("oneclient.settings.accounts.badge.expired").to_string(),
+        t("solace.settings.accounts.badge.expired").to_string(),
         colors::danger(),
         colors::danger(),
     )
@@ -671,7 +671,7 @@ fn signed_out_badge() -> impl IntoElement {
             .size(12.)
             .color(colors::fg_secondary())
             .into_element(),
-        t("oneclient.settings.accounts.badge.signed_out").to_string(),
+        t("solace.settings.accounts.badge.signed_out").to_string(),
         colors::component_border(),
         colors::fg_secondary(),
     )
@@ -713,7 +713,7 @@ fn empty_state() -> Element {
         )
         .child(
             label()
-                .text(t("oneclient.settings.accounts.empty"))
+                .text(t("solace.settings.accounts.empty"))
                 .font_size(text_size(14.))
                 .color(colors::fg_secondary()),
         )
@@ -724,8 +724,8 @@ inventory::submit! {
     SearchItem {
         id: "nav.accounts",
         icon: IconType::Users01,
-        title: "oneclient.layout.settings.tab.accounts",
-        description: "oneclient.layout.search.nav.accounts.description",
+        title: "solace.layout.settings.tab.accounts",
+        description: "solace.layout.search.nav.accounts.description",
         keywords: &["account", "login", "microsoft", "msa"],
         route: Route::SettingsAccounts {},
     }

@@ -80,11 +80,11 @@ impl Component for SettingsAppearance {
                     .spacing(20.)
                     .padding(Gaps::new(0., 0., 12., 0.))
                     .child(section(
-                        t("oneclient.settings.appearance.mode"),
+                        t("solace.settings.appearance.mode"),
                         theme_mode_picker(&settings.theme, &dispatch),
                     ))
                     .child(section_with_action(
-                        t("oneclient.settings.appearance.style"),
+                        t("solace.settings.appearance.style"),
                         Some(theme_actions(&dispatch)),
                         style_picker(&settings.theme, dense, true),
                     )),
@@ -127,14 +127,14 @@ fn create_theme(dispatch: &Actions) {
     // The window task below has no component context to find the router in
     let router = RouterContext::get();
     spawn_in_window(async move {
-        match copy_family("dark", t("oneclient.settings.appearance.theme.new_name")).await {
+        match copy_family("dark", t("solace.settings.appearance.theme.new_name")).await {
             Ok(id) => {
                 select_family(&dispatch, &id);
                 let _ = router.push(Route::SettingsThemeEditor { id });
             }
             Err(err) => notify_failure(
                 &dispatch,
-                t("oneclient.settings.appearance.theme.create_failed"),
+                t("solace.settings.appearance.theme.create_failed"),
                 err,
             ),
         }
@@ -144,7 +144,7 @@ fn create_theme(dispatch: &Actions) {
 /// New theme and Import, side by side at the right of the Style header
 fn theme_actions(dispatch: &Actions) -> Element {
     let create = dispatch.clone();
-    let text = t("oneclient.settings.appearance.theme.new");
+    let text = t("solace.settings.appearance.theme.new");
     rect()
         .horizontal()
         .spacing(8.)
@@ -163,7 +163,7 @@ fn theme_actions(dispatch: &Actions) -> Element {
 
 fn import_button(dispatch: &Actions) -> Element {
     let dispatch = dispatch.clone();
-    let text = t("oneclient.settings.appearance.theme.import");
+    let text = t("solace.settings.appearance.theme.import");
     Button::new()
         .secondary()
         .small()
@@ -172,7 +172,7 @@ fn import_button(dispatch: &Actions) -> Element {
             let dispatch = dispatch.clone();
             spawn_in_window(async move {
                 let Some(file) = rfd::AsyncFileDialog::new()
-                    .set_title(t("oneclient.settings.appearance.theme.import_title"))
+                    .set_title(t("solace.settings.appearance.theme.import_title"))
                     .add_filter("JSON", &["json"])
                     .pick_file()
                     .await
@@ -183,7 +183,7 @@ fn import_button(dispatch: &Actions) -> Element {
                     Ok(id) => select_family(&dispatch, &id),
                     Err(err) => notify_failure(
                         &dispatch,
-                        t("oneclient.settings.appearance.theme.import_failed"),
+                        t("solace.settings.appearance.theme.import_failed"),
                         err,
                     ),
                 }
@@ -209,7 +209,7 @@ impl Component for ThemeFileMenu {
         let mut anchor = use_state(|| (0., 0.));
         let mut menu_at = self.menu_at;
         let dispatch = use_dispatch();
-        let alt = tf("oneclient.settings.appearance.theme.actions", &[&self.name]);
+        let alt = tf("solace.settings.appearance.theme.actions", &[&self.name]);
 
         rect()
             .position(Position::new_absolute().top(8.).right(8.))
@@ -234,7 +234,7 @@ impl Component for ThemeFileMenu {
                     let id = self.id.clone();
                     menu = menu.action(
                         IconType::Pencil01,
-                        t("oneclient.settings.appearance.theme.edit"),
+                        t("solace.settings.appearance.theme.edit"),
                         move |()| open_editor(id.clone()),
                     );
                 }
@@ -251,7 +251,7 @@ fn theme_delete_action(menu: ContextMenu, id: &str, dispatch: &Actions) -> Conte
     let id = id.to_owned();
     let dispatch = dispatch.clone();
     menu.separator()
-        .danger_action(IconType::Trash01, t("oneclient.common.delete"), move |()| {
+        .danger_action(IconType::Trash01, t("solace.common.delete"), move |()| {
             let id = id.clone();
             let dispatch = dispatch.clone();
             spawn_in_window(async move {
@@ -266,7 +266,7 @@ fn theme_delete_action(menu: ContextMenu, id: &str, dispatch: &Actions) -> Conte
                     }),
                     Err(err) => notify_failure(
                         &dispatch,
-                        t("oneclient.settings.appearance.theme.delete_failed"),
+                        t("solace.settings.appearance.theme.delete_failed"),
                         err,
                     ),
                 }
@@ -303,7 +303,7 @@ fn theme_file_actions(menu: ContextMenu, id: &str, dispatch: &Actions) -> Contex
                 if let Err(err) = duplicate_theme(&id).await {
                     notify_failure(
                         &dispatch,
-                        t("oneclient.settings.appearance.theme.duplicate_failed"),
+                        t("solace.settings.appearance.theme.duplicate_failed"),
                         err,
                     );
                 }
@@ -318,7 +318,7 @@ fn theme_file_actions(menu: ContextMenu, id: &str, dispatch: &Actions) -> Contex
             let dispatch = dispatch.clone();
             spawn_in_window(async move {
                 let Some(file) = rfd::AsyncFileDialog::new()
-                    .set_title(t("oneclient.settings.appearance.theme.export_title"))
+                    .set_title(t("solace.settings.appearance.theme.export_title"))
                     .set_file_name(format!("{id}.json"))
                     .add_filter("JSON", &["json"])
                     .save_file()
@@ -328,13 +328,13 @@ fn theme_file_actions(menu: ContextMenu, id: &str, dispatch: &Actions) -> Contex
                 };
                 match export_theme(&id, file.path()).await {
                     Ok(()) => dispatch
-                        .notify(t("oneclient.settings.appearance.theme.exported"))
+                        .notify(t("solace.settings.appearance.theme.exported"))
                         .info()
                         .toast_only()
                         .send(),
                     Err(err) => notify_failure(
                         &dispatch,
-                        t("oneclient.settings.appearance.theme.export_failed"),
+                        t("solace.settings.appearance.theme.export_failed"),
                         err,
                     ),
                 }
@@ -344,12 +344,12 @@ fn theme_file_actions(menu: ContextMenu, id: &str, dispatch: &Actions) -> Contex
 
     menu.action(
         IconType::Copy01,
-        t("oneclient.settings.appearance.theme.duplicate"),
+        t("solace.settings.appearance.theme.duplicate"),
         duplicate,
     )
     .action(
         IconType::Download01,
-        t("oneclient.settings.appearance.theme.export"),
+        t("solace.settings.appearance.theme.export"),
         export,
     )
 }
@@ -373,8 +373,8 @@ fn accent_color_row(accent: State<Option<String>>, default: Option<String>) -> i
 
     settings_row(
         IconType::PaintPour,
-        t("oneclient.settings.appearance.accent_color.title"),
-        t("oneclient.settings.appearance.accent_color.description"),
+        t("solace.settings.appearance.accent_color.title"),
+        t("solace.settings.appearance.accent_color.description"),
         resettable(
             ColorPicker::new(shown, move |picked: Color| {
                 let mut accent = accent;
@@ -390,8 +390,8 @@ fn accent_color_row(accent: State<Option<String>>, default: Option<String>) -> i
 fn dynamic_background_row(enabled: State<bool>, default: bool) -> impl IntoElement {
     settings_row(
         IconType::Eye,
-        t("oneclient.settings.appearance.parallax_background.title"),
-        t("oneclient.settings.appearance.parallax_background.description"),
+        t("solace.settings.appearance.parallax_background.title"),
+        t("solace.settings.appearance.parallax_background.description"),
         resettable(toggle(enabled), enabled, default),
     )
 }
@@ -399,8 +399,8 @@ fn dynamic_background_row(enabled: State<bool>, default: bool) -> impl IntoEleme
 fn animations_row(animations_on: State<bool>, default: bool) -> impl IntoElement {
     settings_row(
         IconType::Play,
-        t("oneclient.settings.appearance.animations.title"),
-        t("oneclient.settings.appearance.animations.description"),
+        t("solace.settings.appearance.animations.title"),
+        t("solace.settings.appearance.animations.description"),
         resettable(toggle(animations_on), animations_on, default),
     )
 }
@@ -408,8 +408,8 @@ fn animations_row(animations_on: State<bool>, default: bool) -> impl IntoElement
 fn language_row() -> impl IntoElement {
     settings_row(
         IconType::Globe01,
-        t("oneclient.layout.settings.tab.language"),
-        t("oneclient.settings.appearance.language_hint"),
+        t("solace.layout.settings.tab.language"),
+        t("solace.settings.appearance.language_hint"),
         link_button().on_press(move |_| {
             let _ = RouterContext::get().replace(Route::SettingsLanguage {});
         }),
@@ -420,8 +420,8 @@ inventory::submit! {
     SearchItem {
         id: "appearance.accent_color",
         icon: IconType::PaintPour,
-        title: "oneclient.settings.appearance.accent_color.title",
-        description: "oneclient.layout.search.appearance.accent_color.description",
+        title: "solace.settings.appearance.accent_color.title",
+        description: "solace.layout.search.appearance.accent_color.description",
         keywords: &["theme", "accent", "color", "brand"],
         route: Route::SettingsAppearance {},
     }
@@ -431,8 +431,8 @@ inventory::submit! {
     SearchItem {
         id: "appearance.parallax_background",
         icon: IconType::Eye,
-        title: "oneclient.settings.appearance.parallax_background.title",
-        description: "oneclient.layout.search.appearance.parallax_background.description",
+        title: "solace.settings.appearance.parallax_background.title",
+        description: "solace.layout.search.appearance.parallax_background.description",
         keywords: &["background", "parallax", "motion"],
         route: Route::SettingsAppearance {},
     }
@@ -442,8 +442,8 @@ inventory::submit! {
     SearchItem {
         id: "appearance.animations",
         icon: IconType::Play,
-        title: "oneclient.settings.appearance.animations.title",
-        description: "oneclient.layout.search.appearance.animations.description",
+        title: "solace.settings.appearance.animations.title",
+        description: "solace.layout.search.appearance.animations.description",
         keywords: &["reduce motion", "animations", "effects"],
         route: Route::SettingsAppearance {},
     }
@@ -453,8 +453,8 @@ inventory::submit! {
     SearchItem {
         id: "appearance.theme",
         icon: IconType::Colors,
-        title: "oneclient.onboarding.summary.accessibility.theme",
-        description: "oneclient.layout.search.appearance.theme.description",
+        title: "solace.onboarding.summary.accessibility.theme",
+        description: "solace.layout.search.appearance.theme.description",
         keywords: &["theme", "dark", "light", "mode", "colors", "custom", "import"],
         route: Route::SettingsAppearance {},
     }

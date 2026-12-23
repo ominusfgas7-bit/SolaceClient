@@ -58,9 +58,9 @@ fn wizard_rail(wizard: Wizard, picks: &Picks) -> Element {
     // The import creates one instance per pick, named after each source, so
     // the suggested name of a version nobody chose means nothing here
     let title = if picks.choice == TypeChoice::Import {
-        t("oneclient.clusters.instance.create.title.import").to_string()
+        t("solace.clusters.instance.create.title.import").to_string()
     } else if picks.name.trim().is_empty() {
-        t("oneclient.clusters.instance.create.title.new").to_string()
+        t("solace.clusters.instance.create.title.new").to_string()
     } else {
         picks.name.clone()
     };
@@ -76,17 +76,17 @@ fn wizard_rail(wizard: Wizard, picks: &Picks) -> Element {
                 None => picks.loader_label(),
             },
             TypeChoice::Modpack => {
-                t("oneclient.clusters.instance.create.subtitle.modpack").to_string()
+                t("solace.clusters.instance.create.subtitle.modpack").to_string()
             }
             TypeChoice::Import => match picks.import_source {
                 ImportSource::File => {
-                    t("oneclient.clusters.instance.create.subtitle.file").to_string()
+                    t("solace.clusters.instance.create.subtitle.file").to_string()
                 }
                 ImportSource::Code => {
-                    t("oneclient.clusters.instance.create.subtitle.code").to_string()
+                    t("solace.clusters.instance.create.subtitle.code").to_string()
                 }
                 ImportSource::Launcher => {
-                    t("oneclient.clusters.instance.create.subtitle.launcher").to_string()
+                    t("solace.clusters.instance.create.subtitle.launcher").to_string()
                 }
             },
         }
@@ -319,45 +319,45 @@ impl Component for CreateInstanceModal {
                 Step::Folder | Step::Version | Step::Import
             ),
             note: if off_invite {
-                t("oneclient.clusters.instance.create.invite_mismatch").to_string()
+                t("solace.clusters.instance.create.invite_mismatch").to_string()
             } else {
                 footer_note(&picks)
             },
             secondary_label: if first {
-                t("oneclient.common.cancel")
+                t("solace.common.cancel")
             } else {
-                t("oneclient.common.back")
+                t("solace.common.back")
             }
             .to_string(),
             primary_label: match (modpack_step, origin) {
-                _ if finishing && !check_failed => t("oneclient.clusters.instance.create.checking_mods").to_string(),
+                _ if finishing && !check_failed => t("solace.clusters.instance.create.checking_mods").to_string(),
                 _ if finishes && check_failed && modpack_flow => {
-                    t("oneclient.clusters.instance.create.install_unchecked").to_string()
+                    t("solace.clusters.instance.create.install_unchecked").to_string()
                 }
                 _ if finishes && modpack_flow => {
-                    t("oneclient.clusters.instance.create.install_modpack").to_string()
+                    t("solace.clusters.instance.create.install_modpack").to_string()
                 }
-                _ if pick_pack => t("oneclient.clusters.instance.create.choose_file").to_string(),
+                _ if pick_pack => t("solace.clusters.instance.create.choose_file").to_string(),
                 _ if finishes && check_failed => {
-                    t("oneclient.clusters.instance.create.import_unchecked").to_string()
+                    t("solace.clusters.instance.create.import_unchecked").to_string()
                 }
                 _ if (import_step && !improving) || finishes => match import_count {
-                    0 => t("oneclient.clusters.instance.create.import.none").to_string(),
-                    1 => t("oneclient.clusters.instance.create.import.one").to_string(),
-                    n => tf("oneclient.clusters.instance.create.import.other", &[&n]),
+                    0 => t("solace.clusters.instance.create.import.none").to_string(),
+                    1 => t("solace.clusters.instance.create.import.one").to_string(),
+                    n => tf("solace.clusters.instance.create.import.other", &[&n]),
                 },
                 (false, _) if friend => {
-                    t("oneclient.clusters.instance.create.choose_file").to_string()
+                    t("solace.clusters.instance.create.choose_file").to_string()
                 }
                 (false, _) if by_code => {
-                    t("oneclient.clusters.instance.create.open_share").to_string()
+                    t("solace.clusters.instance.create.open_share").to_string()
                 }
                 (true, ModpackOrigin::Browse) => {
-                    t("oneclient.clusters.instance.create.browse_modpacks").to_string()
+                    t("solace.clusters.instance.create.browse_modpacks").to_string()
                 }
-                (true, ModpackOrigin::File) => t("oneclient.common.next").to_string(),
-                (false, _) if last => t("oneclient.clusters.instance.create.create").to_string(),
-                (false, _) => t("oneclient.common.next").to_string(),
+                (true, ModpackOrigin::File) => t("solace.common.next").to_string(),
+                (false, _) if last => t("solace.clusters.instance.create.create").to_string(),
+                (false, _) => t("solace.common.next").to_string(),
             },
             primary_enabled: is_ready(&picks) && !(last && off_invite),
             primary_busy: finishing && !check_failed,
@@ -454,9 +454,9 @@ impl Finish {
 fn pick_shared_file(dispatch: crate::Actions, on_close: EventHandler<()>) {
     spawn(async move {
         let Some(handle) = rfd::AsyncFileDialog::new()
-            .set_title(t("oneclient.clusters.instance.create.dialog.import.title"))
+            .set_title(t("solace.clusters.instance.create.dialog.import.title"))
             .add_filter(
-                t("oneclient.clusters.instance.create.dialog.import.filter"),
+                t("solace.clusters.instance.create.dialog.import.filter"),
                 &IMPORT_EXTENSIONS,
             )
             .pick_file()
@@ -480,9 +480,9 @@ fn browse_cluster() -> i64 {
 
 fn modpack_dialog() -> rfd::AsyncFileDialog {
     rfd::AsyncFileDialog::new()
-        .set_title(t("oneclient.clusters.instance.create.dialog.modpack.title"))
+        .set_title(t("solace.clusters.instance.create.dialog.modpack.title"))
         .add_filter(
-            t("oneclient.clusters.instance.create.dialog.modpack.filter"),
+            t("solace.clusters.instance.create.dialog.modpack.filter"),
             &MODPACK_EXTENSIONS,
         )
 }

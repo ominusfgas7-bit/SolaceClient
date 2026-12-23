@@ -139,8 +139,8 @@ pub(crate) enum InstallSource {
 impl InstallSource {
     fn label(self) -> &'static str {
         match self {
-            Self::Manual => t("oneclient.browser.common.source.installed"),
-            Self::Bundled => t("oneclient.browser.common.source.bundled"),
+            Self::Manual => t("solace.browser.common.source.installed"),
+            Self::Bundled => t("solace.browser.common.source.bundled"),
         }
     }
 
@@ -357,9 +357,9 @@ impl Component for EnableButton {
                 .width(Size::fill())
                 .child(Icon::new(IconType::CheckCircle).size(14.))
                 .text(if running {
-                    t("oneclient.browser.common.enabling_ellipsis")
+                    t("solace.browser.common.enabling_ellipsis")
                 } else {
-                    t("oneclient.browser.common.enable")
+                    t("solace.browser.common.enable")
                 })
                 .into_element(),
             EnableVariant::Card { height } => rect()
@@ -382,9 +382,9 @@ impl Component for EnableButton {
                         .child(
                             label()
                                 .text(if running {
-                                    t("oneclient.browser.common.enabling")
+                                    t("solace.browser.common.enabling")
                                 } else {
-                                    t("oneclient.browser.common.enable")
+                                    t("solace.browser.common.enable")
                                 })
                                 .font_size(text_size(11.))
                                 .font_weight(FontWeight::SEMI_BOLD)
@@ -396,7 +396,7 @@ impl Component for EnableButton {
             EnableVariant::VersionRow => button
                 .secondary()
                 .small()
-                .text(t("oneclient.browser.common.enable"))
+                .text(t("solace.browser.common.enable"))
                 .into_element(),
         }
     }
@@ -409,10 +409,10 @@ pub(crate) fn installed_badge(installed: InstallSource, font_size: f32) -> impl 
 /// Which of several installed versions the game actually loads
 pub(crate) fn activity_badge(active: bool) -> impl IntoElement {
     let (text, color) = if active {
-        (t("oneclient.browser.common.active"), colors::brand())
+        (t("solace.browser.common.active"), colors::brand())
     } else {
         (
-            t("oneclient.browser.common.inactive"),
+            t("solace.browser.common.inactive"),
             colors::fg_secondary(),
         )
     };

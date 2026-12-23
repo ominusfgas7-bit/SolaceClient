@@ -186,22 +186,22 @@ fn content(
         .cloned()
         .partition(|(cluster_id, (_, package_id))| selected(*cluster_id, package_id));
 
-    let skip_note = t("oneclient.components.optional_mods_popup.skip_note");
+    let skip_note = t("solace.components.optional_mods_popup.skip_note");
     let subtitle = match groups {
         [only] if total == 1 => tf(
-            "oneclient.components.optional_mods_popup.single.one",
+            "solace.components.optional_mods_popup.single.one",
             &[&only.cluster_name, &skip_note],
         ),
         [only] => tf(
-            "oneclient.components.optional_mods_popup.single.other",
+            "solace.components.optional_mods_popup.single.other",
             &[&only.cluster_name, &total, &skip_note],
         ),
         _ if total == 1 => tf(
-            "oneclient.components.optional_mods_popup.multi.one",
+            "solace.components.optional_mods_popup.multi.one",
             &[&groups.len(), &skip_note],
         ),
         _ => tf(
-            "oneclient.components.optional_mods_popup.multi.other",
+            "solace.components.optional_mods_popup.multi.other",
             &[&total, &groups.len(), &skip_note],
         ),
     };
@@ -209,10 +209,10 @@ fn content(
     let cancel = dispatch.clone();
 
     let primary_text = if enable.is_empty() {
-        t("oneclient.components.optional_mods_popup.launch").to_string()
+        t("solace.components.optional_mods_popup.launch").to_string()
     } else {
         tf(
-            "oneclient.components.optional_mods_popup.install_and_launch",
+            "solace.components.optional_mods_popup.install_and_launch",
             &[&enable.len()],
         )
     };
@@ -230,7 +230,7 @@ fn content(
                 .spacing(3.)
                 .child(
                     label()
-                        .text(t("oneclient.components.optional_mods_popup.title"))
+                        .text(t("solace.components.optional_mods_popup.title"))
                         .font_size(text_size(17.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_primary()),
@@ -258,7 +258,7 @@ fn content(
                             picked.set(Picked::new());
                             cancel.close_optional_mods(OptionalModsOutcome::Cancel);
                         })
-                        .text(t("oneclient.common.cancel")),
+                        .text(t("solace.common.cancel")),
                 )
                 .child({
                     let apply = dispatch.clone();

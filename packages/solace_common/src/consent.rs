@@ -89,7 +89,7 @@ mod tests {
     #[test]
     fn lets_the_exempt_hosts_through() {
         for url in [
-            "https://solace.auracloud.dpdns.org/oneclient/tos.json",
+            "https://solace.auracloud.dpdns.org/solace/tos.json",
             "https://solace.auracloud.dpdns.org/status/index.json",
             "https://data-v2.polyfrost.org/oneclient/bundles/stable/metadata.json",
             "https://data-v2.polyfrost.org/oneclient/versions/art/Tricky_Trials.jpg",

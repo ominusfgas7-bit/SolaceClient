@@ -61,7 +61,7 @@ impl Component for JavaPromptOverlay {
             spawn(async move {
                 if let Some(handle) = rfd::AsyncFileDialog::new()
                     .set_title(tf(
-                        "oneclient.components.java_prompt.picker_title",
+                        "solace.components.java_prompt.picker_title",
                         &[&major],
                     ))
                     .pick_folder()
@@ -126,7 +126,7 @@ impl Component for JavaPromptOverlay {
                                         Button::new()
                                             .secondary()
                                             .on_press(move |_| cancel.dismiss_prompt())
-                                            .text(t("oneclient.common.cancel")),
+                                            .text(t("solace.common.cancel")),
                                     )
                                     .child(
                                         Button::new()
@@ -134,7 +134,7 @@ impl Component for JavaPromptOverlay {
                                             .on_press(pick_folder)
                                             .child(Icon::new(IconType::Folder).size(14.))
                                             .text(t(
-                                                "oneclient.components.java_prompt.choose_folder",
+                                                "solace.components.java_prompt.choose_folder",
                                             )),
                                     )
                                     .child(
@@ -142,7 +142,7 @@ impl Component for JavaPromptOverlay {
                                             .primary()
                                             .on_press(move |_| show_manager.set(true))
                                             .child(Icon::new(IconType::DownloadCloud02).size(14.))
-                                            .text(t("oneclient.common.download")),
+                                            .text(t("solace.common.download")),
                                     ),
                             ),
                     ),

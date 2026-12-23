@@ -95,7 +95,7 @@ impl Component for PoppedNotice {
             .border(inset_border(colors::component_border()))
             .child(
                 label()
-                    .text(t("oneclient.chat.overlay.popped_out"))
+                    .text(t("solace.chat.overlay.popped_out"))
                     .font_size(text_size(12.))
                     .color(colors::fg_primary()),
             )
@@ -111,7 +111,7 @@ impl Component for PoppedNotice {
                     .on_press(move |_| dispatch.dock_social())
                     .child(
                         label()
-                            .text(t("oneclient.chat.overlay.dock_back"))
+                            .text(t("solace.chat.overlay.dock_back"))
                             .font_size(text_size(12.))
                             .font_weight(FontWeight::MEDIUM)
                             .color(colors::fg_primary()),

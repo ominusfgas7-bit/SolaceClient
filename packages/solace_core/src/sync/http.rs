@@ -117,7 +117,7 @@ fn committed(
 #[async_trait]
 impl SyncStore for HttpSyncStore {
     fn name(&self) -> &'static str {
-        "polyfrost"
+        "solace"
     }
 
     async fn list(&self, account: &SyncAccount) -> Result<Vec<SyncRecord>, SyncError> {

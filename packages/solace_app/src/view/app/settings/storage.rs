@@ -37,7 +37,7 @@ impl Component for SettingsStorage {
             .on_press(move |_| {
                 report_query.invalidate();
             })
-            .child(label().text(t("oneclient.common.refresh")));
+            .child(label().text(t("solace.common.refresh")));
 
         let mut page = settings_page().child(hero(&report, refresh.into_element()));
 
@@ -46,12 +46,12 @@ impl Component for SettingsStorage {
         }
 
         page.child(section_header(t(
-            "oneclient.settings.storage.section.free_up_space",
+            "solace.settings.storage.section.free_up_space",
         )))
         .child(
             ReclaimRow {
                 icon: IconType::FileX02,
-                title: t("oneclient.settings.storage.unused_cache.title"),
+                title: t("solace.settings.storage.unused_cache.title"),
                 description: unused_cache_description(&report.unreferenced_cache),
                 action: StorageAction::CleanUnreferencedCache,
                 empty: report.unreferenced_cache.is_empty(),
@@ -61,7 +61,7 @@ impl Component for SettingsStorage {
         .child(
             ReclaimRow {
                 icon: IconType::Trash01,
-                title: t("oneclient.settings.storage.legacy.title"),
+                title: t("solace.settings.storage.legacy.title"),
                 description: legacy_content_description(
                     &report.legacy_cluster_content,
                     &report.unused_natives,
@@ -72,20 +72,20 @@ impl Component for SettingsStorage {
             .into_element(),
         )
         .child(section_header(t(
-            "oneclient.settings.storage.section.usage",
+            "solace.settings.storage.section.usage",
         )))
         .child(usage_list(
             &report.categories,
             colors::brand(),
-            t("oneclient.settings.storage.usage_empty"),
+            t("solace.settings.storage.usage_empty"),
         ))
         .child(section_header(t(
-            "oneclient.settings.storage.section.clusters",
+            "solace.settings.storage.section.clusters",
         )))
         .child(usage_list(
             &report.clusters,
             colors::fg_secondary(),
-            t("oneclient.settings.storage.clusters_empty"),
+            t("solace.settings.storage.clusters_empty"),
         ))
         .child(footnote())
         .into_element()
@@ -99,11 +99,11 @@ fn hero(report: &StorageReport, refresh: Element) -> impl IntoElement {
 
     let subtitle = if reclaimable > 0 {
         tf(
-            "oneclient.settings.storage.reclaimable",
+            "solace.settings.storage.reclaimable",
             &[&format_bytes(reclaimable)],
         )
     } else {
-        t("oneclient.settings.storage.nothing_to_free").to_string()
+        t("solace.settings.storage.nothing_to_free").to_string()
     };
 
     rect()
@@ -154,7 +154,7 @@ fn scan_card(scan: Option<&StorageScanProgress>) -> impl IntoElement {
             rect().width(Size::flex(1.0)).child(
                 label()
                     .text(scan.map_or_else(
-                        || t("oneclient.settings.storage.measuring").to_string(),
+                        || t("solace.settings.storage.measuring").to_string(),
                         |scan| format!("{}…", scan.label),
                     ))
                     .font_size(text_size(14.))
@@ -206,9 +206,9 @@ impl Component for ReclaimRow {
                 action.mutate(kind);
             })
             .child(label().text(if running {
-                t("oneclient.settings.storage.cleaning")
+                t("solace.settings.storage.cleaning")
             } else {
-                t("oneclient.settings.storage.clean_up")
+                t("solace.settings.storage.clean_up")
             }));
 
         rect()
@@ -322,17 +322,17 @@ fn largest(entries: &[StorageEntry]) -> Option<u64> {
 
 fn unused_cache_description(entry: &ReclaimableEntry) -> String {
     if entry.is_empty() {
-        return t("oneclient.settings.storage.unused_cache.empty").to_string();
+        return t("solace.settings.storage.unused_cache.empty").to_string();
     }
 
     if entry.files == 1 {
         tf(
-            "oneclient.settings.storage.unused_cache.description.one",
+            "solace.settings.storage.unused_cache.description.one",
             &[&format_bytes(entry.bytes), &entry.files],
         )
     } else {
         tf(
-            "oneclient.settings.storage.unused_cache.description.other",
+            "solace.settings.storage.unused_cache.description.other",
             &[&format_bytes(entry.bytes), &entry.files],
         )
     }
@@ -340,7 +340,7 @@ fn unused_cache_description(entry: &ReclaimableEntry) -> String {
 
 fn legacy_content_description(content: &ReclaimableEntry, natives: &ReclaimableEntry) -> String {
     if content.is_empty() && natives.is_empty() {
-        return t("oneclient.settings.storage.legacy.empty").to_string();
+        return t("solace.settings.storage.legacy.empty").to_string();
     }
 
     let mut parts = Vec::new();
@@ -348,12 +348,12 @@ fn legacy_content_description(content: &ReclaimableEntry, natives: &ReclaimableE
     if !content.is_empty() {
         parts.push(if content.files == 1 {
             tf(
-                "oneclient.settings.storage.legacy.content.one",
+                "solace.settings.storage.legacy.content.one",
                 &[&format_bytes(content.bytes), &content.files],
             )
         } else {
             tf(
-                "oneclient.settings.storage.legacy.content.other",
+                "solace.settings.storage.legacy.content.other",
                 &[&format_bytes(content.bytes), &content.files],
             )
         });
@@ -362,12 +362,12 @@ fn legacy_content_description(content: &ReclaimableEntry, natives: &ReclaimableE
     if !natives.is_empty() {
         parts.push(if natives.files == 1 {
             tf(
-                "oneclient.settings.storage.legacy.natives.one",
+                "solace.settings.storage.legacy.natives.one",
                 &[&format_bytes(natives.bytes), &natives.files],
             )
         } else {
             tf(
-                "oneclient.settings.storage.legacy.natives.other",
+                "solace.settings.storage.legacy.natives.other",
                 &[&format_bytes(natives.bytes), &natives.files],
             )
         });
@@ -376,15 +376,15 @@ fn legacy_content_description(content: &ReclaimableEntry, natives: &ReclaimableE
     // Natives are not inert deleting them costs a re-download on the next launch
     // so promising the space is free would be a lie
     let tail = if natives.is_empty() {
-        t("oneclient.settings.storage.legacy.tail_content")
+        t("solace.settings.storage.legacy.tail_content")
     } else {
-        t("oneclient.settings.storage.legacy.tail_natives")
+        t("solace.settings.storage.legacy.tail_natives")
     };
 
     tf(
-        "oneclient.settings.storage.legacy.summary",
+        "solace.settings.storage.legacy.summary",
         &[
-            &parts.join(t("oneclient.settings.storage.legacy.joiner")),
+            &parts.join(t("solace.settings.storage.legacy.joiner")),
             &tail,
         ],
     )
@@ -410,7 +410,7 @@ fn footnote() -> impl IntoElement {
         .padding(Gaps::new(16., 4., 8., 4.))
         .child(
             label()
-                .text(t("oneclient.settings.storage.footnote"))
+                .text(t("solace.settings.storage.footnote"))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary()),
         )
@@ -421,8 +421,8 @@ inventory::submit! {
     SearchItem {
         id: "storage.usage",
         icon: IconType::Database01,
-        title: "oneclient.layout.search.storage.usage.title",
-        description: "oneclient.layout.search.storage.usage.description",
+        title: "solace.layout.search.storage.usage.title",
+        description: "solace.layout.search.storage.usage.description",
         keywords: &["storage", "disk", "space", "size", "usage", "cache"],
         route: Route::SettingsStorage {},
     }
@@ -432,8 +432,8 @@ inventory::submit! {
     SearchItem {
         id: "storage.cleanup",
         icon: IconType::Trash01,
-        title: "oneclient.layout.search.storage.cleanup.title",
-        description: "oneclient.layout.search.storage.cleanup.description",
+        title: "solace.layout.search.storage.cleanup.title",
+        description: "solace.layout.search.storage.cleanup.description",
         keywords: &[
             "storage", "clean", "cleanup", "free", "space", "cache", "unused", "orphan",
             "leftover",

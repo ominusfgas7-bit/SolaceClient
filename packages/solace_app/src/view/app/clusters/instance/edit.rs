@@ -47,7 +47,7 @@ fn kind_label(kind: ClusterKind) -> &'static str {
     match kind {
         ClusterKind::SolaceClient => "SolaceClient",
         ClusterKind::Vanilla => "Vanilla",
-        ClusterKind::Modded => t("oneclient.clusters.instance.edit.kind.modded"),
+        ClusterKind::Modded => t("solace.clusters.instance.edit.kind.modded"),
     }
 }
 
@@ -110,20 +110,20 @@ impl Component for EditInstanceModal {
                 subtitle,
                 card: facts_card(vec![
                     (
-                        t("oneclient.clusters.instance.edit.facts.type"),
+                        t("solace.clusters.instance.edit.facts.type"),
                         kind_label(self.facts.kind).to_string(),
                     ),
                     (
-                        t("oneclient.clusters.instance.edit.facts.version"),
+                        t("solace.clusters.instance.edit.facts.version"),
                         self.facts.mc_version.clone(),
                     ),
-                    (t("oneclient.clusters.instance.edit.facts.loader"), loader),
+                    (t("solace.clusters.instance.edit.facts.loader"), loader),
                 ]),
                 tags,
             }),
-            eyebrow: Some(t("oneclient.clusters.instance.edit.eyebrow").to_string()),
-            title: t("oneclient.clusters.instance.edit.title").to_string(),
-            subtitle: t("oneclient.clusters.instance.edit.subtitle").to_string(),
+            eyebrow: Some(t("solace.clusters.instance.edit.eyebrow").to_string()),
+            title: t("solace.clusters.instance.edit.title").to_string(),
+            subtitle: t("solace.clusters.instance.edit.subtitle").to_string(),
             body: details_body(
                 state,
                 self.facts.name.clone(),
@@ -133,9 +133,9 @@ impl Component for EditInstanceModal {
                 name_limit(self.facts.modpack),
             ),
             scrolls_itself: false,
-            note: t("oneclient.clusters.instance.edit.note").to_string(),
-            secondary_label: t("oneclient.common.cancel").to_string(),
-            primary_label: t("oneclient.clusters.instance.edit.save").to_string(),
+            note: t("solace.clusters.instance.edit.note").to_string(),
+            secondary_label: t("solace.common.cancel").to_string(),
+            primary_label: t("solace.clusters.instance.edit.save").to_string(),
             primary_enabled: ready,
             primary_busy: false,
             on_close: (move |()| close_x.call(())).into(),

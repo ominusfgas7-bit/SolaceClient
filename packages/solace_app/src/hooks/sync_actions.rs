@@ -48,7 +48,7 @@ impl Actions {
                 Ok(dirs) => dirs,
                 Err(err) => {
                     actions
-                        .notify(t("oneclient.sync_actions.failed"))
+                        .notify(t("solace.sync_actions.failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -59,7 +59,7 @@ impl Actions {
                 Ok(sync) => sync,
                 Err(block) => {
                     actions
-                        .notify(t("oneclient.sync_actions.failed"))
+                        .notify(t("solace.sync_actions.failed"))
                         .body(block.to_string())
                         .error()
                         .send();
@@ -68,16 +68,16 @@ impl Actions {
             };
             if solace_core::clusters::is_resetting(cluster_id) {
                 actions
-                    .notify(t("oneclient.sync_actions.failed"))
-                    .body(t("oneclient.sync_actions.resetting"))
+                    .notify(t("solace.sync_actions.failed"))
+                    .body(t("solace.sync_actions.resetting"))
                     .error()
                     .send();
                 return;
             }
             if modpack_job_running(cluster_id) || modpack_job_in_shared_dir(cluster_id).await {
                 actions
-                    .notify(t("oneclient.sync_actions.failed"))
-                    .body(t("oneclient.sync_actions.modpack_busy"))
+                    .notify(t("solace.sync_actions.failed"))
+                    .body(t("solace.sync_actions.modpack_busy"))
                     .error()
                     .send();
                 return;
@@ -109,12 +109,12 @@ impl Actions {
             match result {
                 Ok(report) => events.finish_progress(
                     progress_id,
-                    t("oneclient.sync_actions.synced"),
+                    t("solace.sync_actions.synced"),
                     report_summary(&report, include_worlds),
                 ),
                 Err(err) => events.fail_progress(
                     progress_id,
-                    t("oneclient.sync_actions.failed"),
+                    t("solace.sync_actions.failed"),
                     err.to_string(),
                 ),
             }
@@ -125,7 +125,7 @@ impl Actions {
 pub(crate) async fn sync_launch_block(cluster_id: ClusterId) -> Option<&'static str> {
     let state = launcher::state().ok()?;
     if state.games.is_syncing(cluster_id) {
-        return Some(t("oneclient.sync_actions.launch_block.this"));
+        return Some(t("solace.sync_actions.launch_block.this"));
     }
     if !state.games.any_syncing() {
         return None;
@@ -136,7 +136,7 @@ pub(crate) async fn sync_launch_block(cluster_id: ClusterId) -> Option<&'static 
         .await
         .and_then(|cluster| cluster.game_dir())
         .is_ok_and(|dir| state.games.is_dir_syncing(&dir));
-    folder_syncing.then(|| t("oneclient.sync_actions.launch_block.other"))
+    folder_syncing.then(|| t("solace.sync_actions.launch_block.other"))
 }
 
 struct ShownSync {
@@ -214,65 +214,65 @@ async fn folder_neighbours(state: &LauncherState, cluster_id: ClusterId) -> Vec<
 fn sync_prompt(newer: &[String], neighbours: &[String]) -> Prompt<bool> {
     let names = listed(neighbours.iter().cloned());
     let body = match neighbours {
-        [] => t("oneclient.sync_actions.prompt.body").to_string(),
+        [] => t("solace.sync_actions.prompt.body").to_string(),
         [_] => tf(
-            "oneclient.sync_actions.prompt.body_neighbours.one",
+            "solace.sync_actions.prompt.body_neighbours.one",
             &[&names],
         ),
         _ => tf(
-            "oneclient.sync_actions.prompt.body_neighbours.other",
+            "solace.sync_actions.prompt.body_neighbours.other",
             &[&names],
         ),
     };
 
     if newer.is_empty() {
-        return Prompt::new(t("oneclient.sync_actions.prompt.title"), body)
+        return Prompt::new(t("solace.sync_actions.prompt.title"), body)
             .option(
                 Choice::primary(
                     "sync_shared.everything",
-                    t("oneclient.sync_actions.prompt.sync"),
+                    t("solace.sync_actions.prompt.sync"),
                 ),
                 true,
             )
-            .dismiss(t("oneclient.common.cancel"));
+            .dismiss(t("solace.common.cancel"));
     }
 
     Prompt::new(
-        t("oneclient.sync_actions.prompt.title"),
+        t("solace.sync_actions.prompt.title"),
         tf(
-            "oneclient.sync_actions.prompt.body_newer",
+            "solace.sync_actions.prompt.body_newer",
             &[&body, &listed(newer.iter().cloned())],
         ),
     )
     .option(
         Choice::new(
             "sync_shared.everything",
-            t("oneclient.sync_actions.prompt.everything"),
+            t("solace.sync_actions.prompt.everything"),
         ),
         true,
     )
     .option(
         Choice::primary(
             "sync_shared.settings",
-            t("oneclient.sync_actions.prompt.settings_only"),
+            t("solace.sync_actions.prompt.settings_only"),
         ),
         false,
     )
-    .dismiss(t("oneclient.common.cancel"))
+    .dismiss(t("solace.common.cancel"))
 }
 
 fn report_summary(report: &SyncReport, include_worlds: bool) -> String {
     if report.total == 0 {
-        return t("oneclient.sync_actions.report.nothing").to_string();
+        return t("solace.sync_actions.report.nothing").to_string();
     }
     if !include_worlds {
-        return t("oneclient.sync_actions.report.settings").to_string();
+        return t("solace.sync_actions.report.settings").to_string();
     }
     if report.skipped.is_empty() {
-        return t("oneclient.sync_actions.report.settings_and_worlds").to_string();
+        return t("solace.sync_actions.report.settings_and_worlds").to_string();
     }
     tf(
-        "oneclient.sync_actions.report.skipped",
+        "solace.sync_actions.report.skipped",
         &[&listed(report.skipped.iter().cloned())],
     )
 }

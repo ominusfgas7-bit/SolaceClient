@@ -117,8 +117,8 @@ impl Component for OnboardingLocation {
             .width(Size::fill())
             .spacing(16.)
             .child(step_heading(
-                t("oneclient.onboarding.location.title"),
-                t("oneclient.onboarding.location.subtitle"),
+                t("solace.onboarding.location.title"),
+                t("solace.onboarding.location.subtitle"),
             ));
 
         content = if answered {
@@ -133,14 +133,14 @@ impl Component for OnboardingLocation {
 
             content
                 .child(choice_row(
-                    t("oneclient.onboarding.location.your_folder"),
+                    t("solace.onboarding.location.your_folder"),
                     &folder,
                     true,
                     |()| {},
                 ))
                 .child(
                     label()
-                        .text(t("oneclient.onboarding.location.answered"))
+                        .text(t("solace.onboarding.location.answered"))
                         .font_size(text_size(13.))
                         .max_lines(2)
                         .color(colors::fg_secondary()),
@@ -152,7 +152,7 @@ impl Component for OnboardingLocation {
                     .width(Size::fill())
                     .spacing(10.)
                     .child(choice_row(
-                        t("oneclient.onboarding.location.this_pc"),
+                        t("solace.onboarding.location.this_pc"),
                         &default_dir,
                         chosen.is_none(),
                         move |()| {
@@ -162,12 +162,12 @@ impl Component for OnboardingLocation {
                         },
                     ))
                     .child(choice_row(
-                        t("oneclient.onboarding.location.another_drive"),
+                        t("solace.onboarding.location.another_drive"),
                         &chosen
                             .as_ref()
                             .map(|path| path.display().to_string())
                             .unwrap_or_else(|| {
-                                t("oneclient.onboarding.location.pick_folder").to_string()
+                                t("solace.onboarding.location.pick_folder").to_string()
                             }),
                         chosen.is_some(),
                         move |()| browse(picked, warning, error, onedrive),
@@ -212,11 +212,11 @@ impl Component for OnboardingLocation {
         }
 
         let next_label = if running {
-            t("oneclient.onboarding.location.setting_up")
+            t("solace.onboarding.location.setting_up")
         } else if answered && !settled {
-            t("oneclient.common.try_again")
+            t("solace.common.try_again")
         } else {
-            t("oneclient.common.next")
+            t("solace.common.next")
         };
 
         onboarding_page(
@@ -241,7 +241,7 @@ fn browse(
 ) {
     spawn(async move {
         let Some(handle) = rfd::AsyncFileDialog::new()
-            .set_title(t("oneclient.onboarding.location.picker_title"))
+            .set_title(t("solace.onboarding.location.picker_title"))
             .pick_folder()
             .await
         else {

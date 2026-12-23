@@ -43,7 +43,7 @@ impl Component for DisableDependentsOverlay {
                 Button::new()
                     .secondary()
                     .on_press(move |_| pending.set(None))
-                    .text(t("oneclient.common.cancel")),
+                    .text(t("solace.common.cancel")),
             );
 
         if !current.required.is_empty() {
@@ -57,7 +57,7 @@ impl Component for DisableDependentsOverlay {
                         pending.set(None);
                     })
                     .text(t(
-                        "oneclient.components.disable_dependents_popup.disable_anyway",
+                        "solace.components.disable_dependents_popup.disable_anyway",
                     )),
             );
         }
@@ -141,7 +141,7 @@ fn apply(pending: PendingDisable, alone: bool, dispatch: Actions) {
                 state
                     .services
                     .events
-                    .notify(t("oneclient.components.disable_dependents_popup.failed"))
+                    .notify(t("solace.components.disable_dependents_popup.failed"))
                     .body(err.to_string())
                     .error()
                     .send();

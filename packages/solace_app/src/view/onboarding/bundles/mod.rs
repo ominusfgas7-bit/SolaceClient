@@ -117,11 +117,11 @@ impl Component for OnboardingBundles {
         let clusters = onboarding_bundles_items(&bundles_query).unwrap_or_default();
         let bundles_loaded = onboarding_bundles_items(&bundles_query).is_some();
         let catalog_msg = match query_error(&bundles_query) {
-            Some(err) => tf("oneclient.onboarding.bundles.load_failed", &[&err]),
+            Some(err) => tf("solace.onboarding.bundles.load_failed", &[&err]),
             None if query_is_loading(&bundles_query) => {
-                t("oneclient.onboarding.bundles.loading").to_string()
+                t("solace.onboarding.bundles.loading").to_string()
             }
-            None => t("oneclient.onboarding.bundles.extras_empty").to_string(),
+            None => t("solace.onboarding.bundles.extras_empty").to_string(),
         };
 
         let selected_set = selected.read().clone();
@@ -163,8 +163,8 @@ impl Component for OnboardingBundles {
                     .padding(Gaps::new(40., 80., 12., 80.))
                     .spacing(16.)
                     .child(step_heading(
-                        t("oneclient.onboarding.bundles.title"),
-                        t("oneclient.onboarding.bundles.subtitle"),
+                        t("solace.onboarding.bundles.title"),
+                        t("solace.onboarding.bundles.subtitle"),
                     ))
                     .child(
                         rect()
@@ -242,7 +242,7 @@ fn extras_section(
         .spacing(10.)
         .child(
             label()
-                .text(t("oneclient.onboarding.bundles.extras"))
+                .text(t("solace.onboarding.bundles.extras"))
                 .font_size(text_size(15.))
                 .font_weight(FontWeight::SEMI_BOLD)
                 .color(colors::fg_primary()),

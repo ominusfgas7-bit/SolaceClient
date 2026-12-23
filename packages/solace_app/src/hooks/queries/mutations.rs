@@ -166,7 +166,7 @@ pub(crate) async fn take_bundles(
     .await;
     if let Some(reason) = failure {
         actions
-            .notify(tf("oneclient.mutations.take_bundles_failed", &[&name]))
+            .notify(tf("solace.mutations.take_bundles_failed", &[&name]))
             .body(reason)
             .error()
             .send();
@@ -227,7 +227,7 @@ async fn set_up_bundles(
 
     let session = solace_events::GroupedProgressSession::start(
         &state.services.events,
-        tf("oneclient.mutations.setting_up", &[&cluster.name]),
+        tf("solace.mutations.setting_up", &[&cluster.name]),
     );
     let mut failure = None;
     if let Err(err) = solace_content::bundles::install_cluster_bundles(
@@ -383,8 +383,8 @@ impl MutationCapability for ClusterMutation {
             if live == LiveSync::Deferred && state.games.is_active(cluster_id) {
                 services
                     .events
-                    .notify(t("oneclient.mutations.deferred.title"))
-                    .body(t("oneclient.mutations.deferred.body"))
+                    .notify(t("solace.mutations.deferred.title"))
+                    .body(t("solace.mutations.deferred.body"))
                     .send();
             }
         };
@@ -403,7 +403,7 @@ impl MutationCapability for ClusterMutation {
                 if crate::hooks::update_check_running(*cluster_id) =>
             {
                 Err(solace_content::ContentError::InvalidData {
-                    reason: t("oneclient.mutations.blocked.update_check").to_string(),
+                    reason: t("solace.mutations.blocked.update_check").to_string(),
                 })
             }
             ClusterAction::SetArtifactEnabled {
@@ -522,7 +522,7 @@ impl MutationCapability for ClusterMutation {
                 if state.games.is_syncing(*cluster_id) =>
             {
                 Err(solace_content::ContentError::InvalidData {
-                    reason: t("oneclient.mutations.blocked.sync_before_folder").to_string(),
+                    reason: t("solace.mutations.blocked.sync_before_folder").to_string(),
                 })
             }
             ClusterAction::SetDirTarget {
@@ -533,16 +533,16 @@ impl MutationCapability for ClusterMutation {
                 // Switching moves the instance's files, which a reset is moving too
                 if solace_core::clusters::is_resetting(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.reset_before_folder").to_string(),
+                        reason: t("solace.mutations.blocked.reset_before_folder").to_string(),
                     })
                 } else if crate::hooks::modpack_job_running(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.modpack_folder").to_string(),
+                        reason: t("solace.mutations.blocked.modpack_folder").to_string(),
                     })
                 } else if solace_core::clusters::has_imported_modpacks(&state, *cluster_id).await
                 {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.modpacks_before_folder").to_string(),
+                        reason: t("solace.mutations.blocked.modpacks_before_folder").to_string(),
                     })
                 } else {
                     use solace_core::clusters::{ClusterError, DirTarget};
@@ -615,7 +615,7 @@ impl MutationCapability for ClusterMutation {
             }
             ClusterAction::DeleteSharedGroup { .. } if state.games.any_syncing() => {
                 Err(solace_content::ContentError::InvalidData {
-                    reason: t("oneclient.mutations.blocked.sync_delete_folder").to_string(),
+                    reason: t("solace.mutations.blocked.sync_delete_folder").to_string(),
                 })
             }
             ClusterAction::DeleteSharedGroup { name } => state
@@ -647,7 +647,7 @@ impl MutationCapability for ClusterMutation {
                     Ok(report) => {
                         let notify = services
                             .events
-                            .notify(t("oneclient.mutations.verification_complete"));
+                            .notify(t("solace.mutations.verification_complete"));
                         let notify = notify.body(report.summary());
                         if report.unrepairable.is_empty() {
                             notify.send();
@@ -698,8 +698,8 @@ impl MutationCapability for ClusterMutation {
                             tracing::warn!(cluster_id = cluster.id, error = %err, "failed to give the new instance a dedicated directory");
                             services
                                 .events
-                                .notify(t("oneclient.mutations.dedicated_dir_failed.title"))
-                                .body(tf("oneclient.mutations.dedicated_dir_failed.body", &[&err]))
+                                .notify(t("solace.mutations.dedicated_dir_failed.title"))
+                                .body(tf("solace.mutations.dedicated_dir_failed.body", &[&err]))
                                 .error()
                                 .send();
                         }
@@ -719,10 +719,10 @@ impl MutationCapability for ClusterMutation {
                             services
                                 .events
                                 .notify(tf(
-                                    "oneclient.mutations.shared_group_failed.title",
+                                    "solace.mutations.shared_group_failed.title",
                                     &[group],
                                 ))
-                                .body(tf("oneclient.mutations.shared_group_failed.body", &[&err]))
+                                .body(tf("solace.mutations.shared_group_failed.body", &[&err]))
                                 .error()
                                 .send();
                         }
@@ -820,15 +820,15 @@ impl MutationCapability for ClusterMutation {
             ClusterAction::DeleteInstance { cluster_id } => {
                 if crate::hooks::modpack_job_running(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.modpack_before_delete").to_string(),
+                        reason: t("solace.mutations.blocked.modpack_before_delete").to_string(),
                     })
                 } else if state.games.is_active(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.game_before_delete").to_string(),
+                        reason: t("solace.mutations.blocked.game_before_delete").to_string(),
                     })
                 } else if state.games.is_syncing(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.sync_before_delete").to_string(),
+                        reason: t("solace.mutations.blocked.sync_before_delete").to_string(),
                     })
                 } else {
                     let (released, id) = (state.clone(), *cluster_id);
@@ -858,19 +858,19 @@ impl MutationCapability for ClusterMutation {
                 let claim = solace_core::clusters::ResetClaim::take(*cluster_id);
                 if crate::hooks::modpack_job_running(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.modpack_before_reset").to_string(),
+                        reason: t("solace.mutations.blocked.modpack_before_reset").to_string(),
                     })
                 } else if crate::hooks::exporting(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.export_before_reset").to_string(),
+                        reason: t("solace.mutations.blocked.export_before_reset").to_string(),
                     })
                 } else if state.games.is_active(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.game_before_reset").to_string(),
+                        reason: t("solace.mutations.blocked.game_before_reset").to_string(),
                     })
                 } else if state.games.is_syncing(*cluster_id) {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.sync_before_reset").to_string(),
+                        reason: t("solace.mutations.blocked.sync_before_reset").to_string(),
                     })
                 } else if let Some(claim) = claim {
                     let (state, cluster_id) = (state.clone(), *cluster_id);
@@ -883,7 +883,7 @@ impl MutationCapability for ClusterMutation {
                             .unwrap_or_default();
                         let session = solace_events::GroupedProgressSession::start(
                             &state.services.events,
-                            tf("oneclient.mutations.resetting", &[&name]),
+                            tf("solace.mutations.resetting", &[&name]),
                         );
                         let result =
                             solace_core::clusters::reset_cluster(&state, claim, Some(&session))
@@ -908,7 +908,7 @@ impl MutationCapability for ClusterMutation {
                     }
                 } else {
                     Err(solace_content::ContentError::InvalidData {
-                        reason: t("oneclient.mutations.blocked.already_resetting").to_string(),
+                        reason: t("solace.mutations.blocked.already_resetting").to_string(),
                     })
                 }
             }
@@ -930,7 +930,7 @@ impl MutationCapability for ClusterMutation {
             state
                 .services
                 .events
-                .notify(t("oneclient.mutations.action_failed"))
+                .notify(t("solace.mutations.action_failed"))
                 .body(err)
                 .error()
                 .send();
@@ -974,19 +974,19 @@ fn notify_reset(
     report: &solace_core::clusters::ResetReport,
 ) {
     if let Some(err) = &report.reinstall_error {
-        let mut body = tf("oneclient.mutations.reset.reinstall_failed", &[&err]);
+        let mut body = tf("solace.mutations.reset.reinstall_failed", &[&err]);
         if let Some(backup) = &report.backup_dir {
             body.push(' ');
             body.push_str(&tf(
-                "oneclient.mutations.reset.moved_to",
+                "solace.mutations.reset.moved_to",
                 &[&backup.display()],
             ));
         }
         body.push(' ');
-        body.push_str(t("oneclient.mutations.reset.run_again"));
+        body.push_str(t("solace.mutations.reset.run_again"));
         services
             .events
-            .notify(t("oneclient.mutations.reset.unfinished"))
+            .notify(t("solace.mutations.reset.unfinished"))
             .body(body)
             .error()
             .send();
@@ -994,25 +994,25 @@ fn notify_reset(
     }
 
     let mut body = if report.kept_shared_configs {
-        t("oneclient.mutations.reset.done_kept_configs").to_string()
+        t("solace.mutations.reset.done_kept_configs").to_string()
     } else {
-        t("oneclient.mutations.reset.done").to_string()
+        t("solace.mutations.reset.done").to_string()
     };
     if let Some(backup) = &report.backup_dir {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.mutations.reset.moved_to",
+            "solace.mutations.reset.moved_to",
             &[&backup.display()],
         ));
     }
 
-    let notify = services.events.notify(t("oneclient.mutations.reset.title"));
+    let notify = services.events.notify(t("solace.mutations.reset.title"));
     if report.not_moved.is_empty() {
         notify.body(body).send();
     } else {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.mutations.reset.not_moved",
+            "solace.mutations.reset.not_moved",
             &[&report.not_moved.join(", ")],
         ));
         notify.body(body).error().send();

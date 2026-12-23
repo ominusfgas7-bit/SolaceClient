@@ -85,14 +85,14 @@ impl Component for BisectBanner {
             }
             if let Some(problem) = status.resolution_problem.clone() {
                 notes.push(note(
-                    tf("oneclient.cluster.bisect.banner.resolution", &[&problem]),
+                    tf("solace.cluster.bisect.banner.resolution", &[&problem]),
                     colors::danger(),
                 ));
             }
             if !status.unresolvable.is_empty() {
                 notes.push(note(
                     tf(
-                        "oneclient.cluster.bisect.banner.unresolvable",
+                        "solace.cluster.bisect.banner.unresolvable",
                         &[&status.unresolvable.len()],
                     ),
                     colors::danger(),
@@ -101,7 +101,7 @@ impl Component for BisectBanner {
             if !status.pending.is_empty() {
                 notes.push(note(
                     tf(
-                        "oneclient.cluster.bisect.banner.pending",
+                        "solace.cluster.bisect.banner.pending",
                         &[&status.pending.join(", ")],
                     ),
                     colors::fg_secondary(),
@@ -110,7 +110,7 @@ impl Component for BisectBanner {
             if !status.removed.is_empty() {
                 notes.push(note(
                     tf(
-                        "oneclient.cluster.bisect.banner.removed",
+                        "solace.cluster.bisect.banner.removed",
                         &[&status.removed.join(", ")],
                     ),
                     colors::fg_secondary(),
@@ -122,7 +122,7 @@ impl Component for BisectBanner {
         let mut buttons: Vec<Element> = Vec::new();
         if status.finishing {
             buttons.push(
-                banner_button(t("oneclient.cluster.bisect.banner.try_again"), true)
+                banner_button(t("solace.cluster.bisect.banner.try_again"), true)
                     .enabled(idle)
                     .on_press(move |_| {
                         mutation.mutate(BisectAction::Finish {
@@ -135,7 +135,7 @@ impl Component for BisectBanner {
         } else {
             if *question_hidden.read() && status.awaiting_answer() && !game_active {
                 buttons.push(
-                    banner_button(t("oneclient.cluster.bisect.banner.answer"), true)
+                    banner_button(t("solace.cluster.bisect.banner.answer"), true)
                         .on_press(move |_| question_hidden.set(false))
                         .into_element(),
                 );
@@ -146,9 +146,9 @@ impl Component for BisectBanner {
                         status.all_found().map(|m| m.hash.clone()).collect();
                     if !culprits.is_empty() {
                         let label = if culprits.len() == 1 {
-                            t("oneclient.cluster.bisect.banner.disable.one")
+                            t("solace.cluster.bisect.banner.disable.one")
                         } else {
-                            t("oneclient.cluster.bisect.banner.disable.other")
+                            t("solace.cluster.bisect.banner.disable.other")
                         };
                         buttons.push(
                             banner_button(label, true)
@@ -164,9 +164,9 @@ impl Component for BisectBanner {
                     }
                     if status.can_continue {
                         buttons.push(
-                            banner_button(t("oneclient.cluster.bisect.banner.continue"), false)
+                            banner_button(t("solace.cluster.bisect.banner.continue"), false)
                                 .enabled(idle)
-                                .tooltip(t("oneclient.cluster.bisect.banner.continue.tooltip"))
+                                .tooltip(t("solace.cluster.bisect.banner.continue.tooltip"))
                                 .on_press(move |_| {
                                     mutation.mutate(BisectAction::Continue { cluster_id })
                                 })
@@ -177,9 +177,9 @@ impl Component for BisectBanner {
                 BisectStage::Halted => {
                     if status.can_look_for_hidden {
                         buttons.push(
-                            banner_button(t("oneclient.cluster.bisect.halted.look"), true)
+                            banner_button(t("solace.cluster.bisect.halted.look"), true)
                                 .enabled(idle)
-                                .tooltip(t("oneclient.cluster.bisect.halted.look.tooltip"))
+                                .tooltip(t("solace.cluster.bisect.halted.look.tooltip"))
                                 .on_press(move |_| {
                                     mutation.mutate(BisectAction::FindHidden { cluster_id })
                                 })
@@ -187,9 +187,9 @@ impl Component for BisectBanner {
                         );
                     }
                     buttons.push(
-                        banner_button(t("oneclient.cluster.bisect.banner.reset"), false)
+                        banner_button(t("solace.cluster.bisect.banner.reset"), false)
                             .enabled(idle)
-                            .tooltip(t("oneclient.cluster.bisect.banner.reset.tooltip"))
+                            .tooltip(t("solace.cluster.bisect.banner.reset.tooltip"))
                             .on_press(move |_| mutation.mutate(BisectAction::Reset { cluster_id }))
                             .into_element(),
                     );
@@ -198,9 +198,9 @@ impl Component for BisectBanner {
             }
             if status.can_undo {
                 buttons.push(
-                    banner_button(t("oneclient.cluster.bisect.banner.undo"), false)
+                    banner_button(t("solace.cluster.bisect.banner.undo"), false)
                         .enabled(idle)
-                        .tooltip(t("oneclient.cluster.bisect.banner.undo.tooltip"))
+                        .tooltip(t("solace.cluster.bisect.banner.undo.tooltip"))
                         .on_press(move |_| mutation.mutate(BisectAction::Undo { cluster_id }))
                         .child(Icon::new(IconType::ClockRewind).size(14.))
                         .into_element(),
@@ -209,9 +209,9 @@ impl Component for BisectBanner {
             buttons.push(
                 banner_button(
                     if status.finished() {
-                        t("oneclient.cluster.bisect.banner.restore_all")
+                        t("solace.cluster.bisect.banner.restore_all")
                     } else {
-                        t("oneclient.cluster.bisect.banner.stop")
+                        t("solace.cluster.bisect.banner.stop")
                     },
                     false,
                 )
@@ -231,20 +231,20 @@ impl Component for BisectBanner {
                 .horizontal()
                 .spacing(4.)
                 .child(
-                    link_button(t("oneclient.cluster.bisect.manage.open"), IconType::Settings01)
+                    link_button(t("solace.cluster.bisect.manage.open"), IconType::Settings01)
                         .enabled(idle)
                         .on_press(move |_| panel.set(Panel::Manage)),
                 )
                 .child(
-                    link_button(t("oneclient.cluster.bisect.results.open"), IconType::CheckCircle)
+                    link_button(t("solace.cluster.bisect.results.open"), IconType::CheckCircle)
                         .on_press(move |_| panel.set(Panel::Results)),
                 )
                 .child(
-                    link_button(t("oneclient.cluster.bisect.history.open"), IconType::ClockRewind)
+                    link_button(t("solace.cluster.bisect.history.open"), IconType::ClockRewind)
                         .on_press(move |_| panel.set(Panel::History)),
                 )
                 .child(
-                    link_button(t("oneclient.cluster.bisect.report.copy"), IconType::Copy01).on_press(
+                    link_button(t("solace.cluster.bisect.report.copy"), IconType::Copy01).on_press(
                         move |_| {
                             let dispatch = dispatch.clone();
                             spawn(async move {
@@ -255,12 +255,12 @@ impl Component for BisectBanner {
                                 };
                                 match copied {
                                     Ok(()) => dispatch
-                                        .notify(t("oneclient.cluster.bisect.report.copied"))
-                                        .body(t("oneclient.cluster.bisect.report.copied.body"))
+                                        .notify(t("solace.cluster.bisect.report.copied"))
+                                        .body(t("solace.cluster.bisect.report.copied.body"))
                                         .toast_only()
                                         .send(),
                                     Err(err) => dispatch
-                                        .notify(t("oneclient.components.button.copy_failed.title"))
+                                        .notify(t("solace.components.button.copy_failed.title"))
                                         .body(err)
                                         .error()
                                         .toast_only()
@@ -363,8 +363,8 @@ impl Component for BisectBanner {
 fn banner_text(status: &BisectStatus, game_active: bool) -> (String, String) {
     if status.finishing {
         return (
-            t("oneclient.cluster.bisect.banner.restoring.title").to_string(),
-            t("oneclient.cluster.bisect.banner.restoring.body").to_string(),
+            t("solace.cluster.bisect.banner.restoring.title").to_string(),
+            t("solace.cluster.bisect.banner.restoring.body").to_string(),
         );
     }
 
@@ -373,7 +373,7 @@ fn banner_text(status: &BisectStatus, game_active: bool) -> (String, String) {
     let round = if status.round > 1 {
         format!(
             "{} · ",
-            tf("oneclient.cluster.bisect.banner.round", &[&status.round])
+            tf("solace.cluster.bisect.banner.round", &[&status.round])
         )
     } else {
         String::new()
@@ -383,57 +383,57 @@ fn banner_text(status: &BisectStatus, game_active: bool) -> (String, String) {
         BisectStage::Complete => {
             if culprits.is_empty() {
                 (
-                    t("oneclient.cluster.bisect.banner.none.title").to_string(),
-                    t("oneclient.cluster.bisect.banner.none.body").to_string(),
+                    t("solace.cluster.bisect.banner.none.title").to_string(),
+                    t("solace.cluster.bisect.banner.none.body").to_string(),
                 )
             } else {
                 (
-                    tf("oneclient.cluster.bisect.banner.found.title", &[&together]),
+                    tf("solace.cluster.bisect.banner.found.title", &[&together]),
                     if culprits.len() == 1 {
-                        t("oneclient.cluster.bisect.banner.found.body.one").to_string()
+                        t("solace.cluster.bisect.banner.found.body.one").to_string()
                     } else {
-                        t("oneclient.cluster.bisect.banner.found.body.other").to_string()
+                        t("solace.cluster.bisect.banner.found.body.other").to_string()
                     },
                 )
             }
         }
         BisectStage::Halted => (
-            t("oneclient.cluster.bisect.halted.title").to_string(),
+            t("solace.cluster.bisect.halted.title").to_string(),
             match &status.groups {
                 Some((a, b)) if b.is_empty() && !a.is_empty() => {
-                    tf("oneclient.cluster.bisect.halted.single.body", &[&a.join(", ")])
+                    tf("solace.cluster.bisect.halted.single.body", &[&a.join(", ")])
                 }
-                _ => t("oneclient.cluster.bisect.halted.body").to_string(),
+                _ => t("solace.cluster.bisect.halted.body").to_string(),
             },
         ),
         BisectStage::Verifying => (
             format!(
                 "{round}{}",
-                tf("oneclient.cluster.bisect.banner.verifying.title", &[&together])
+                tf("solace.cluster.bisect.banner.verifying.title", &[&together])
             ),
             if game_active {
-                t("oneclient.cluster.bisect.banner.running.playing").to_string()
+                t("solace.cluster.bisect.banner.running.playing").to_string()
             } else {
-                t("oneclient.cluster.bisect.banner.verifying.body").to_string()
+                t("solace.cluster.bisect.banner.verifying.body").to_string()
             },
         ),
         BisectStage::Testing => {
             let title = format!(
                 "{round}{}",
                 tf(
-                    "oneclient.cluster.bisect.banner.running.title",
+                    "solace.cluster.bisect.banner.running.title",
                     &[&(status.tests_this_round + 1), &status.estimate.max(1)],
                 )
             );
             let body = if game_active {
-                t("oneclient.cluster.bisect.banner.running.playing").to_string()
+                t("solace.cluster.bisect.banner.running.playing").to_string()
             } else {
                 let found = if culprits.is_empty() {
                     String::new()
                 } else {
                     format!(
                         "{} ",
-                        tf("oneclient.cluster.bisect.banner.running.partner", &[&together])
+                        tf("solace.cluster.bisect.banner.running.partner", &[&together])
                     )
                 };
                 let part = |role, one, other| {
@@ -442,23 +442,23 @@ fn banner_text(status: &BisectStatus, game_active: bool) -> (String, String) {
                 };
                 let testing = part(
                     BisectRole::Testing,
-                    "oneclient.cluster.bisect.banner.running.testing.one",
-                    "oneclient.cluster.bisect.banner.running.testing.other",
+                    "solace.cluster.bisect.banner.running.testing.one",
+                    "solace.cluster.bisect.banner.running.testing.other",
                 );
                 let cleared = part(
                     BisectRole::Cleared,
-                    "oneclient.cluster.bisect.banner.running.cleared.one",
-                    "oneclient.cluster.bisect.banner.running.cleared.other",
+                    "solace.cluster.bisect.banner.running.cleared.one",
+                    "solace.cluster.bisect.banner.running.cleared.other",
                 );
                 let waiting = part(
                     BisectRole::Waiting,
-                    "oneclient.cluster.bisect.banner.running.off.one",
-                    "oneclient.cluster.bisect.banner.running.off.other",
+                    "solace.cluster.bisect.banner.running.off.one",
+                    "solace.cluster.bisect.banner.running.off.other",
                 );
                 format!(
                     "{found}{}",
                     tf(
-                        "oneclient.cluster.bisect.banner.running.body",
+                        "solace.cluster.bisect.banner.running.body",
                         &[&testing, &cleared, &waiting],
                     )
                 )
@@ -502,8 +502,8 @@ fn halted_details(status: &BisectStatus, idle: bool, mutation: UseMutation<Bisec
                 .width(Size::fill())
                 .spacing(8.)
                 .content(Content::Flex)
-                .child(names_box(t("oneclient.cluster.bisect.halted.group_a").to_string(), a))
-                .child(names_box(t("oneclient.cluster.bisect.halted.group_b").to_string(), b)),
+                .child(names_box(t("solace.cluster.bisect.halted.group_a").to_string(), a))
+                .child(names_box(t("solace.cluster.bisect.halted.group_b").to_string(), b)),
         );
     }
     if !status.hidden.is_empty() {
@@ -513,7 +513,7 @@ fn halted_details(status: &BisectStatus, idle: bool, mutation: UseMutation<Bisec
             .map(|dep| {
                 label()
                     .text(tf(
-                        "oneclient.cluster.bisect.halted.hidden.line",
+                        "solace.cluster.bisect.halted.hidden.line",
                         &[&dep.from, &dep.to, &dep.classes],
                     ))
                     .font_size(text_size(11.))
@@ -524,7 +524,7 @@ fn halted_details(status: &BisectStatus, idle: bool, mutation: UseMutation<Bisec
         section = section
             .child(
                 label()
-                    .text(t("oneclient.cluster.bisect.halted.hidden.title"))
+                    .text(t("solace.cluster.bisect.halted.hidden.title"))
                     .font_size(text_size(12.))
                     .font_weight(FontWeight::SEMI_BOLD)
                     .color(colors::fg_primary()),
@@ -550,7 +550,7 @@ fn halted_details(status: &BisectStatus, idle: bool, mutation: UseMutation<Bisec
                                     accept: true,
                                 })
                             })
-                            .text(t("oneclient.cluster.bisect.halted.hidden.apply")),
+                            .text(t("solace.cluster.bisect.halted.hidden.apply")),
                     )
                     .child(
                         Button::new()
@@ -563,7 +563,7 @@ fn halted_details(status: &BisectStatus, idle: bool, mutation: UseMutation<Bisec
                                     accept: false,
                                 })
                             })
-                            .text(t("oneclient.cluster.bisect.halted.hidden.dismiss")),
+                            .text(t("solace.cluster.bisect.halted.hidden.dismiss")),
                     ),
             );
     }
@@ -622,7 +622,7 @@ fn panel_frame(
                                     Button::new()
                                         .secondary()
                                         .on_press(move |_| panel.set(Panel::None))
-                                        .text(t("oneclient.common.close")),
+                                        .text(t("solace.common.close")),
                                 ),
                         ),
                 ),
@@ -632,10 +632,10 @@ fn panel_frame(
 
 fn choice_label(choice: BisectChoice) -> String {
     match choice {
-        BisectChoice::Search => t("oneclient.cluster.bisect.manage.search"),
-        BisectChoice::Required => t("oneclient.cluster.bisect.manage.required"),
-        BisectChoice::KeptOff => t("oneclient.cluster.bisect.manage.kept_off"),
-        BisectChoice::Omitted => t("oneclient.cluster.bisect.manage.omitted"),
+        BisectChoice::Search => t("solace.cluster.bisect.manage.search"),
+        BisectChoice::Required => t("solace.cluster.bisect.manage.required"),
+        BisectChoice::KeptOff => t("solace.cluster.bisect.manage.kept_off"),
+        BisectChoice::Omitted => t("solace.cluster.bisect.manage.omitted"),
     }
     .to_string()
 }
@@ -660,7 +660,7 @@ fn manage_panel(
             format!(
                 " {}",
                 tf(
-                    "oneclient.cluster.bisect.manage.unresolvable.blocks",
+                    "solace.cluster.bisect.manage.unresolvable.blocks",
                     &[&broken.blocks.join(", ")]
                 )
             )
@@ -676,7 +676,7 @@ fn manage_panel(
                 .child(
                     label()
                         .text(tf(
-                            "oneclient.cluster.bisect.manage.unresolvable.line",
+                            "solace.cluster.bisect.manage.unresolvable.line",
                             &[&broken.name, &broken.missing.join(", ")],
                         ) + &blocks)
                         .font_size(text_size(12.))
@@ -691,7 +691,7 @@ fn manage_panel(
                                 .secondary()
                                 .small()
                                 .enabled(!busy)
-                                .tooltip(t("oneclient.cluster.bisect.manage.unresolvable.disable.tooltip"))
+                                .tooltip(t("solace.cluster.bisect.manage.unresolvable.disable.tooltip"))
                                 .on_press(move |_| {
                                     mutation.mutate(BisectAction::Settle {
                                         cluster_id,
@@ -699,14 +699,14 @@ fn manage_panel(
                                         ignore: false,
                                     })
                                 })
-                                .text(t("oneclient.cluster.bisect.manage.unresolvable.disable")),
+                                .text(t("solace.cluster.bisect.manage.unresolvable.disable")),
                         )
                         .child(
                             Button::new()
                                 .ghost()
                                 .small()
                                 .enabled(!busy)
-                                .tooltip(t("oneclient.cluster.bisect.manage.unresolvable.ignore.tooltip"))
+                                .tooltip(t("solace.cluster.bisect.manage.unresolvable.ignore.tooltip"))
                                 .on_press(move |_| {
                                     mutation.mutate(BisectAction::Settle {
                                         cluster_id,
@@ -714,7 +714,7 @@ fn manage_panel(
                                         ignore: true,
                                     })
                                 })
-                                .text(t("oneclient.cluster.bisect.manage.unresolvable.ignore")),
+                                .text(t("solace.cluster.bisect.manage.unresolvable.ignore")),
                         ),
                 )
                 .into_element(),
@@ -793,8 +793,8 @@ fn manage_panel(
     });
 
     panel_frame(
-        t("oneclient.cluster.bisect.manage.title").to_string(),
-        Some(t("oneclient.cluster.bisect.manage.body").to_string()),
+        t("solace.cluster.bisect.manage.title").to_string(),
+        Some(t("solace.cluster.bisect.manage.body").to_string()),
         top,
         ScrollArea::new().lazy(count, MANAGE_ROW_H, 6., render),
         Vec::new(),
@@ -810,15 +810,15 @@ fn history_panel(status: &BisectStatus, panel: State<Panel>) -> Element {
         .rev()
         .map(|(index, entry)| {
             let (answer, color) = match entry.answer {
-                BisectAnswer::Broken => (t("oneclient.cluster.bisect.history.broken"), colors::danger()),
-                BisectAnswer::Works => (t("oneclient.cluster.bisect.history.works"), colors::success()),
-                BisectAnswer::Unsure => (t("oneclient.cluster.bisect.history.unsure"), colors::fg_secondary()),
+                BisectAnswer::Broken => (t("solace.cluster.bisect.history.broken"), colors::danger()),
+                BisectAnswer::Works => (t("solace.cluster.bisect.history.works"), colors::success()),
+                BisectAnswer::Unsure => (t("solace.cluster.bisect.history.unsure"), colors::fg_secondary()),
             };
             let kind = match entry.kind {
-                BisectPlanKind::Verification => t("oneclient.cluster.bisect.history.verification"),
-                BisectPlanKind::Complement => t("oneclient.cluster.bisect.history.complement"),
+                BisectPlanKind::Verification => t("solace.cluster.bisect.history.verification"),
+                BisectPlanKind::Complement => t("solace.cluster.bisect.history.complement"),
                 BisectPlanKind::NewBisection | BisectPlanKind::Continuation => {
-                    t("oneclient.cluster.bisect.history.half")
+                    t("solace.cluster.bisect.history.half")
                 }
             };
             rect()
@@ -836,7 +836,7 @@ fn history_panel(status: &BisectStatus, panel: State<Panel>) -> Element {
                         .child(
                             label()
                                 .text(tf(
-                                    "oneclient.cluster.bisect.history.entry",
+                                    "solace.cluster.bisect.history.entry",
                                     &[&(index + 1), &entry.round, &entry.iteration, &kind],
                                 ))
                                 .font_size(text_size(12.))
@@ -854,7 +854,7 @@ fn history_panel(status: &BisectStatus, panel: State<Panel>) -> Element {
                 .child(
                     label()
                         .text(tf(
-                            "oneclient.cluster.bisect.history.tested",
+                            "solace.cluster.bisect.history.tested",
                             &[&entry.enabled, &entry.tested.join(", ")],
                         ))
                         .font_size(text_size(11.))
@@ -866,7 +866,7 @@ fn history_panel(status: &BisectStatus, panel: State<Panel>) -> Element {
 
     let content = if rows.is_empty() {
         label()
-            .text(t("oneclient.cluster.bisect.history.empty"))
+            .text(t("solace.cluster.bisect.history.empty"))
             .font_size(text_size(12.))
             .color(colors::fg_secondary())
             .into_element()
@@ -879,7 +879,7 @@ fn history_panel(status: &BisectStatus, panel: State<Panel>) -> Element {
             .into_element()
     };
     panel_frame(
-        t("oneclient.cluster.bisect.history.title").to_string(),
+        t("solace.cluster.bisect.history.title").to_string(),
         None,
         None,
         ScrollArea::new().child(content),
@@ -906,7 +906,7 @@ fn conflict_block(title: String, report: &ConflictReport, incomplete: bool) -> E
     if report.mods.len() > 1 {
         block = block.child(
             label()
-                .text(t("oneclient.cluster.bisect.results.any_one"))
+                .text(t("solace.cluster.bisect.results.any_one"))
                 .font_size(text_size(11.))
                 .color(colors::fg_secondary()),
         );
@@ -921,7 +921,7 @@ fn conflict_block(title: String, report: &ConflictReport, incomplete: bool) -> E
         if !m.also.is_empty() {
             block = block.child(
                 label()
-                    .text(tf("oneclient.cluster.bisect.results.also", &[&m.also.join(", ")]))
+                    .text(tf("solace.cluster.bisect.results.also", &[&m.also.join(", ")]))
                     .font_size(text_size(11.))
                     .color(colors::fg_secondary()),
             );
@@ -929,7 +929,7 @@ fn conflict_block(title: String, report: &ConflictReport, incomplete: bool) -> E
         if !m.maybe.is_empty() {
             block = block.child(
                 label()
-                    .text(tf("oneclient.cluster.bisect.results.maybe", &[&m.maybe.join(", ")]))
+                    .text(tf("solace.cluster.bisect.results.maybe", &[&m.maybe.join(", ")]))
                     .font_size(text_size(11.))
                     .color(colors::fg_secondary()),
             );
@@ -939,7 +939,7 @@ fn conflict_block(title: String, report: &ConflictReport, incomplete: bool) -> E
         block = block.child(
             label()
                 .text(tf(
-                    "oneclient.cluster.bisect.results.if_all",
+                    "solace.cluster.bisect.results.if_all",
                     &[&report.if_all_also.join(", ")],
                 ))
                 .font_size(text_size(11.))
@@ -950,7 +950,7 @@ fn conflict_block(title: String, report: &ConflictReport, incomplete: bool) -> E
         block = block.child(
             label()
                 .text(tf(
-                    "oneclient.cluster.bisect.results.if_all_maybe",
+                    "solace.cluster.bisect.results.if_all_maybe",
                     &[&report.if_all_maybe.join(", ")],
                 ))
                 .font_size(text_size(11.))
@@ -960,7 +960,7 @@ fn conflict_block(title: String, report: &ConflictReport, incomplete: bool) -> E
     if incomplete {
         block = block.child(
             label()
-                .text(t("oneclient.cluster.bisect.results.more"))
+                .text(t("solace.cluster.bisect.results.more"))
                 .font_size(text_size(11.))
                 .font_weight(FontWeight::MEDIUM)
                 .color(colors::brand()),
@@ -973,16 +973,16 @@ fn results_panel(status: &BisectStatus, panel: State<Panel>) -> Element {
     let mut blocks: Vec<Element> = Vec::new();
     for (index, report) in status.earlier.iter().enumerate() {
         blocks.push(conflict_block(
-            tf("oneclient.cluster.bisect.results.earlier", &[&(index + 1)]),
+            tf("solace.cluster.bisect.results.earlier", &[&(index + 1)]),
             report,
             false,
         ));
     }
     if !status.current.mods.is_empty() || status.earlier.is_empty() {
         let title = if status.current.mods.is_empty() {
-            t("oneclient.cluster.bisect.results.nothing_yet").to_string()
+            t("solace.cluster.bisect.results.nothing_yet").to_string()
         } else {
-            t("oneclient.cluster.bisect.results.current").to_string()
+            t("solace.cluster.bisect.results.current").to_string()
         };
         blocks.push(conflict_block(title, &status.current, !status.finished()));
     }
@@ -992,13 +992,13 @@ fn results_panel(status: &BisectStatus, panel: State<Panel>) -> Element {
             .iter()
             .map(|m| {
                 tf(
-                    "oneclient.cluster.bisect.manage.unresolvable.line",
+                    "solace.cluster.bisect.manage.unresolvable.line",
                     &[&m.name, &m.missing.join(", ")],
                 )
             })
             .collect();
         blocks.push(names_box(
-            t("oneclient.cluster.bisect.results.unresolvable").to_string(),
+            t("solace.cluster.bisect.results.unresolvable").to_string(),
             &names,
         ));
     }
@@ -1010,13 +1010,13 @@ fn results_panel(status: &BisectStatus, panel: State<Panel>) -> Element {
         .collect();
     if !cleared.is_empty() {
         blocks.push(names_box(
-            t("oneclient.cluster.bisect.results.cleared").to_string(),
+            t("solace.cluster.bisect.results.cleared").to_string(),
             &cleared,
         ));
     }
 
     panel_frame(
-        t("oneclient.cluster.bisect.results.title").to_string(),
+        t("solace.cluster.bisect.results.title").to_string(),
         None,
         None,
         ScrollArea::new().child(
@@ -1059,35 +1059,35 @@ impl Component for BisectQuestion {
         let choosing = *picking.read();
         let suggestion = status.suggestion.clone().filter(|_| !choosing);
         let title = if choosing {
-            t("oneclient.cluster.bisect.question.pick.title")
+            t("solace.cluster.bisect.question.pick.title")
         } else if suggestion.is_some() {
-            t("oneclient.cluster.bisect.question.suggestion.title")
+            t("solace.cluster.bisect.question.suggestion.title")
         } else if crashed {
-            t("oneclient.cluster.bisect.question.crashed.title")
+            t("solace.cluster.bisect.question.crashed.title")
         } else {
-            t("oneclient.cluster.bisect.question.title")
+            t("solace.cluster.bisect.question.title")
         };
         let body = if choosing {
-            t("oneclient.cluster.bisect.question.pick.body").to_string()
+            t("solace.cluster.bisect.question.pick.body").to_string()
         } else if let Some(suggestion) = &suggestion {
             let who = if suggestion.needed_by.is_empty() {
-                t("oneclient.cluster.bisect.question.suggestion.someone").to_string()
+                t("solace.cluster.bisect.question.suggestion.someone").to_string()
             } else {
                 suggestion.needed_by.join(", ")
             };
             tf(
-                "oneclient.cluster.bisect.question.suggestion.body",
+                "solace.cluster.bisect.question.suggestion.body",
                 &[&suggestion.missing.join(", "), &who],
             )
         } else if verifying {
             let names: Vec<&str> = status.culprits().iter().map(|m| m.name.as_str()).collect();
             tf(
-                "oneclient.cluster.bisect.question.verify.body",
+                "solace.cluster.bisect.question.verify.body",
                 &[&names.join(", ")],
             )
         } else {
             tf(
-                "oneclient.cluster.bisect.question.body",
+                "solace.cluster.bisect.question.body",
                 &[&status.mods.iter().filter(|m| m.on).count()],
             )
         };
@@ -1179,7 +1179,7 @@ impl Component for BisectQuestion {
                                 .secondary()
                                 .enabled(!busy)
                                 .on_press(move |_| reset())
-                                .text(t("oneclient.common.back")),
+                                .text(t("solace.common.back")),
                         )
                         .child(
                             Button::new()
@@ -1193,7 +1193,7 @@ impl Component for BisectQuestion {
                                     reset();
                                 })
                                 .text(tf(
-                                    "oneclient.cluster.bisect.question.keep",
+                                    "solace.cluster.bisect.question.keep",
                                     &[&chosen.len()],
                                 )),
                         ),
@@ -1212,7 +1212,7 @@ impl Component for BisectQuestion {
                         .on_press(move |_| {
                             mutation.mutate(BisectAction::AcceptSuggestion { cluster_id })
                         })
-                        .text(t("oneclient.cluster.bisect.question.suggestion.accept")),
+                        .text(t("solace.cluster.bisect.question.suggestion.accept")),
                 )
                 .child(
                     Button::new()
@@ -1222,7 +1222,7 @@ impl Component for BisectQuestion {
                         .on_press(move |_| {
                             mutation.mutate(BisectAction::DeclineSuggestion { cluster_id })
                         })
-                        .text(t("oneclient.cluster.bisect.question.suggestion.decline")),
+                        .text(t("solace.cluster.bisect.question.suggestion.decline")),
                 )
                 .child(check_logs_button(cluster_id, busy, hidden))
                 .into_element()
@@ -1242,7 +1242,7 @@ impl Component for BisectQuestion {
                         .width(Size::fill())
                         .enabled(!busy)
                         .on_press(answer(BisectAnswer::Broken))
-                        .text(t("oneclient.cluster.bisect.question.broken")),
+                        .text(t("solace.cluster.bisect.question.broken")),
                 )
                 .child(
                     Button::new()
@@ -1250,16 +1250,16 @@ impl Component for BisectQuestion {
                         .width(Size::fill())
                         .enabled(!busy)
                         .on_press(answer(BisectAnswer::Works))
-                        .text(t("oneclient.cluster.bisect.question.works")),
+                        .text(t("solace.cluster.bisect.question.works")),
                 )
                 .child(
                     Button::new()
                         .secondary()
                         .width(Size::fill())
                         .enabled(!busy)
-                        .tooltip(t("oneclient.cluster.bisect.question.unsure.tooltip"))
+                        .tooltip(t("solace.cluster.bisect.question.unsure.tooltip"))
                         .on_press(answer(BisectAnswer::Unsure))
-                        .text(t("oneclient.cluster.bisect.question.unsure")),
+                        .text(t("solace.cluster.bisect.question.unsure")),
                 )
                 .maybe_child((!verifying).then(|| {
                     Button::new()
@@ -1267,7 +1267,7 @@ impl Component for BisectQuestion {
                         .width(Size::fill())
                         .enabled(!busy)
                         .on_press(move |_| picking.set(true))
-                        .text(t("oneclient.cluster.bisect.question.missing"))
+                        .text(t("solace.cluster.bisect.question.missing"))
                         .into_element()
                 }))
                 .child(
@@ -1276,7 +1276,7 @@ impl Component for BisectQuestion {
                         .width(Size::fill())
                         .enabled(!busy)
                         .on_press(move |_| mutation.mutate(BisectAction::Skip { cluster_id }))
-                        .text(t("oneclient.cluster.bisect.question.skip")),
+                        .text(t("solace.cluster.bisect.question.skip")),
                 )
                 .child(check_logs_button(cluster_id, busy, hidden))
                 .into_element()
@@ -1344,7 +1344,7 @@ fn check_logs_button(cluster_id: i64, busy: bool, mut hidden: State<bool>) -> El
             let _ = RouterContext::get().push(Route::ClusterLogs { cluster_id });
         })
         .child(Icon::new(IconType::Terminal).size(14.))
-        .text(t("oneclient.cluster.bisect.check_logs"))
+        .text(t("solace.cluster.bisect.check_logs"))
         .into_element()
 }
 
@@ -1372,32 +1372,32 @@ impl Component for FindProblemModRow {
 
         let can_start = enabled_mods >= 2 && !game_active && !busy && !running;
         let tooltip = if running {
-            t("oneclient.cluster.bisect.row.tooltip.running")
+            t("solace.cluster.bisect.row.tooltip.running")
         } else if game_active {
-            t("oneclient.cluster.bisect.row.tooltip.game_active")
+            t("solace.cluster.bisect.row.tooltip.game_active")
         } else if enabled_mods < 2 {
-            t("oneclient.cluster.bisect.row.tooltip.too_few")
+            t("solace.cluster.bisect.row.tooltip.too_few")
         } else {
-            t("oneclient.cluster.bisect.row.tooltip.ready")
+            t("solace.cluster.bisect.row.tooltip.ready")
         };
 
         let launches = solace_core::bisect::estimate_launches(enabled_mods);
         let popup = confirm.read().then(|| {
             dialog(
-                t("oneclient.cluster.bisect.start.title").to_string(),
-                t("oneclient.cluster.bisect.start.body").to_string(),
+                t("solace.cluster.bisect.start.title").to_string(),
+                t("solace.cluster.bisect.start.body").to_string(),
                 Some(steps_list([
-                    t("oneclient.cluster.bisect.start.step1").to_string(),
-                    t("oneclient.cluster.bisect.start.step2").to_string(),
-                    t("oneclient.cluster.bisect.start.step3").to_string(),
-                    tf("oneclient.cluster.bisect.start.step4", &[&launches]),
+                    t("solace.cluster.bisect.start.step1").to_string(),
+                    t("solace.cluster.bisect.start.step2").to_string(),
+                    t("solace.cluster.bisect.start.step3").to_string(),
+                    tf("solace.cluster.bisect.start.step4", &[&launches]),
                 ])),
                 move || confirm.set(false),
                 [
                     Button::new()
                         .secondary()
                         .on_press(move |_| confirm.set(false))
-                        .text(t("oneclient.common.cancel"))
+                        .text(t("solace.common.cancel"))
                         .into_element(),
                     Button::new()
                         .primary()
@@ -1406,7 +1406,7 @@ impl Component for FindProblemModRow {
                             mutation.mutate(BisectAction::Start { cluster_id });
                         })
                         .child(Icon::new(IconType::SearchMd).size(14.))
-                        .text(t("oneclient.cluster.bisect.start.confirm"))
+                        .text(t("solace.cluster.bisect.start.confirm"))
                         .into_element(),
                 ],
             )
@@ -1421,17 +1421,17 @@ impl Component for FindProblemModRow {
                     .tooltip(tooltip)
                     .on_press(move |_| confirm.set(true))
                     .text(if running {
-                        t("oneclient.cluster.bisect.row.running")
+                        t("solace.cluster.bisect.row.running")
                     } else {
-                        t("oneclient.cluster.bisect.row.start")
+                        t("solace.cluster.bisect.row.start")
                     }),
             )
             .maybe_child(popup);
 
         settings_row(
             IconType::SearchMd,
-            t("oneclient.cluster.bisect.row.title"),
-            t("oneclient.cluster.bisect.row.description"),
+            t("solace.cluster.bisect.row.title"),
+            t("solace.cluster.bisect.row.description"),
             button,
         )
     }

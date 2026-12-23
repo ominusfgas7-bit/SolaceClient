@@ -284,7 +284,7 @@ pub async fn import_theme(path: &Path) -> anyhow::Result<String> {
     let mut variants = parse_theme_file(&polyio::read(path).await?)?;
     let family = family_name(&variants[0].name);
     let family = if family.is_empty() {
-        crate::i18n::t("oneclient.settings.appearance.theme.new_name").to_string()
+        crate::i18n::t("solace.settings.appearance.theme.new_name").to_string()
     } else {
         family
     };

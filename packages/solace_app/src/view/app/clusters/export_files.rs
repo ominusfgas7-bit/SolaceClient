@@ -23,15 +23,15 @@ const HEADER_HEIGHT: f32 = 28.;
 const SECTIONS: [(ContentType, &str); 3] = [
     (
         ContentType::Mod,
-        "oneclient.clusters.export.files.section.mods",
+        "solace.clusters.export.files.section.mods",
     ),
     (
         ContentType::ResourcePack,
-        "oneclient.clusters.export.files.section.resource_packs",
+        "solace.clusters.export.files.section.resource_packs",
     ),
     (
         ContentType::Shader,
-        "oneclient.clusters.export.files.section.shaders",
+        "solace.clusters.export.files.section.shaders",
     ),
 ];
 

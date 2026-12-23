@@ -48,11 +48,11 @@ fn copying(plan: &RelocationPlan, copied: u64, total: u64) -> Element {
     screen()
         .child(heading(
             IconType::FolderDownload,
-            t("oneclient.relocating.copying.title"),
+            t("solace.relocating.copying.title"),
             colors::fg_primary(),
         ))
-        .child(path_block(t("oneclient.relocating.from"), &plan.from))
-        .child(path_block(t("oneclient.relocating.to"), &plan.to))
+        .child(path_block(t("solace.relocating.from"), &plan.from))
+        .child(path_block(t("solace.relocating.to"), &plan.to))
         .child(progress_track(
             copied as f32 / total as f32 * 100.,
             6.,
@@ -62,14 +62,14 @@ fn copying(plan: &RelocationPlan, copied: u64, total: u64) -> Element {
         .child(
             label()
                 .text(tf(
-                    "oneclient.relocating.copying.progress",
+                    "solace.relocating.copying.progress",
                     &[&format_bytes(copied), &format_bytes(total)],
                 ))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary()),
         )
         .child(note(
-            t("oneclient.relocating.copying.note").to_string(),
+            t("solace.relocating.copying.note").to_string(),
             colors::brand(),
         ))
         .into_element()
@@ -77,7 +77,7 @@ fn copying(plan: &RelocationPlan, copied: u64, total: u64) -> Element {
 
 fn moved(outcome: &RelocationOutcome, actions: Actions) -> Element {
     let mut body = tf(
-        "oneclient.relocating.moved.body",
+        "solace.relocating.moved.body",
         &[&format_bytes(outcome.bytes), &outcome.to.display()],
     );
 
@@ -85,12 +85,12 @@ fn moved(outcome: &RelocationOutcome, actions: Actions) -> Element {
         body.push(' ');
         body.push_str(&if outcome.skipped_links == 1 {
             tf(
-                "oneclient.relocating.moved.skipped_links.one",
+                "solace.relocating.moved.skipped_links.one",
                 &[&outcome.skipped_links],
             )
         } else {
             tf(
-                "oneclient.relocating.moved.skipped_links.other",
+                "solace.relocating.moved.skipped_links.other",
                 &[&outcome.skipped_links],
             )
         });
@@ -99,13 +99,13 @@ fn moved(outcome: &RelocationOutcome, actions: Actions) -> Element {
     screen()
         .child(heading(
             IconType::FolderCheck,
-            t("oneclient.relocating.moved.title"),
+            t("solace.relocating.moved.title"),
             colors::brand(),
         ))
         .child(note(body, colors::brand()))
         .child(
             label()
-                .text(t("oneclient.relocating.moved.old_copy"))
+                .text(t("solace.relocating.moved.old_copy"))
                 .font_size(text_size(12.))
                 .max_lines(3)
                 .color(colors::fg_secondary()),
@@ -115,7 +115,7 @@ fn moved(outcome: &RelocationOutcome, actions: Actions) -> Element {
                 Button::new()
                     .primary()
                     .on_press(|_| crate::platform::quit())
-                    .text(t("oneclient.relocating.moved.quit")),
+                    .text(t("solace.relocating.moved.quit")),
             ),
         )
         .into_element()
@@ -125,13 +125,13 @@ fn failed(message: String, actions: Actions) -> Element {
     screen()
         .child(heading(
             IconType::AlertTriangle,
-            t("oneclient.relocating.failed.title"),
+            t("solace.relocating.failed.title"),
             colors::danger(),
         ))
         .child(note(message, colors::danger()))
         .child(
             label()
-                .text(t("oneclient.relocating.failed.body"))
+                .text(t("solace.relocating.failed.body"))
                 .font_size(text_size(12.))
                 .max_lines(2)
                 .color(colors::fg_secondary()),
@@ -147,7 +147,7 @@ fn back_button(actions: Actions) -> Button {
             actions.end_relocation();
             let _ = RouterContext::get().replace(Route::SettingsLauncher {});
         })
-        .text(t("oneclient.relocating.back_to_settings"))
+        .text(t("solace.relocating.back_to_settings"))
 }
 
 fn screen() -> Rect {

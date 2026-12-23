@@ -22,22 +22,22 @@ pub fn launch_button_state(
     shared_dir_taken: bool,
 ) -> (&'static str, bool) {
     let state = match game.stage(cluster_id) {
-        Some(LaunchStage::Checking) => (t("oneclient.app.launch.checking"), false),
-        Some(LaunchStage::Waiting) => (t("oneclient.app.launch.waiting"), false),
-        Some(LaunchStage::Downloading) => (t("oneclient.app.launch.downloading"), false),
-        Some(LaunchStage::Launching) => (t("oneclient.app.launch.launching"), false),
-        Some(LaunchStage::Running) => (t("oneclient.app.launch.running"), false),
+        Some(LaunchStage::Checking) => (t("solace.app.launch.checking"), false),
+        Some(LaunchStage::Waiting) => (t("solace.app.launch.waiting"), false),
+        Some(LaunchStage::Downloading) => (t("solace.app.launch.downloading"), false),
+        Some(LaunchStage::Launching) => (t("solace.app.launch.launching"), false),
+        Some(LaunchStage::Running) => (t("solace.app.launch.running"), false),
         // The click's own flag held for a beat after a failure so a burst of clicks starts one game
-        _ if game.is_launch_pending(cluster_id) => (t("oneclient.app.launch.launching"), false),
-        _ if game.is_checking_updates(cluster_id) => (t("oneclient.app.launch.checking"), false),
-        _ if game.is_syncing_shared(cluster_id) => (t("oneclient.app.launch.syncing"), false),
+        _ if game.is_launch_pending(cluster_id) => (t("solace.app.launch.launching"), false),
+        _ if game.is_checking_updates(cluster_id) => (t("solace.app.launch.checking"), false),
+        _ if game.is_syncing_shared(cluster_id) => (t("solace.app.launch.syncing"), false),
         // Core refuses it anyway the shared game dir holds one game at a time
-        _ if shared_dir_taken => (t("oneclient.app.launch.folder_in_use"), false),
-        _ => (t("oneclient.app.launch.launch"), true),
+        _ if shared_dir_taken => (t("solace.app.launch.folder_in_use"), false),
+        _ => (t("solace.app.launch.launch"), true),
     };
     // Block launching while the startup bundle download is still running
     if syncing && state.1 {
-        return (t("oneclient.app.launch.syncing"), false);
+        return (t("solace.app.launch.syncing"), false);
     }
     state
 }

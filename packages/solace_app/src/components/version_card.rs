@@ -180,7 +180,7 @@ impl Component for VersionCard {
                     .child(
                         label()
                             .text(tf(
-                                "oneclient.components.version_card.instances",
+                                "solace.components.version_card.instances",
                                 &[&self.count],
                             ))
                             .font_size(text_size(11.))

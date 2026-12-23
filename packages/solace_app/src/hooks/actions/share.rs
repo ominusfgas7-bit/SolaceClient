@@ -80,15 +80,15 @@ pub fn exporting(cluster_id: ClusterId) -> bool {
 impl Actions {
     fn claim_export(&self, cluster_id: ClusterId) -> Option<ExportSlot> {
         if super::modpacks::modpack_job_running(cluster_id) {
-            self.notify(t("oneclient.actions.share.blocked.installing.title"))
-                .body(t("oneclient.actions.share.blocked.installing.body"))
+            self.notify(t("solace.actions.share.blocked.installing.title"))
+                .body(t("solace.actions.share.blocked.installing.body"))
                 .error()
                 .send();
             return None;
         }
         if solace_core::clusters::is_resetting(cluster_id) {
-            self.notify(t("oneclient.actions.share.blocked.resetting.title"))
-                .body(t("oneclient.actions.share.blocked.resetting.body"))
+            self.notify(t("solace.actions.share.blocked.resetting.title"))
+                .body(t("solace.actions.share.blocked.resetting.body"))
                 .error()
                 .send();
             return None;
@@ -97,16 +97,16 @@ impl Actions {
             return None;
         }
         if super::external_import::import_running() {
-            self.notify(t("oneclient.actions.share.blocked.importing.title"))
-                .body(t("oneclient.actions.share.blocked.importing.body"))
+            self.notify(t("solace.actions.share.blocked.importing.title"))
+                .body(t("solace.actions.share.blocked.importing.body"))
                 .error()
                 .send();
             return None;
         }
         let slot = ExportSlot::claim(cluster_id);
         if slot.is_none() {
-            self.notify(t("oneclient.actions.share.blocked.exporting.title"))
-                .body(t("oneclient.actions.share.blocked.exporting.body"))
+            self.notify(t("solace.actions.share.blocked.exporting.title"))
+                .body(t("solace.actions.share.blocked.exporting.body"))
                 .error()
                 .send();
         }
@@ -137,7 +137,7 @@ impl Actions {
             let exported = off_ui({
                 let state = state.clone();
                 let dest = dest.clone();
-                let title = tf("oneclient.actions.share.exporting", &[&cluster.name]);
+                let title = tf("solace.actions.share.exporting", &[&cluster.name]);
                 async move {
                     let session = GroupedProgressSession::start(&state.services.events, title);
                     let exported =
@@ -177,7 +177,7 @@ impl Actions {
         let Some(slot) = self.claim_export(cluster_id) else {
             self.set_share(
                 cluster_id,
-                ShareProgress::Failed(t("oneclient.actions.share.busy").into()),
+                ShareProgress::Failed(t("solace.actions.share.busy").into()),
             );
             return;
         };
@@ -196,7 +196,7 @@ impl Actions {
 
             let shared = off_ui({
                 let state = state.clone();
-                let title = tf("oneclient.actions.share.sharing", &[&cluster.name]);
+                let title = tf("solace.actions.share.sharing", &[&cluster.name]);
                 async move {
                     let session = GroupedProgressSession::start(&state.services.events, title);
                     let shared = async {
@@ -279,7 +279,7 @@ impl Actions {
                 Err(err) => {
                     tracing::warn!(error = %err, "could not stop sharing an instance");
                     actions
-                        .notify(t("oneclient.actions.share.stop_failed"))
+                        .notify(t("solace.actions.share.stop_failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -317,8 +317,8 @@ impl Actions {
 
     pub fn import_share(&self, input: String) {
         if ShareCode::parse(&input).is_none() {
-            self.notify(t("oneclient.actions.share.invalid_code.title"))
-                .body(t("oneclient.actions.share.invalid_code.body"))
+            self.notify(t("solace.actions.share.invalid_code.title"))
+                .body(t("solace.actions.share.invalid_code.body"))
                 .error()
                 .send();
             return;
@@ -341,7 +341,7 @@ impl Actions {
                 Err(err) => {
                     tracing::warn!(error = %err, "could not fetch a shared instance");
                     actions
-                        .notify(t("oneclient.actions.share.open_failed"))
+                        .notify(t("solace.actions.share.open_failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -402,7 +402,7 @@ impl Actions {
             .get(cluster_id)
             .await
             .map(|cluster| cluster.name)
-            .unwrap_or_else(|_| t("oneclient.actions.share.this_instance").to_string());
+            .unwrap_or_else(|_| t("solace.actions.share.this_instance").to_string());
 
         match update {
             ShareUpdate::Current => {}
@@ -415,13 +415,13 @@ impl Actions {
                 if let Err(err) = unlinked {
                     tracing::warn!(cluster_id, error = %err, "could not unlink an ended share");
                 }
-                self.notify(tf("oneclient.actions.share.ended.title", &[&name]))
-                    .body(t("oneclient.actions.share.ended.body"))
+                self.notify(tf("solace.actions.share.ended.title", &[&name]))
+                    .body(t("solace.actions.share.ended.body"))
                     .send();
             }
             ShareUpdate::Available { link, changes, .. } => {
                 let mut body = tf(
-                    "oneclient.actions.share.update.body",
+                    "solace.actions.share.update.body",
                     &[&name, &link.code.pretty()],
                 );
                 for line in changes.describe() {
@@ -429,25 +429,25 @@ impl Actions {
                     body.push_str(&line);
                 }
                 body.push(' ');
-                body.push_str(t("oneclient.actions.share.update.own_mods_stay"));
+                body.push_str(t("solace.actions.share.update.own_mods_stay"));
                 let prompt =
-                    Prompt::new(tf("oneclient.actions.share.update.title", &[&name]), body)
+                    Prompt::new(tf("solace.actions.share.update.title", &[&name]), body)
                         .option(
                             Choice::primary(
                                 "share.update",
-                                t("oneclient.actions.share.update.update"),
+                                t("solace.actions.share.update.update"),
                             ),
                             UpdateAnswer::Update,
                         )
                         .option(
-                            Choice::new("share.skip", t("oneclient.actions.share.update.skip")),
+                            Choice::new("share.skip", t("solace.actions.share.update.skip")),
                             UpdateAnswer::Skip,
                         )
                         .option(
-                            Choice::new("share.unlink", t("oneclient.actions.share.update.unlink")),
+                            Choice::new("share.unlink", t("solace.actions.share.update.unlink")),
                             UpdateAnswer::Unlink,
                         )
-                        .dismiss(t("oneclient.actions.share.update.later"));
+                        .dismiss(t("solace.actions.share.update.later"));
                 let answer = match self.events().ask(prompt).await {
                     Ok(Some(chosen)) => chosen.value,
                     Ok(None) => UpdateAnswer::Skip,
@@ -482,7 +482,7 @@ impl Actions {
     ) {
         let applied = off_ui({
             let state = state.clone();
-            let title = tf("oneclient.actions.share.updating", &[&name]);
+            let title = tf("solace.actions.share.updating", &[&name]);
             async move {
                 let session = GroupedProgressSession::start(&state.services.events, title);
                 let applied = async {
@@ -509,15 +509,15 @@ impl Actions {
         crate::hooks::invalidate_cluster_queries().await;
         match applied {
             Ok(applied) if applied != cluster_id => {
-                self.notify(tf("oneclient.actions.share.moved.title", &[&name]))
-                    .body(t("oneclient.actions.share.moved.body"))
+                self.notify(tf("solace.actions.share.moved.title", &[&name]))
+                    .body(t("solace.actions.share.moved.body"))
                     .send();
             }
             Ok(_) => {}
             Err(err) => {
                 tracing::warn!(cluster_id, error = %err, "could not update from the share code");
-                self.notify(t("oneclient.actions.share.update_failed.title"))
-                    .body(tf("oneclient.actions.share.update_failed.body", &[&err]))
+                self.notify(t("solace.actions.share.update_failed.title"))
+                    .body(tf("solace.actions.share.update_failed.body", &[&err]))
                     .error()
                     .send();
             }
@@ -541,23 +541,23 @@ impl Actions {
             .is_ok();
         let mut body = if shared.updated {
             tf(
-                "oneclient.actions.share.ready.updated",
+                "solace.actions.share.ready.updated",
                 &[&cluster_name, &code],
             )
         } else {
             tf(
-                "oneclient.actions.share.ready.shared",
+                "solace.actions.share.ready.shared",
                 &[&cluster_name, &code],
             )
         };
         if copied {
             body.push(' ');
-            body.push_str(t("oneclient.actions.share.ready.copied"));
+            body.push_str(t("solace.actions.share.ready.copied"));
         }
         body.push_str(&export_details(&shared.report));
 
         let notification = self
-            .notify(t("oneclient.actions.share.ready.title"))
+            .notify(t("solace.actions.share.ready.title"))
             .body(body)
             .icon(IconType::Users01);
         if shared.report.missing.is_empty() {
@@ -572,7 +572,7 @@ impl Actions {
         if self.update_share(cluster_id, ShareProgress::Failed(reason.to_string())) {
             return;
         }
-        self.notify(t("oneclient.actions.share.share_failed"))
+        self.notify(t("solace.actions.share.share_failed"))
             .body(reason.to_string())
             .error()
             .send();
@@ -590,13 +590,13 @@ impl Actions {
             .unwrap_or_else(|| cluster_name.to_string());
 
         let mut body = tf(
-            "oneclient.actions.share.exported.body",
+            "solace.actions.share.exported.body",
             &[&cluster_name, &file],
         );
         body.push_str(&export_details(report));
 
         let notification = self
-            .notify(t("oneclient.actions.share.exported.title"))
+            .notify(t("solace.actions.share.exported.title"))
             .body(body)
             .icon(IconType::Users01);
         if report.missing.is_empty() {
@@ -608,7 +608,7 @@ impl Actions {
 
     fn report_export_failure(&self, reason: &str) {
         tracing::error!("could not export an instance: {reason}");
-        self.notify(t("oneclient.actions.share.failed"))
+        self.notify(t("solace.actions.share.failed"))
             .body(reason.to_string())
             .error()
             .send();
@@ -722,7 +722,7 @@ async fn collaborator_check(state: Arc<LauncherState>, cluster_id: ClusterId) ->
 }
 
 fn share_code(pretty: &str) -> Result<ShareCode, String> {
-    ShareCode::parse(pretty).ok_or_else(|| t("oneclient.actions.share.code_invalid").to_string())
+    ShareCode::parse(pretty).ok_or_else(|| t("solace.actions.share.code_invalid").to_string())
 }
 
 pub async fn load_collaborators(code: String) -> Result<Vec<Collaborator>, String> {
@@ -845,8 +845,8 @@ fn source_label(source: Option<&str>) -> &'static str {
         Some("curseforge") => "CurseForge",
         Some("github") => "GitHub",
         Some("gitlab") => "GitLab",
-        Some("embedded") => t("oneclient.actions.share.source.embedded"),
-        _ => t("oneclient.actions.share.source.other"),
+        Some("embedded") => t("solace.actions.share.source.embedded"),
+        _ => t("solace.actions.share.source.other"),
     }
 }
 
@@ -859,10 +859,10 @@ async fn pick_export_file(cluster_name: &str) -> Option<PathBuf> {
     };
 
     let mut dialog = rfd::AsyncFileDialog::new()
-        .set_title(t("oneclient.actions.share.dialog.title"))
+        .set_title(t("solace.actions.share.dialog.title"))
         .set_file_name(format!("{stem}.{SHARE_EXTENSION}"))
         .add_filter(
-            t("oneclient.actions.share.dialog.filter"),
+            t("solace.actions.share.dialog.filter"),
             &[SHARE_EXTENSION],
         );
     if let Some(dir) =
@@ -883,11 +883,11 @@ fn export_details(report: &ShareExportReport) -> String {
     if !report.embedded.is_empty() {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.actions.share.exported.embedded",
+            "solace.actions.share.exported.embedded",
             &[&count_label(
                 report.embedded.len(),
-                t("oneclient.actions.share.file.one"),
-                t("oneclient.actions.share.file.other"),
+                t("solace.actions.share.file.one"),
+                t("solace.actions.share.file.other"),
             )],
         ));
     }
@@ -895,19 +895,19 @@ fn export_details(report: &ShareExportReport) -> String {
         body.push(' ');
         body.push_str(&count_label(
             report.settings,
-            t("oneclient.actions.share.exported.settings.one"),
-            t("oneclient.actions.share.exported.settings.other"),
+            t("solace.actions.share.exported.settings.one"),
+            t("solace.actions.share.exported.settings.other"),
         ));
     }
     if !report.skipped_settings.is_empty() {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.actions.share.exported.skipped_settings",
+            "solace.actions.share.exported.skipped_settings",
             &[
                 &count_label(
                     report.skipped_settings.len(),
-                    t("oneclient.actions.share.settings_file.one"),
-                    t("oneclient.actions.share.settings_file.other"),
+                    t("solace.actions.share.settings_file.one"),
+                    t("solace.actions.share.settings_file.other"),
                 ),
                 &listed(report.skipped_settings.iter().cloned()),
             ],
@@ -916,12 +916,12 @@ fn export_details(report: &ShareExportReport) -> String {
     if !report.missing.is_empty() {
         body.push(' ');
         body.push_str(&tf(
-            "oneclient.actions.share.exported.missing",
+            "solace.actions.share.exported.missing",
             &[
                 &count_label(
                     report.missing.len(),
-                    t("oneclient.actions.share.file.one"),
-                    t("oneclient.actions.share.file.other"),
+                    t("solace.actions.share.file.one"),
+                    t("solace.actions.share.file.other"),
                 ),
                 &listed(report.missing.iter().cloned()),
             ],

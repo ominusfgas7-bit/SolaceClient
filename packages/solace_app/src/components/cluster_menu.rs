@@ -35,37 +35,37 @@ pub(crate) fn cluster_menu_entries(cluster_id: i64) -> [(IconType, &'static str,
     [
         (
             IconType::InfoCircle,
-            t("oneclient.components.cluster_menu.overview"),
+            t("solace.components.cluster_menu.overview"),
             Route::ClusterOverview { cluster_id },
         ),
         (
             IconType::Terminal,
-            t("oneclient.components.cluster_menu.logs"),
+            t("solace.components.cluster_menu.logs"),
             Route::ClusterLogs { cluster_id },
         ),
         (
             IconType::Eye,
-            t("oneclient.components.cluster_menu.screenshots"),
+            t("solace.components.cluster_menu.screenshots"),
             Route::ClusterScreenshots { cluster_id },
         ),
         (
             IconType::CodeSnippet02,
-            t("oneclient.components.cluster_menu.mods"),
+            t("solace.components.cluster_menu.mods"),
             Route::ClusterMods { cluster_id },
         ),
         (
             IconType::PaintPour,
-            t("oneclient.components.cluster_menu.shaders"),
+            t("solace.components.cluster_menu.shaders"),
             Route::ClusterShaders { cluster_id },
         ),
         (
             IconType::Colors,
-            t("oneclient.components.cluster_menu.textures"),
+            t("solace.components.cluster_menu.textures"),
             Route::ClusterTextures { cluster_id },
         ),
         (
             IconType::Settings01,
-            t("oneclient.components.cluster_menu.settings"),
+            t("solace.components.cluster_menu.settings"),
             Route::ClusterSettings { cluster_id },
         ),
     ]
@@ -124,7 +124,7 @@ impl Component for ClusterContextMenu {
             if can_delete {
                 context = context.separator().danger_action(
                     IconType::Trash01,
-                    t("oneclient.common.delete"),
+                    t("solace.common.delete"),
                     move |()| {
                         position.set(None);
                         deleting.set(true);

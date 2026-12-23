@@ -45,11 +45,11 @@ impl Component for OnboardingLanguage {
             .spacing(16.)
             .child(step_heading(
                 "SolaceClient",
-                t("oneclient.onboarding.welcome.subtitle"),
+                t("solace.onboarding.welcome.subtitle"),
             ))
             .child(
                 label()
-                    .text(t("oneclient.onboarding.language.choose"))
+                    .text(t("solace.onboarding.language.choose"))
                     .font_size(text_size(18.))
                     .font_weight(FontWeight::MEDIUM)
                     .color(colors::fg_primary()),
@@ -124,7 +124,7 @@ fn language_row(
         .maybe_child(coverage.map(|percentage| {
             label()
                 .text(tf(
-                    "oneclient.onboarding.language.localized",
+                    "solace.onboarding.language.localized",
                     &[&percentage],
                 ))
                 .font_size(text_size(13.))

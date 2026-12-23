@@ -63,9 +63,9 @@ impl Component for WorldInstallPrompt {
             }
             None => label()
                 .text(if query_is_loading(&worlds_query) {
-                    t("oneclient.browser.world_prompt.loading")
+                    t("solace.browser.world_prompt.loading")
                 } else {
-                    t("oneclient.browser.world_prompt.none")
+                    t("solace.browser.world_prompt.none")
                 })
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary())
@@ -91,22 +91,22 @@ impl Component for WorldInstallPrompt {
         };
 
         dialog(
-            t("oneclient.browser.world_prompt.title").to_string(),
-            t("oneclient.browser.world_prompt.description").to_string(),
+            t("solace.browser.world_prompt.title").to_string(),
+            t("solace.browser.world_prompt.description").to_string(),
             Some(control),
             move || pending.set(None),
             [
                 Button::new()
                     .secondary()
                     .on_press(move |_| pending.set(None))
-                    .text(t("oneclient.common.cancel"))
+                    .text(t("solace.common.cancel"))
                     .into_element(),
                 Button::new()
                     .primary()
                     .enabled(world.is_some())
                     .on_press(install)
                     .child(Icon::new(IconType::Download01).size(14.))
-                    .text(t("oneclient.common.install"))
+                    .text(t("solace.common.install"))
                     .into_element(),
             ],
         )

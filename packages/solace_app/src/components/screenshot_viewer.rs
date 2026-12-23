@@ -202,7 +202,7 @@ impl Component for ScreenshotViewer {
                                             })
                                             .child(Icon::new(IconType::Folder).size(14.))
                                             .text(t(
-                                                "oneclient.components.screenshot_viewer.open_in_folder",
+                                                "solace.components.screenshot_viewer.open_in_folder",
                                             )),
                                     )
                                     .child(
@@ -213,9 +213,9 @@ impl Component for ScreenshotViewer {
                                                     copy_path.clone(),
                                                 );
                                                 copy_dispatch
-                                                    .notify(t("oneclient.components.button.copied"))
+                                                    .notify(t("solace.components.button.copied"))
                                                     .body(t(
-                                                        "oneclient.components.screenshot_viewer.copied",
+                                                        "solace.components.screenshot_viewer.copied",
                                                     ))
                                                     .info()
                                                     .icon(IconType::ClipboardCheck)
@@ -223,7 +223,7 @@ impl Component for ScreenshotViewer {
                                                     .send();
                                             })
                                             .child(Icon::new(IconType::Copy01).size(14.))
-                                            .text(t("oneclient.common.copy")),
+                                            .text(t("solace.common.copy")),
                                     )
                                     .child(
                                         Button::new()
@@ -235,7 +235,7 @@ impl Component for ScreenshotViewer {
                                                 delete_close.call(());
                                             })
                                             .child(Icon::new(IconType::Trash01).size(14.))
-                                            .text(t("oneclient.common.delete")),
+                                            .text(t("solace.common.delete")),
                                     ),
                             ),
                     ),
@@ -265,7 +265,7 @@ pub fn screenshot_context_menu(
         Some(on_select) => ContextMenu::new(x, y)
             .action(
                 IconType::Check,
-                t("oneclient.components.screenshot_viewer.select"),
+                t("solace.components.screenshot_viewer.select"),
                 on_select,
             )
             .separator(),
@@ -274,25 +274,25 @@ pub fn screenshot_context_menu(
     context_menu
         .action(
             IconType::Folder,
-            t("oneclient.components.screenshot_viewer.open_in_folder"),
+            t("solace.components.screenshot_viewer.open_in_folder"),
             move |()| {
                 if let Some(dir) = open_path.parent() {
                     crate::platform::open_path(&dir.to_string_lossy());
                 }
             },
         )
-        .action(IconType::Copy01, t("oneclient.common.copy"), move |()| {
+        .action(IconType::Copy01, t("solace.common.copy"), move |()| {
             crate::platform::copy_image_to_clipboard(copy_path.clone());
             dispatch
-                .notify(t("oneclient.components.button.copied"))
-                .body(t("oneclient.components.screenshot_viewer.copied"))
+                .notify(t("solace.components.button.copied"))
+                .body(t("solace.components.screenshot_viewer.copied"))
                 .info()
                 .icon(IconType::ClipboardCheck)
                 .toast_only()
                 .send();
         })
         .separator()
-        .danger_action(IconType::Trash01, t("oneclient.common.delete"), move |()| {
+        .danger_action(IconType::Trash01, t("solace.common.delete"), move |()| {
             action.mutate(ScreenshotAction::Delete {
                 path: delete_path.clone(),
             });
@@ -368,7 +368,7 @@ fn header_row(
 
     if len > 1 {
         meta = tf(
-            "oneclient.components.screenshot_viewer.position",
+            "solace.components.screenshot_viewer.position",
             &[&(idx + 1), &len, &meta],
         );
     }
@@ -401,7 +401,7 @@ fn header_row(
             Button::new()
                 .ghost()
                 .icon()
-                .tooltip(t("oneclient.common.close"))
+                .tooltip(t("solace.common.close"))
                 .on_press(on_close)
                 .child(Icon::new(IconType::XClose).size(18.)),
         )

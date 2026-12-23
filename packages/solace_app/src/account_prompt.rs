@@ -137,31 +137,31 @@ fn switch_prompt(cluster: &str, last: &str, current: &str) -> Prompt<AccountAnsw
     let last = mark_nick(last);
     let current = mark_nick(current);
     Prompt::new(
-        t("oneclient.account_prompt.title"),
+        t("solace.account_prompt.title"),
         tf(
-            "oneclient.account_prompt.body",
+            "solace.account_prompt.body",
             &[&cluster, &last, &current],
         ),
     )
     .option(
         Choice::primary(
             ACCOUNT_CHOICE_SWITCH,
-            tf("oneclient.account_prompt.switch", &[&last]),
+            tf("solace.account_prompt.switch", &[&last]),
         ),
         AccountAnswer::Switch,
     )
     .option(
         Choice::new(
             "account.keep",
-            tf("oneclient.account_prompt.keep", &[&current]),
+            tf("solace.account_prompt.keep", &[&current]),
         ),
         AccountAnswer::Keep,
     )
     .option(
-        Choice::new(ACCOUNT_CHOICE_NEVER, t("oneclient.account_prompt.never")),
+        Choice::new(ACCOUNT_CHOICE_NEVER, t("solace.account_prompt.never")),
         AccountAnswer::Never,
     )
-    .dismiss(t("oneclient.account_prompt.cancel"))
+    .dismiss(t("solace.account_prompt.cancel"))
 }
 
 #[cfg(test)]

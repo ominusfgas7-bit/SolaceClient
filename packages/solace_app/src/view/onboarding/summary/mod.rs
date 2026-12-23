@@ -53,7 +53,7 @@ impl Component for OnboardingSummary {
         let reduce_motion = *selection.reduce_motion.read();
         let account_name = try_default_account(&account_query)
             .map(|account| account.username.clone())
-            .unwrap_or_else(|| t("oneclient.onboarding.summary.not_signed_in").to_string());
+            .unwrap_or_else(|| t("solace.onboarding.summary.not_signed_in").to_string());
 
         let import_dispatch = dispatch.clone();
         let import_folder = selection.import_folder;
@@ -74,12 +74,12 @@ impl Component for OnboardingSummary {
                             .and_then(|inst| matching_new_cluster_id(inst, &items))
                             .is_some();
                     let target = if dedicated {
-                        t("oneclient.onboarding.migration.target.dedicated.title")
+                        t("solace.onboarding.migration.target.dedicated.title")
                     } else {
-                        t("oneclient.onboarding.migration.target.shared.title")
+                        t("solace.onboarding.migration.target.shared.title")
                     };
                     let files = if is_vanilla {
-                        t("oneclient.onboarding.summary.minecraft_folder").to_string()
+                        t("solace.onboarding.summary.minecraft_folder").to_string()
                     } else {
                         folder
                     };
@@ -87,7 +87,7 @@ impl Component for OnboardingSummary {
                 }
                 None => (
                     source_name,
-                    t("oneclient.onboarding.summary.no_files").to_string(),
+                    t("solace.onboarding.summary.no_files").to_string(),
                     String::new(),
                 ),
             }

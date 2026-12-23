@@ -24,7 +24,7 @@ enum Issue {
     NoInternet,
     SignedOut,
     McAuthDown,
-    PolyfrostDown,
+    SolaceDown,
 }
 
 /// What the bar reacts to the network probe plus whether the active account
@@ -42,19 +42,19 @@ impl Issue {
             Self::NoInternet => !s.online,
             Self::SignedOut => c.signed_out_as.is_some(),
             Self::McAuthDown => s.online && !s.mc_auth_up,
-            Self::PolyfrostDown => s.online && !s.polyfrost_up,
+            Self::SolaceDown => s.online && !s.solace_up,
         }
     }
 
     fn message(self, c: &Conditions) -> String {
         match self {
-            Self::NoInternet => t("oneclient.components.status_bar.no_internet").to_string(),
+            Self::NoInternet => t("solace.components.status_bar.no_internet").to_string(),
             Self::SignedOut => match c.signed_out_as.as_deref() {
-                Some(name) => tf("oneclient.components.status_bar.signed_out", &[&name]),
-                None => t("oneclient.components.status_bar.signed_out_unknown").to_string(),
+                Some(name) => tf("solace.components.status_bar.signed_out", &[&name]),
+                None => t("solace.components.status_bar.signed_out_unknown").to_string(),
             },
-            Self::McAuthDown => t("oneclient.components.status_bar.mc_auth_down").to_string(),
-            Self::PolyfrostDown => t("oneclient.components.status_bar.polyfrost_down").to_string(),
+            Self::McAuthDown => t("solace.components.status_bar.mc_auth_down").to_string(),
+            Self::SolaceDown => t("solace.components.status_bar.solace_down").to_string(),
         }
     }
 
@@ -63,14 +63,14 @@ impl Issue {
             Self::NoInternet => IconType::Globe01,
             Self::SignedOut => IconType::Users01,
             Self::McAuthDown => IconType::AlertTriangle,
-            Self::PolyfrostDown => IconType::AlertCircle,
+            Self::SolaceDown => IconType::AlertCircle,
         }
     }
 
     fn background(self) -> Color {
         match self {
             Self::NoInternet | Self::SignedOut => colors::danger(),
-            Self::McAuthDown | Self::PolyfrostDown => AMBER,
+            Self::McAuthDown | Self::SolaceDown => AMBER,
         }
     }
 
@@ -89,7 +89,7 @@ fn active_issues(c: &Conditions) -> Vec<Issue> {
         Issue::NoInternet,
         Issue::SignedOut,
         Issue::McAuthDown,
-        Issue::PolyfrostDown,
+        Issue::SolaceDown,
     ]
     .into_iter()
     .filter(|i| i.is_active(c))
@@ -218,7 +218,7 @@ impl Component for StatusBanner {
                 })
                 .child(
                     label()
-                        .text(t("oneclient.components.status_bar.sign_in"))
+                        .text(t("solace.components.status_bar.sign_in"))
                         .font_size(text_size(12.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(Color::WHITE),

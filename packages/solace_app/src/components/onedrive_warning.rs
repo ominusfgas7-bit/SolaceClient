@@ -40,19 +40,19 @@ pub fn onedrive_warning(
                 )
                 .child(
                     label()
-                        .text(t("oneclient.components.onedrive_warning.title"))
+                        .text(t("solace.components.onedrive_warning.title"))
                         .font_size(text_size(16.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_primary()),
                 ),
         )
         .child(path_block(
-            t("oneclient.components.onedrive_warning.folder"),
+            t("solace.components.onedrive_warning.folder"),
             folder,
         ))
         .child(
             label()
-                .text(t("oneclient.components.onedrive_warning.body"))
+                .text(t("solace.components.onedrive_warning.body"))
                 .font_size(text_size(12.))
                 .max_lines(8)
                 .width(Size::fill())
@@ -68,13 +68,13 @@ pub fn onedrive_warning(
                     Button::new()
                         .secondary()
                         .on_press(move |_| on_continue.call(()))
-                        .text(t("oneclient.components.onedrive_warning.use_anyway")),
+                        .text(t("solace.components.onedrive_warning.use_anyway")),
                 )
                 .child(
                     Button::new()
                         .primary()
                         .on_press(move |_| on_back.call(()))
-                        .text(t("oneclient.components.onedrive_warning.choose_another")),
+                        .text(t("solace.components.onedrive_warning.choose_another")),
                 ),
         );
 

@@ -76,7 +76,7 @@ pub(super) fn sidebar(
                         )
                         .child(ProviderTag {
                             text: tf(
-                                "oneclient.browser.package.sidebar.provider",
+                                "solace.browser.package.sidebar.provider",
                                 &[&project.content_type, &project.provider],
                             ),
                             provider: project.provider,
@@ -105,7 +105,7 @@ pub(super) fn sidebar(
                                 .child(
                                     label()
                                         .text(tf(
-                                            "oneclient.browser.package.sidebar.downloads",
+                                            "solace.browser.package.sidebar.downloads",
                                             &[&abbreviate_number(project.downloads)],
                                         ))
                                         .font_size(text_size(11.))
@@ -138,23 +138,23 @@ pub(super) fn sidebar(
                 })
                 .child(Icon::new(IconType::Download01).size(14.))
                 .text(if installing && installer.add_to_cluster {
-                    t("oneclient.browser.package.sidebar.adding").to_string()
+                    t("solace.browser.package.sidebar.adding").to_string()
                 } else if installing {
-                    t("oneclient.browser.package.sidebar.installing").to_string()
+                    t("solace.browser.package.sidebar.installing").to_string()
                 } else if installer.add_to_cluster {
                     match &installer.cluster_name {
                         Some(name) => tf(
-                            "oneclient.browser.package.sidebar.add_to",
+                            "solace.browser.package.sidebar.add_to",
                             &[&shorten(name, BUTTON_NAME_CHARS, "\u{2026}")],
                         ),
-                        None => t("oneclient.browser.package.sidebar.add_to_this").to_string(),
+                        None => t("solace.browser.package.sidebar.add_to_this").to_string(),
                     }
                 } else if installer.modpack {
-                    t("oneclient.browser.package.sidebar.install_ellipsis").to_string()
+                    t("solace.browser.package.sidebar.install_ellipsis").to_string()
                 } else if have_latest {
-                    t("oneclient.browser.package.sidebar.latest_installed").to_string()
+                    t("solace.browser.package.sidebar.latest_installed").to_string()
                 } else {
-                    t("oneclient.browser.package.sidebar.install_latest").to_string()
+                    t("solace.browser.package.sidebar.install_latest").to_string()
                 })
                 .into_element(),
         })
@@ -173,7 +173,7 @@ pub(super) fn sidebar(
                     })
                     .size(14.),
                 )
-                .text(t("oneclient.browser.package.sidebar.add_to_instance"))
+                .text(t("solace.browser.package.sidebar.add_to_instance"))
                 .into_element()
         }))
         .maybe(
@@ -266,7 +266,7 @@ fn authors_card(project: &ProjectDetail, confirm: State<Option<String>>) -> impl
         vec![author_row(
             &ProjectMember {
                 name: project.author.clone(),
-                role: t("oneclient.browser.package.sidebar.author").to_string(),
+                role: t("solace.browser.package.sidebar.author").to_string(),
                 url: None,
                 avatar_url: None,
             },
@@ -279,7 +279,7 @@ fn authors_card(project: &ProjectDetail, confirm: State<Option<String>>) -> impl
             .map(|m| author_row(m, confirm))
             .collect()
     };
-    card(t("oneclient.browser.package.sidebar.authors"), rows)
+    card(t("solace.browser.package.sidebar.authors"), rows)
 }
 
 fn author_row(member: &ProjectMember, confirm: State<Option<String>>) -> Element {
@@ -359,35 +359,35 @@ fn details_card(project: &ProjectDetail) -> impl IntoElement {
     let mut rows: Vec<Element> = Vec::new();
     if !project.game_versions.is_empty() {
         rows.push(pill_detail(
-            t("oneclient.browser.package.sidebar.versions"),
+            t("solace.browser.package.sidebar.versions"),
             &newest_releases_first(&project.game_versions),
         ));
     }
     if !project.loaders.is_empty() {
         let loaders: Vec<String> = project.loaders.iter().map(|l| l.real_name()).collect();
         rows.push(pill_detail(
-            t("oneclient.browser.package.sidebar.loaders"),
+            t("solace.browser.package.sidebar.loaders"),
             &loaders,
         ));
     }
     if let Some(license) = &project.license {
         rows.push(detail_row(
             IconType::Key01,
-            t("oneclient.browser.package.sidebar.license"),
+            t("solace.browser.package.sidebar.license"),
             license,
         ));
     }
     rows.push(detail_row(
         IconType::Calendar,
-        t("oneclient.browser.package.sidebar.created"),
+        t("solace.browser.package.sidebar.created"),
         &project.created.format("%Y-%m-%d").to_string(),
     ));
     rows.push(detail_row(
         IconType::ClockRewind,
-        t("oneclient.browser.package.sidebar.updated"),
+        t("solace.browser.package.sidebar.updated"),
         &project.updated.format("%Y-%m-%d").to_string(),
     ));
-    card(t("oneclient.browser.package.sidebar.details"), rows)
+    card(t("solace.browser.package.sidebar.details"), rows)
 }
 
 fn newest_releases_first(versions: &[String]) -> Vec<String> {
@@ -449,7 +449,7 @@ fn links_card(links: &[(String, String)], confirm: State<Option<String>>) -> imp
         .iter()
         .map(|(lbl, url)| link_row(lbl.clone(), url.clone(), confirm))
         .collect();
-    card_spaced(t("oneclient.browser.package.sidebar.links"), rows, 2.)
+    card_spaced(t("solace.browser.package.sidebar.links"), rows, 2.)
 }
 
 fn link_row(label_text: String, url: String, confirm: State<Option<String>>) -> Element {

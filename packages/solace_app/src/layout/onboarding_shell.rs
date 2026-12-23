@@ -137,7 +137,7 @@ fn copyright(opacity: f32) -> impl IntoElement {
         .opacity(opacity)
         .child(
             label()
-                .text(t("oneclient.layout.onboarding.copyright"))
+                .text(t("solace.layout.onboarding.copyright"))
                 .font_size(text_size(11.))
                 .color(colors::fg_secondary()),
         )

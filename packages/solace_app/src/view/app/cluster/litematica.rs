@@ -34,9 +34,9 @@ fn pick_and_add(
 ) {
     spawn(async move {
         let Some(handles) = rfd::AsyncFileDialog::new()
-            .set_title(t("oneclient.cluster.litematica.picker.title"))
+            .set_title(t("solace.cluster.litematica.picker.title"))
             .add_filter(
-                t("oneclient.cluster.litematica.picker.filter"),
+                t("solace.cluster.litematica.picker.filter"),
                 &["litematic", "schematic", "nbt"],
             )
             .pick_files()
@@ -47,7 +47,7 @@ fn pick_and_add(
         let files: Vec<PathBuf> = handles.iter().map(|h| h.path().to_path_buf()).collect();
         spawn_world_task(
             dispatch,
-            t("oneclient.cluster.litematica.add_failed"),
+            t("solace.cluster.litematica.add_failed"),
             async move {
                 crate::launcher::off_ui_blocking(move || {
                     solace_core::add_schematics(&cluster, &files)
@@ -63,7 +63,7 @@ fn pick_and_add(
 fn delete(path: PathBuf, query: freya::query::UseQuery<ClusterSchematicsQuery>, dispatch: Actions) {
     spawn_world_task(
         dispatch,
-        t("oneclient.cluster.litematica.delete_failed"),
+        t("solace.cluster.litematica.delete_failed"),
         async move {
             crate::launcher::off_ui_blocking(move || solace_core::delete_schematic(&path))
                 .await?;
@@ -104,9 +104,9 @@ impl Component for ClusterLitematica {
                 .child(
                     label()
                         .text(if query_is_loading(&query) {
-                            t("oneclient.cluster.litematica.loading")
+                            t("solace.cluster.litematica.loading")
                         } else {
-                            t("oneclient.cluster.litematica.empty")
+                            t("solace.cluster.litematica.empty")
                         })
                         .font_size(text_size(13.))
                         .color(colors::fg_secondary()),
@@ -140,11 +140,11 @@ impl Component for ClusterLitematica {
             ContextMenu::new(x, y)
                 .action(
                     IconType::Folder,
-                    t("oneclient.cluster.litematica.open_in_folder"),
+                    t("solace.cluster.litematica.open_in_folder"),
                     move |()| crate::platform::reveal_file(open_path.clone()),
                 )
                 .separator()
-                .danger_action(IconType::Trash01, t("oneclient.common.delete"), move |()| {
+                .danger_action(IconType::Trash01, t("solace.common.delete"), move |()| {
                     delete(path.clone(), query, menu_dispatch.clone())
                 })
                 .on_close(move |_| menu.set(None))
@@ -167,7 +167,7 @@ impl Component for ClusterLitematica {
                             .child(
                                 rect().width(Size::flex(1.0)).child(
                                     label()
-                                        .text(t("oneclient.cluster.litematica.title"))
+                                        .text(t("solace.cluster.litematica.title"))
                                         .font_size(text_size(20.))
                                         .font_weight(FontWeight::SEMI_BOLD)
                                         .color(colors::fg_primary()),
@@ -191,7 +191,7 @@ impl Component for ClusterLitematica {
                                             })
                                             .child(Icon::new(IconType::FilePlus02).size(14.))
                                             .text(t(
-                                                "oneclient.cluster.package_manager.add_from_file",
+                                                "solace.cluster.package_manager.add_from_file",
                                             )),
                                     ),
                             ),
@@ -275,7 +275,7 @@ impl Component for SchematicRow {
                     .ghost()
                     .small()
                     .icon()
-                    .tooltip(t("oneclient.common.delete"))
+                    .tooltip(t("solace.common.delete"))
                     .on_press(move |_| on_delete.call(()))
                     .child(Icon::new(IconType::Trash01).size(14.)),
             )

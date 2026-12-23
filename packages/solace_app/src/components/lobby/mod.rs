@@ -294,16 +294,16 @@ pub async fn refresh(mut state: State<LobbyState>) {
 fn announce(notice: Notice, dispatch: &Actions) {
     let (title, body) = match notice {
         Notice::Kicked => (
-            t("oneclient.components.lobby.toast.you_were_kicked"),
-            t("oneclient.components.lobby.toast.you_were_kicked_body"),
+            t("solace.components.lobby.toast.you_were_kicked"),
+            t("solace.components.lobby.toast.you_were_kicked_body"),
         ),
         Notice::Disbanded => (
-            t("oneclient.components.lobby.toast.disbanded_by_leader"),
-            t("oneclient.components.lobby.toast.disbanded_by_leader_body"),
+            t("solace.components.lobby.toast.disbanded_by_leader"),
+            t("solace.components.lobby.toast.disbanded_by_leader_body"),
         ),
         Notice::PartyLost => (
-            t("oneclient.components.lobby.toast.party_lost"),
-            t("oneclient.components.lobby.toast.party_lost_body"),
+            t("solace.components.lobby.toast.party_lost"),
+            t("solace.components.lobby.toast.party_lost_body"),
         ),
         Notice::Invited(sender) => {
             if dispatch.station().peek().chat.is_blocked(sender) {
@@ -314,8 +314,8 @@ fn announce(notice: Notice, dispatch: &Actions) {
             spawn(async move {
                 let name = player_name(sender).await;
                 dispatch
-                    .notify(tf("oneclient.components.lobby.toast.invite_received", &[&name]))
-                    .body(t("oneclient.components.lobby.toast.invite_received_body"))
+                    .notify(tf("solace.components.lobby.toast.invite_received", &[&name]))
+                    .body(t("solace.components.lobby.toast.invite_received_body"))
                     .info()
                     .icon(IconType::Users01)
                     .toast_only()
@@ -355,9 +355,9 @@ async fn lobby_account() -> Result<MinecraftAccount, (Option<Uuid>, String)> {
     }
     .filter(MinecraftAccount::is_microsoft)
     .filter(|_| allowed)
-    .ok_or_else(|| (None, t("oneclient.wardrobe.account.signed_out").to_string()))?;
+    .ok_or_else(|| (None, t("solace.wardrobe.account.signed_out").to_string()))?;
     if account.needs_sign_in() || account.access_token.is_empty() {
-        return Err((None, t("oneclient.wardrobe.account.needs_sign_in").into()));
+        return Err((None, t("solace.wardrobe.account.needs_sign_in").into()));
     }
     Ok(account)
 }
@@ -400,7 +400,7 @@ pub fn act<T, F, Fut>(
             }
             Err(err) => {
                 dispatch
-                    .notify(t("oneclient.components.lobby.toast.failed"))
+                    .notify(t("solace.components.lobby.toast.failed"))
                     .body(err)
                     .error()
                     .toast_only()
@@ -445,7 +445,7 @@ impl QueryCapability for FriendsQuery {
         crate::launcher::off_ui(async {
             party_account().await?;
             let client = solace_polyplus::client()
-                .ok_or_else(|| t("oneclient.chat.errors.unavailable").to_string())?;
+                .ok_or_else(|| t("solace.chat.errors.unavailable").to_string())?;
             let friends = client.friends().await.map_err(party_message)?;
             let players: Vec<Uuid> = friends.iter().map(|friend| friend.player).collect();
             let names: HashMap<Uuid, String> = client

@@ -204,7 +204,7 @@ fn empty_state() -> Element {
         .spacing(12.)
         .child(
             label()
-                .text(t("oneclient.components.version_art_gallery.error"))
+                .text(t("solace.components.version_art_gallery.error"))
                 .font_size(text_size(13.))
                 .color(colors::fg_secondary()),
         )
@@ -217,7 +217,7 @@ fn empty_state() -> Element {
                         refresh_version_art_gallery().await;
                     });
                 })
-                .text(t("oneclient.common.try_again")),
+                .text(t("solace.common.try_again")),
         )
         .into_element()
 }
@@ -237,14 +237,14 @@ fn header(on_close: impl FnMut(Event<PressEventData>) + 'static) -> Element {
                 .spacing(5.)
                 .child(
                     label()
-                        .text(t("oneclient.components.version_art_gallery.title"))
+                        .text(t("solace.components.version_art_gallery.title"))
                         .font_size(text_size(20.))
                         .font_weight(FontWeight::SEMI_BOLD)
                         .color(colors::fg_primary()),
                 )
                 .child(
                     label()
-                        .text(t("oneclient.components.version_art_gallery.description"))
+                        .text(t("solace.components.version_art_gallery.description"))
                         .font_size(text_size(13.))
                         .line_height(1.35)
                         .color(colors::fg_secondary()),
@@ -254,7 +254,7 @@ fn header(on_close: impl FnMut(Event<PressEventData>) + 'static) -> Element {
             Button::new()
                 .ghost()
                 .icon()
-                .alt(t("oneclient.common.close"))
+                .alt(t("solace.common.close"))
                 .on_press(on_close)
                 .child(Icon::new(IconType::XClose).size(16.)),
         )
@@ -268,7 +268,7 @@ fn footer(
     let (note, note_color) = match failure {
         Some(message) => (message, colors::danger()),
         None => (
-            t("oneclient.components.version_art_gallery.pin_note").to_string(),
+            t("solace.components.version_art_gallery.pin_note").to_string(),
             colors::fg_secondary(),
         ),
     };
@@ -303,7 +303,7 @@ fn footer(
             Button::new()
                 .ghost()
                 .on_press(on_close)
-                .text(t("oneclient.common.cancel")),
+                .text(t("solace.common.cancel")),
         )
         .into_element()
 }

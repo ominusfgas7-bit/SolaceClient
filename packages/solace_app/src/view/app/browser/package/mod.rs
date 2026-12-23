@@ -437,7 +437,7 @@ impl Component for BrowserPackage {
                     .maybe_child(search_override.map(|o| {
                         label()
                             .text(tf(
-                                "oneclient.browser.package.override_active",
+                                "solace.browser.package.override_active",
                                 &[&override_summary(&o, uses_loader(content_type))],
                             ))
                             .font_size(text_size(12.))

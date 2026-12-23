@@ -497,7 +497,7 @@ async fn add_polyplus(actions: &Actions, invite_id: i32) -> bool {
         if newest.uses_bundles() {
             let session = solace_events::GroupedProgressSession::start(
                 &state.services.events,
-                tf("oneclient.mutations.setting_up", &[&newest.name]),
+                tf("solace.mutations.setting_up", &[&newest.name]),
             );
             if let Err(err) = solace_content::bundles::install_cluster_bundles(
                 newest.id,
@@ -565,8 +565,8 @@ async fn add_polyplus(actions: &Actions, invite_id: i32) -> bool {
         Err(err) => {
             tracing::error!("could not add Poly+ for a world invite: {err:#}");
             actions
-                .notify(t("oneclient.components.invite_join.polyplus_failed"))
-                .body(t("oneclient.components.invite_join.polyplus_failed_body"))
+                .notify(t("solace.components.invite_join.polyplus_failed"))
+                .body(t("solace.components.invite_join.polyplus_failed_body"))
                 .error()
                 .toast_only()
                 .send();
@@ -600,8 +600,8 @@ pub async fn start_invite_join(actions: Actions, invite_id: i32) {
         Ok(Some(game)) => game,
         Ok(None) => {
             actions
-                .notify(t("oneclient.components.invite_join.expired"))
-                .body(t("oneclient.components.invite_join.expired_body"))
+                .notify(t("solace.components.invite_join.expired"))
+                .body(t("solace.components.invite_join.expired_body"))
                 .error()
                 .toast_only()
                 .send();
@@ -624,8 +624,8 @@ pub async fn start_invite_join(actions: Actions, invite_id: i32) {
         .any(|id| station.peek().game.is_active(*id))
     {
         actions
-            .notify(t("oneclient.components.invite_join.running_title"))
-            .body(t("oneclient.components.invite_join.running_body"))
+            .notify(t("solace.components.invite_join.running_title"))
+            .body(t("solace.components.invite_join.running_body"))
             .send();
         return;
     }
@@ -659,8 +659,8 @@ pub async fn start_invite_join(actions: Actions, invite_id: i32) {
         },
         InviteJoin::Unknown => {
             actions
-                .notify(t("oneclient.components.invite_join.unknown_title"))
-                .body(t("oneclient.components.invite_join.unknown_body"))
+                .notify(t("solace.components.invite_join.unknown_title"))
+                .body(t("solace.components.invite_join.unknown_body"))
                 .send();
             return;
         }
@@ -707,7 +707,7 @@ pub async fn load_messages(station: Station, group_id: i32) {
             .clone()
             .write_channel(AppChannel::Chat)
             .chat
-            .fail_thread_load(group_id, t("oneclient.chat.errors.unavailable").to_string());
+            .fail_thread_load(group_id, t("solace.chat.errors.unavailable").to_string());
         return;
     };
 
@@ -1080,7 +1080,7 @@ impl ChatJob {
                 let Some(client) = client() else {
                     settle_friend_request(
                         station,
-                        FriendRequestStatus::Failed(t("oneclient.chat.errors.unavailable").into()),
+                        FriendRequestStatus::Failed(t("solace.chat.errors.unavailable").into()),
                     );
                     return;
                 };
@@ -1090,7 +1090,7 @@ impl ChatJob {
                         settle_friend_request(
                             station,
                             FriendRequestStatus::Failed(tf(
-                                "oneclient.chat.errors.already_friends",
+                                "solace.chat.errors.already_friends",
                                 &[&username],
                             )),
                         );
@@ -1101,7 +1101,7 @@ impl ChatJob {
                         settle_friend_request(
                             station,
                             FriendRequestStatus::Failed(tf(
-                                "oneclient.chat.errors.no_player",
+                                "solace.chat.errors.no_player",
                                 &[&username],
                             )),
                         );
@@ -1299,20 +1299,20 @@ pub async fn notify_chat(actions: Actions, toast: ChatToast) {
             ..
         } => (
             match group_name {
-                Some(group) => tf("oneclient.chat.notify.group_message", &[&name, &group]),
+                Some(group) => tf("solace.chat.notify.group_message", &[&name, &group]),
                 None => name,
             },
             preview(&content),
             true,
         ),
         ChatToast::Invite { .. } => (
-            tf("oneclient.chat.notify.invite", &[&name]),
-            t("oneclient.chat.notify.invite_body").to_string(),
+            tf("solace.chat.notify.invite", &[&name]),
+            t("solace.chat.notify.invite_body").to_string(),
             false,
         ),
         ChatToast::FriendRequest { .. } => (
-            tf("oneclient.chat.notify.friend_request", &[&name]),
-            t("oneclient.chat.notify.friend_request_body").to_string(),
+            tf("solace.chat.notify.friend_request", &[&name]),
+            t("solace.chat.notify.friend_request_body").to_string(),
             false,
         ),
     };
@@ -1322,7 +1322,7 @@ pub async fn notify_chat(actions: Actions, toast: ChatToast) {
         .body(body)
         .icon(IconType::MessageTextSquare01)
         .action(crate::notifications::NotificationAction {
-            label: t("oneclient.chat.notify.open").to_string(),
+            label: t("solace.chat.notify.open").to_string(),
             kind: crate::notifications::NotificationActionKind::OpenChat(group_id),
         });
 

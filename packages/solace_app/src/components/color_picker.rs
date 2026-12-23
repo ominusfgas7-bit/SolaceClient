@@ -193,7 +193,7 @@ impl Component for ColorPicker {
                 .cross_align(Alignment::Center)
                 .child(
                     label()
-                        .text(t("oneclient.components.color_picker.title"))
+                        .text(t("solace.components.color_picker.title"))
                         .font_size(text_size(14.))
                         .color(colors::fg_primary()),
                 )
@@ -201,7 +201,7 @@ impl Component for ColorPicker {
                     Button::new()
                         .ghost()
                         .icon()
-                        .alt(t("oneclient.common.close"))
+                        .alt(t("solace.common.close"))
                         .on_press({
                             let mut close = close.clone();
                             move |_| close()

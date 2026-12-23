@@ -44,32 +44,32 @@ const RIGHT_COLUMN_MIN_WIDTH: f32 = 320.;
 
 pub(super) fn categories() -> [(CosmeticType, &'static str); 12] {
     [
-        (CosmeticType::Cape, t("oneclient.wardrobe.category.cape")),
+        (CosmeticType::Cape, t("solace.wardrobe.category.cape")),
         (
             CosmeticType::Backpack,
-            t("oneclient.wardrobe.category.back"),
+            t("solace.wardrobe.category.back"),
         ),
         (
             CosmeticType::Glasses,
-            t("oneclient.wardrobe.category.glasses"),
+            t("solace.wardrobe.category.glasses"),
         ),
-        (CosmeticType::Wings, t("oneclient.wardrobe.category.wings")),
-        (CosmeticType::Glove, t("oneclient.wardrobe.category.glove")),
-        (CosmeticType::Hat, t("oneclient.wardrobe.category.hat")),
-        (CosmeticType::Aura, t("oneclient.wardrobe.category.aura")),
-        (CosmeticType::Boots, t("oneclient.wardrobe.category.boots")),
+        (CosmeticType::Wings, t("solace.wardrobe.category.wings")),
+        (CosmeticType::Glove, t("solace.wardrobe.category.glove")),
+        (CosmeticType::Hat, t("solace.wardrobe.category.hat")),
+        (CosmeticType::Aura, t("solace.wardrobe.category.aura")),
+        (CosmeticType::Boots, t("solace.wardrobe.category.boots")),
         (
             CosmeticType::Shoulder,
-            t("oneclient.wardrobe.category.shoulder"),
+            t("solace.wardrobe.category.shoulder"),
         ),
-        (CosmeticType::Pet, t("oneclient.wardrobe.category.pet")),
+        (CosmeticType::Pet, t("solace.wardrobe.category.pet")),
         (
             CosmeticType::Nameplate,
-            t("oneclient.wardrobe.category.nameplate"),
+            t("solace.wardrobe.category.nameplate"),
         ),
         (
             CosmeticType::Effect,
-            t("oneclient.wardrobe.category.effect"),
+            t("solace.wardrobe.category.effect"),
         ),
     ]
 }
@@ -91,17 +91,17 @@ fn section_tabs() -> [(Section, &'static str, IconType); 3] {
     [
         (
             Section::Cosmetics,
-            t("oneclient.wardrobe.section.cosmetics"),
+            t("solace.wardrobe.section.cosmetics"),
             IconType::Colors,
         ),
         (
             Section::Outfits,
-            t("oneclient.wardrobe.section.outfits"),
+            t("solace.wardrobe.section.outfits"),
             IconType::Users01,
         ),
         (
             Section::Skins,
-            t("oneclient.wardrobe.section.skins"),
+            t("solace.wardrobe.section.skins"),
             IconType::Brush01,
         ),
     ]
@@ -119,11 +119,11 @@ pub(super) enum Sort {
 impl Sort {
     fn label(self) -> &'static str {
         match self {
-            Self::Popular => t("oneclient.wardrobe.sort.popular"),
-            Self::Newest => t("oneclient.wardrobe.sort.newest"),
-            Self::PriceLow => t("oneclient.wardrobe.sort.price_low"),
-            Self::PriceHigh => t("oneclient.wardrobe.sort.price_high"),
-            Self::Name => t("oneclient.wardrobe.sort.name"),
+            Self::Popular => t("solace.wardrobe.sort.popular"),
+            Self::Newest => t("solace.wardrobe.sort.newest"),
+            Self::PriceLow => t("solace.wardrobe.sort.price_low"),
+            Self::PriceHigh => t("solace.wardrobe.sort.price_high"),
+            Self::Name => t("solace.wardrobe.sort.name"),
         }
     }
 
@@ -530,23 +530,23 @@ impl WardrobeData {
 
 pub(super) fn type_label(kind: CosmeticType) -> &'static str {
     match kind {
-        CosmeticType::Emote => t("oneclient.wardrobe.type.emote"),
+        CosmeticType::Emote => t("solace.wardrobe.type.emote"),
         _ => categories()
             .into_iter()
             .find(|(category, _)| *category == kind)
-            .map_or(t("oneclient.wardrobe.type.cosmetic"), |(_, label)| label),
+            .map_or(t("solace.wardrobe.type.cosmetic"), |(_, label)| label),
     }
 }
 
 pub(super) fn collection_label(kind: CosmeticType) -> String {
-    tf("oneclient.wardrobe.collection", &[&type_label(kind)])
+    tf("solace.wardrobe.collection", &[&type_label(kind)])
 }
 
 pub(super) fn cosmetic_count_label(count: usize) -> String {
     match count {
-        0 => t("oneclient.wardrobe.cosmetic_count.none").into(),
-        1 => tf("oneclient.wardrobe.cosmetic_count.one", &[&count]),
-        n => tf("oneclient.wardrobe.cosmetic_count.other", &[&n]),
+        0 => t("solace.wardrobe.cosmetic_count.none").into(),
+        1 => tf("solace.wardrobe.cosmetic_count.one", &[&count]),
+        n => tf("solace.wardrobe.cosmetic_count.other", &[&n]),
     }
 }
 
@@ -767,9 +767,9 @@ pub(super) fn variant_options(group: &CosmeticGroup) -> Vec<(String, Pick)> {
         }
         if let (Some((_, _, left)), Some((_, _, right))) = (left, right) {
             let label = if rest.is_empty() {
-                t("oneclient.wardrobe.preview.both").to_string()
+                t("solace.wardrobe.preview.both").to_string()
             } else {
-                tf("oneclient.wardrobe.preview.both_named", &[&rest])
+                tf("solace.wardrobe.preview.both_named", &[&rest])
             };
             out.push((
                 label,
@@ -805,7 +805,7 @@ pub(super) fn toggle_owned(
     let worn = data.worn(group);
     let pick = data.resolved_pick(group);
     if pick.is_empty() {
-        return Err(tf("oneclient.wardrobe.error.cannot_equip", &[&group.name]));
+        return Err(tf("solace.wardrobe.error.cannot_equip", &[&group.name]));
     }
     let changes = if worn == pick {
         worn.iter().map(|(slot, _)| (*slot, None)).collect()
@@ -859,7 +859,7 @@ pub(super) fn perform_then(
     on_ok: impl FnOnce() + 'static,
 ) {
     if mutation_is_running(&action) {
-        status.set(Some(t("oneclient.wardrobe.status.busy").into()));
+        status.set(Some(t("solace.wardrobe.status.busy").into()));
         return;
     }
     if let Some(pending) = keys.pending() {
@@ -892,17 +892,17 @@ pub(super) fn add_to_cart(
     let key = cart_key(variant.id);
     let name = cart_name(item, variant);
     if already_owned {
-        status.set(Some(tf("oneclient.wardrobe.cart.already_owned", &[&name])));
+        status.set(Some(tf("solace.wardrobe.cart.already_owned", &[&name])));
         return;
     }
     if cart.read().iter().any(|entry| entry.key == key) {
         status.set(Some(tf(
-            "oneclient.wardrobe.cart.already_in_cart",
+            "solace.wardrobe.cart.already_in_cart",
             &[&name],
         )));
         return;
     }
-    status.set(Some(tf("oneclient.wardrobe.cart.adding", &[&name])));
+    status.set(Some(tf("solace.wardrobe.cart.adding", &[&name])));
     let description = item.description.clone();
     let base_price = item.base_price;
     let final_price = item.final_price();
@@ -929,9 +929,9 @@ pub(super) fn add_to_cart(
                         cover_asset_id,
                     });
                 }
-                tf("oneclient.wardrobe.cart.added", &[&name])
+                tf("solace.wardrobe.cart.added", &[&name])
             }
-            Ok(None) => tf("oneclient.wardrobe.not_purchasable", &[&name]),
+            Ok(None) => tf("solace.wardrobe.not_purchasable", &[&name]),
             Err(err) => plus_message(err),
         };
         report(status, message);
@@ -951,11 +951,11 @@ impl Component for Wardrobe {
                 account: account.id,
             }
             .into_element(),
-            Some(_) => centered_note(t("oneclient.wardrobe.account.not_microsoft")),
+            Some(_) => centered_note(t("solace.wardrobe.account.not_microsoft")),
             None if query_is_loading(&current) => {
-                centered_spinner(t("oneclient.wardrobe.account.loading"))
+                centered_spinner(t("solace.wardrobe.account.loading"))
             }
-            None => centered_note(t("oneclient.wardrobe.account.signed_out")),
+            None => centered_note(t("solace.wardrobe.account.signed_out")),
         };
 
         rect().width(Size::fill()).height(Size::fill()).child(body)
@@ -1144,7 +1144,7 @@ impl Component for WardrobeBody {
                 .function(Function::Cubic)
         });
         if loading {
-            return centered_spinner(t("oneclient.wardrobe.page.loading"));
+            return centered_spinner(t("solace.wardrobe.page.loading"));
         }
 
         let current_section = if data.plus_available() {
@@ -1172,7 +1172,7 @@ impl Component for WardrobeBody {
         {
             blocks.insert(
                 0,
-                Block::notice(tf("oneclient.wardrobe.plus_refresh_failed", &[error])),
+                Block::notice(tf("solace.wardrobe.plus_refresh_failed", &[error])),
             );
         }
         let layout = Rc::new(layout(blocks, data.grid_width));
@@ -1248,8 +1248,8 @@ impl Component for WardrobeBody {
         let mut selection = shared.selection;
         let confirm_overlay = deleting.read().clone().map(|(picked, name, keys)| {
             confirm_dialog(
-                tf("oneclient.wardrobe.delete.title", &[&name]),
-                t("oneclient.wardrobe.delete.body").to_string(),
+                tf("solace.wardrobe.delete.title", &[&name]),
+                t("solace.wardrobe.delete.body").to_string(),
                 move || deleting.set(None),
                 move || {
                     deleting.set(None);
@@ -1283,7 +1283,7 @@ impl Component for WardrobeBody {
                             .cross_align(Alignment::Center)
                             .child(
                                 label()
-                                    .text(t("oneclient.wardrobe.title"))
+                                    .text(t("solace.wardrobe.title"))
                                     .width(Size::flex(1.0))
                                     .font_size(text_size(24.))
                                     .font_weight(FontWeight::SEMI_BOLD)
@@ -1386,14 +1386,14 @@ impl Component for StoreSearch {
             if searching && results.is_empty() {
                 rows = rows.child(search_note(
                     Some(Spinner::new(14.).into_element()),
-                    t("oneclient.wardrobe.search.searching").to_string(),
+                    t("solace.wardrobe.search.searching").to_string(),
                 ));
             } else if let Some(error) = query_error(&suggestions).filter(|_| results.is_empty()) {
                 rows = rows.child(search_note(None, error));
             } else if results.is_empty() {
                 rows = rows.child(search_note(
                     None,
-                    tf("oneclient.wardrobe.search.no_results", &[&text]),
+                    tf("solace.wardrobe.search.no_results", &[&text]),
                 ));
             } else {
                 let ctx = GridCtx {
@@ -1419,7 +1419,7 @@ impl Component for StoreSearch {
                         .on_press(move |_| open.set(false))
                         .child(
                             label()
-                                .text(tf("oneclient.wardrobe.search.see_all", &[&text]))
+                                .text(tf("solace.wardrobe.search.see_all", &[&text]))
                                 .max_lines(1)
                                 .text_overflow(TextOverflow::Ellipsis)
                                 .font_size(text_size(12.))
@@ -1466,7 +1466,7 @@ impl Component for StoreSearch {
                         TextInput::new(query)
                             .search()
                             .clearable()
-                            .placeholder(t("oneclient.wardrobe.search"))
+                            .placeholder(t("solace.wardrobe.search"))
                             .width(Size::fill())
                             .height(Size::px(SEARCH_HEIGHT))
                             .on_submit(move |_| open.set(false))
@@ -1540,7 +1540,7 @@ impl Component for RedeemGiftCode {
                 .child(
                     TextInput::new(code)
                         .auto_focus(true)
-                        .placeholder(t("oneclient.wardrobe.redeem.placeholder"))
+                        .placeholder(t("solace.wardrobe.redeem.placeholder"))
                         .font_family(crate::theme::mono_font())
                         .font_size(text_size(22.))
                         .width(Size::fill())
@@ -1549,7 +1549,7 @@ impl Component for RedeemGiftCode {
                 .maybe_child(message.read().clone().map(|text| {
                     let color = if redeemed() {
                         colors::success()
-                    } else if text == t("oneclient.wardrobe.pending.redeeming") {
+                    } else if text == t("solace.wardrobe.pending.redeeming") {
                         colors::fg_secondary()
                     } else {
                         colors::danger()
@@ -1557,21 +1557,21 @@ impl Component for RedeemGiftCode {
                     label().text(text).font_size(text_size(12.)).color(color)
                 }));
             dialog(
-                t("oneclient.wardrobe.redeem.title").into(),
-                t("oneclient.wardrobe.redeem.body").into(),
+                t("solace.wardrobe.redeem.title").into(),
+                t("solace.wardrobe.redeem.body").into(),
                 Some(control.into_element()),
                 close,
                 [
                     Button::new()
                         .secondary()
                         .on_press(move |_| close())
-                        .text(t("oneclient.common.cancel"))
+                        .text(t("solace.common.cancel"))
                         .into_element(),
                     Button::new()
                         .primary()
                         .enabled(!code.read().trim().is_empty())
                         .on_press(move |_| submit())
-                        .text(t("oneclient.wardrobe.redeem"))
+                        .text(t("solace.wardrobe.redeem"))
                         .into_element(),
                 ],
             )
@@ -1584,7 +1584,7 @@ impl Component for RedeemGiftCode {
                     .primary()
                     .height(Size::px(SEARCH_HEIGHT))
                     .on_press(move |_| open.set(true))
-                    .text(t("oneclient.wardrobe.redeem")),
+                    .text(t("solace.wardrobe.redeem")),
             )
             .maybe_child(modal)
     }
@@ -1847,9 +1847,9 @@ impl Header {
                     .secondary()
                     .icon()
                     .tooltip(if history {
-                        t("oneclient.wardrobe.history.back")
+                        t("solace.wardrobe.history.back")
                     } else {
-                        t("oneclient.wardrobe.history.title")
+                        t("solace.wardrobe.history.title")
                     })
                     .on_press(move |_| {
                         let open = !*show_history.read();
@@ -1868,14 +1868,14 @@ impl Header {
                 Button::new()
                     .secondary()
                     .icon()
-                    .tooltip(t("oneclient.wardrobe.refresh.tooltip"))
+                    .tooltip(t("solace.wardrobe.refresh.tooltip"))
                     .enabled(!*refreshing.read())
                     .on_press(move |_| {
                         if *refreshing.peek() {
                             return;
                         }
                         refreshing.set(true);
-                        status.set(Some(t("oneclient.wardrobe.refresh.running").into()));
+                        status.set(Some(t("solace.wardrobe.refresh.running").into()));
                         spawn(async move {
                             invalidate_wardrobe_queries().await;
                             let Some(mut refreshing) = refreshing.try_write() else {
@@ -1887,9 +1887,9 @@ impl Header {
                                 status,
                                 match queries.error() {
                                     Some(error) => {
-                                        tf("oneclient.wardrobe.refresh.failed", &[&error])
+                                        tf("solace.wardrobe.refresh.failed", &[&error])
                                     }
-                                    None => t("oneclient.wardrobe.refresh.done").into(),
+                                    None => t("solace.wardrobe.refresh.done").into(),
                                 },
                             );
                         });
@@ -1903,7 +1903,7 @@ impl Header {
                         let open = !*show_cart.read();
                         show_cart.set(open);
                     })
-                    .text(tf("oneclient.wardrobe.cart.button", &[&cart_size]))
+                    .text(tf("solace.wardrobe.cart.button", &[&cart_size]))
             }));
 
         let left = if history {
@@ -1911,7 +1911,7 @@ impl Header {
                 .width(Size::flex(1.0))
                 .child(
                     label()
-                        .text(t("oneclient.wardrobe.history.title"))
+                        .text(t("solace.wardrobe.history.title"))
                         .font_size(text_size(14.))
                         .font_weight(FontWeight::MEDIUM)
                         .color(colors::fg_primary()),
@@ -2224,9 +2224,9 @@ impl GridCtx<'_> {
 
 fn equip_strip(equipped: bool) -> (&'static str, IconType) {
     if equipped {
-        (t("oneclient.wardrobe.action.equipped"), IconType::Check)
+        (t("solace.wardrobe.action.equipped"), IconType::Check)
     } else {
-        (t("oneclient.wardrobe.action.equip"), IconType::Plus)
+        (t("solace.wardrobe.action.equip"), IconType::Plus)
     }
 }
 
@@ -2237,8 +2237,8 @@ fn featured_rows(ctx: &GridCtx) -> Vec<Block> {
     };
     let mut out = Vec::new();
     for (text, items) in [
-        (t("oneclient.wardrobe.featured.popular"), &store.popular),
-        (t("oneclient.wardrobe.featured.new"), &store.newest),
+        (t("solace.wardrobe.featured.popular"), &store.popular),
+        (t("solace.wardrobe.featured.new"), &store.newest),
     ] {
         let cards: Vec<Card> = items
             .iter()
@@ -2257,7 +2257,7 @@ fn featured_rows(ctx: &GridCtx) -> Vec<Block> {
         .map(|bundle| Card::Bundle(bundle.id))
         .collect();
     if !bundles.is_empty() {
-        out.push(ctx.anchor(t("oneclient.wardrobe.featured.bundles")));
+        out.push(ctx.anchor(t("solace.wardrobe.featured.bundles")));
         out.push(ctx.grid(bundles));
     }
     out
@@ -2271,7 +2271,7 @@ fn owned_then_shop(owned: Vec<Card>, shop: Vec<Card>) -> Vec<Block> {
     }
     if !shop.is_empty() {
         out.push(Block::fixed(
-            store_label(t("oneclient.wardrobe.store.section")),
+            store_label(t("solace.wardrobe.store.section")),
             STORE_LABEL_HEIGHT,
         ));
         out.push(Block::Cards(shop));
@@ -2318,7 +2318,7 @@ fn cosmetics_content(ctx: &GridCtx) -> Vec<Block> {
             shop.iter().map(|item| Card::Shop(item.id)).collect(),
         ));
         if missing {
-            out.push(Block::notice(t("oneclient.wardrobe.store.unreachable")));
+            out.push(Block::notice(t("solace.wardrobe.store.unreachable")));
         }
     }
 
@@ -2335,18 +2335,18 @@ fn cosmetics_content(ctx: &GridCtx) -> Vec<Block> {
     );
     let emotes_missing = !searching && !store_down && store_missing(data, CosmeticType::Emote);
     if !emotes.is_empty() || emotes_missing {
-        out.push(ctx.anchor(t("oneclient.wardrobe.category.emotes")));
+        out.push(ctx.anchor(t("solace.wardrobe.category.emotes")));
         out.extend(emotes);
         if emotes_missing {
-            out.push(Block::notice(t("oneclient.wardrobe.store.unreachable")));
+            out.push(Block::notice(t("solace.wardrobe.store.unreachable")));
         }
     }
 
     if out.is_empty() {
-        out.push(Block::notice(t("oneclient.wardrobe.cosmetics.no_match")));
+        out.push(Block::notice(t("solace.wardrobe.cosmetics.no_match")));
     }
     if store_down {
-        out.insert(0, Block::notice(t("oneclient.wardrobe.store.unreachable")));
+        out.insert(0, Block::notice(t("solace.wardrobe.store.unreachable")));
     }
     out
 }
@@ -2376,22 +2376,22 @@ fn cape_groups(ctx: &GridCtx) -> Vec<Block> {
     }
 
     let mut out = vec![Block::heading(
-        t("oneclient.wardrobe.capes.minecraft.title"),
-        t("oneclient.wardrobe.capes.minecraft.description"),
+        t("solace.wardrobe.capes.minecraft.title"),
+        t("solace.wardrobe.capes.minecraft.description"),
     )];
 
     match (&data.look, &data.look_error) {
         (None, Some(error)) => out.push(Block::notice(error.clone())),
         (None, None) => out.push(Block::notice(t(
-            "oneclient.wardrobe.capes.minecraft.loading",
+            "solace.wardrobe.capes.minecraft.loading",
         ))),
         (Some(look), _) => {
             let capes = mojang_matches.unwrap_or_default();
             if look.capes.is_empty() {
-                out.push(Block::notice(t("oneclient.wardrobe.capes.minecraft.empty")));
+                out.push(Block::notice(t("solace.wardrobe.capes.minecraft.empty")));
             } else if capes.is_empty() {
                 out.push(Block::notice(t(
-                    "oneclient.wardrobe.capes.minecraft.no_match",
+                    "solace.wardrobe.capes.minecraft.no_match",
                 )));
             } else {
                 out.push(
@@ -2407,14 +2407,14 @@ fn cape_groups(ctx: &GridCtx) -> Vec<Block> {
     }
 
     out.push(Block::heading(
-        t("oneclient.wardrobe.capes.plus.title"),
-        t("oneclient.wardrobe.capes.plus.description"),
+        t("solace.wardrobe.capes.plus.title"),
+        t("solace.wardrobe.capes.plus.description"),
     ));
 
     let Some((owned, shop)) = plus_matches else {
         out.push(Block::notice(match &data.plus_error {
             Some(error) => error.clone(),
-            None => t("oneclient.wardrobe.capes.plus.loading").into(),
+            None => t("solace.wardrobe.capes.plus.loading").into(),
         }));
         return out;
     };
@@ -2423,13 +2423,13 @@ fn cape_groups(ctx: &GridCtx) -> Vec<Block> {
         let store_down = data.store.as_ref().is_some_and(|store| store.failed);
         out.push(Block::notice(
             if !store_down && store_missing(data, CosmeticType::Cape) {
-                t("oneclient.wardrobe.store.unreachable")
+                t("solace.wardrobe.store.unreachable")
             } else if searching {
-                t("oneclient.wardrobe.capes.plus.no_match")
+                t("solace.wardrobe.capes.plus.no_match")
             } else if store_down {
-                t("oneclient.wardrobe.capes.plus.empty")
+                t("solace.wardrobe.capes.plus.empty")
             } else {
-                t("oneclient.wardrobe.capes.plus.not_found")
+                t("solace.wardrobe.capes.plus.not_found")
             },
         ));
     } else {
@@ -2454,7 +2454,7 @@ fn mojang_card(ctx: &GridCtx, cape: &MojangCape) -> Element {
 
     WardrobeCard {
         name: cape.alias.clone(),
-        detail: detail_text(t("oneclient.wardrobe.minecraft_cape")),
+        detail: detail_text(t("solace.wardrobe.minecraft_cape")),
         action_label,
         action_icon,
         equipped: active,
@@ -2484,9 +2484,9 @@ fn mojang_card(ctx: &GridCtx, cape: &MojangCape) -> Element {
                     IconType::Plus
                 },
                 if active {
-                    t("oneclient.common.remove")
+                    t("solace.common.remove")
                 } else {
-                    t("oneclient.wardrobe.action.equip")
+                    t("solace.wardrobe.action.equip")
                 },
                 true,
                 move |()| toggle.call(()),
@@ -2574,7 +2574,7 @@ fn owned_card(ctx: &GridCtx, group: &CosmeticGroup) -> Element {
                 let preview = ctx.select(picked.clone());
                 MenuAction::new(
                     IconType::Eye,
-                    t("oneclient.wardrobe.action.preview"),
+                    t("solace.wardrobe.action.preview"),
                     true,
                     move |()| preview.call(()),
                 )
@@ -2588,9 +2588,9 @@ fn owned_card(ctx: &GridCtx, group: &CosmeticGroup) -> Element {
                         IconType::Plus
                     },
                     if worn {
-                        t("oneclient.wardrobe.action.unequip")
+                        t("solace.wardrobe.action.unequip")
                     } else {
-                        t("oneclient.wardrobe.action.equip")
+                        t("solace.wardrobe.action.equip")
                     },
                     !data.busy,
                     move |()| on_equip.call(()),
@@ -2617,16 +2617,16 @@ fn shop_card(ctx: &GridCtx, item: &StoreItem) -> Element {
     let ownership_known = data.plus.is_some();
 
     let (action_label, action_icon, action_enabled) = if owned {
-        (t("oneclient.wardrobe.action.owned"), IconType::Check, false)
+        (t("solace.wardrobe.action.owned"), IconType::Check, false)
     } else if in_cart {
         (
-            t("oneclient.wardrobe.action.in_cart"),
+            t("solace.wardrobe.action.in_cart"),
             IconType::Check,
             false,
         )
     } else {
         (
-            t("oneclient.wardrobe.action.add_to_cart"),
+            t("solace.wardrobe.action.add_to_cart"),
             IconType::Plus,
             ownership_known,
         )
@@ -2637,14 +2637,14 @@ fn shop_card(ctx: &GridCtx, item: &StoreItem) -> Element {
     } else if item.discounted() {
         Some(Badge::text(
             tf(
-                "oneclient.wardrobe.badge.off",
+                "solace.wardrobe.badge.off",
                 &[&item.discount_percent().unwrap_or(0)],
             ),
             BadgeStyle::Sale,
         ))
     } else if is_new(&item.created_at) {
         Some(Badge::text(
-            t("oneclient.wardrobe.badge.new"),
+            t("solace.wardrobe.badge.new"),
             BadgeStyle::New,
         ))
     } else {
@@ -2662,7 +2662,7 @@ fn shop_card(ctx: &GridCtx, item: &StoreItem) -> Element {
         ))
         .maybe_child((variants.len() > 1).then(|| {
             label()
-                .text(tf("oneclient.wardrobe.bundled", &[&variants.len()]))
+                .text(tf("solace.wardrobe.bundled", &[&variants.len()]))
                 .font_size(text_size(11.))
                 .color(colors::fg_secondary())
         }))
@@ -2724,7 +2724,7 @@ fn shop_card(ctx: &GridCtx, item: &StoreItem) -> Element {
                 let preview = preview.clone();
                 MenuAction::new(
                     IconType::Eye,
-                    t("oneclient.wardrobe.action.preview"),
+                    t("solace.wardrobe.action.preview"),
                     true,
                     move |()| preview.call(()),
                 )
@@ -2733,14 +2733,14 @@ fn shop_card(ctx: &GridCtx, item: &StoreItem) -> Element {
                 let add = add.clone();
                 MenuAction::new(
                     IconType::Plus,
-                    t("oneclient.wardrobe.action.add_to_cart"),
+                    t("solace.wardrobe.action.add_to_cart"),
                     !in_cart && !owned && ownership_known,
                     move |()| add.call(()),
                 )
             },
             MenuAction::new(
                 IconType::LinkExternal01,
-                t("oneclient.wardrobe.action.buy_now"),
+                t("solace.wardrobe.action.buy_now"),
                 !owned && ownership_known,
                 move |()| buy.call(()),
             ),
@@ -2765,7 +2765,7 @@ fn bundle_card(ctx: &GridCtx, bundle: &BundleInfo) -> Element {
             products: vec![product],
         }),
         None => {
-            let message = tf("oneclient.wardrobe.not_purchasable", &[&bundle.name]);
+            let message = tf("solace.wardrobe.not_purchasable", &[&bundle.name]);
             EventHandler::new(move |()| status.set(Some(message.clone())))
         }
     };
@@ -2773,7 +2773,7 @@ fn bundle_card(ctx: &GridCtx, bundle: &BundleInfo) -> Element {
     WardrobeCard {
         name: bundle.name.clone(),
         detail: price_label(bundle.base_price, bundle.final_price(), bundle.discounted()),
-        action_label: t("oneclient.wardrobe.action.view_bundle"),
+        action_label: t("solace.wardrobe.action.view_bundle"),
         action_icon: IconType::ArrowRight,
         equipped: false,
         action_enabled: true,
@@ -2781,13 +2781,13 @@ fn bundle_card(ctx: &GridCtx, bundle: &BundleInfo) -> Element {
         badge: Some(if bundle.discounted() {
             Badge::text(
                 tf(
-                    "oneclient.wardrobe.badge.save",
+                    "solace.wardrobe.badge.save",
                     &[&bundle.discount_percent().unwrap_or(0)],
                 ),
                 BadgeStyle::Sale,
             )
         } else {
-            Badge::text(t("oneclient.wardrobe.badge.bundle"), BadgeStyle::Accent)
+            Badge::text(t("solace.wardrobe.badge.bundle"), BadgeStyle::Accent)
         }),
         thumbnail: CoverThumb {
             url: bundle.asset_id.map(api::asset_url),
@@ -2799,14 +2799,14 @@ fn bundle_card(ctx: &GridCtx, bundle: &BundleInfo) -> Element {
                 let view = view.clone();
                 MenuAction::new(
                     IconType::ArrowRight,
-                    t("oneclient.wardrobe.action.view_bundle"),
+                    t("solace.wardrobe.action.view_bundle"),
                     true,
                     move |()| view.call(()),
                 )
             },
             MenuAction::new(
                 IconType::LinkExternal01,
-                t("oneclient.wardrobe.action.buy_now"),
+                t("solace.wardrobe.action.buy_now"),
                 true,
                 move |()| buy.call(()),
             ),
@@ -2846,7 +2846,7 @@ fn emote_card(ctx: &GridCtx, emote: &EmoteInfo) -> Element {
     WardrobeCard {
         name: emote.name.clone(),
         detail: detail_text(collection_label(CosmeticType::Emote)),
-        action_label: t("oneclient.wardrobe.action.owned"),
+        action_label: t("solace.wardrobe.action.owned"),
         action_icon: IconType::Check,
         equipped: false,
         action_enabled: false,
@@ -2858,7 +2858,7 @@ fn emote_card(ctx: &GridCtx, emote: &EmoteInfo) -> Element {
             let preview = ctx.select(picked.clone());
             MenuAction::new(
                 IconType::Eye,
-                t("oneclient.wardrobe.action.preview"),
+                t("solace.wardrobe.action.preview"),
                 true,
                 move |()| preview.call(()),
             )
@@ -2878,13 +2878,13 @@ fn outfits_content(ctx: &GridCtx) -> Vec<Block> {
     let Some(list) = &data.outfits else {
         return vec![match &data.outfits_error {
             Some(error) => Block::notice(error.clone()),
-            None => Block::notice(t("oneclient.wardrobe.outfits.loading")),
+            None => Block::notice(t("solace.wardrobe.outfits.loading")),
         }];
     };
 
     let mut out = vec![Block::intro(
         tf(
-            "oneclient.wardrobe.outfits.intro",
+            "solace.wardrobe.outfits.intro",
             &[&list.outfits.len(), &list.limit],
         ),
         None,
@@ -2896,11 +2896,11 @@ fn outfits_content(ctx: &GridCtx) -> Vec<Block> {
         .filter(|outfit| data.matches(&outfit.name))
         .collect();
     if list.outfits.is_empty() {
-        out.push(Block::notice(t("oneclient.wardrobe.outfits.empty")));
+        out.push(Block::notice(t("solace.wardrobe.outfits.empty")));
         return out;
     }
     if outfits.is_empty() {
-        out.push(Block::notice(t("oneclient.wardrobe.outfits.no_match")));
+        out.push(Block::notice(t("solace.wardrobe.outfits.no_match")));
         return out;
     }
 
@@ -2923,7 +2923,7 @@ fn outfit_card(ctx: &GridCtx, outfit: &OutfitInfo) -> Element {
     let account = data.account;
     let mut deleting = ctx.shared.deleting;
     let detail = if active {
-        t("oneclient.wardrobe.outfits.active").to_string()
+        t("solace.wardrobe.outfits.active").to_string()
     } else {
         cosmetic_count_label(outfit.equipped.len())
     };
@@ -2965,9 +2965,9 @@ fn outfit_card(ctx: &GridCtx, outfit: &OutfitInfo) -> Element {
         name: outfit.name.clone(),
         detail: detail_text(detail),
         action_label: if active {
-            t("oneclient.wardrobe.action.wearing")
+            t("solace.wardrobe.action.wearing")
         } else {
-            t("oneclient.wardrobe.action.wear")
+            t("solace.wardrobe.action.wear")
         },
         action_icon: if active {
             IconType::Check
@@ -2997,7 +2997,7 @@ fn outfit_card(ctx: &GridCtx, outfit: &OutfitInfo) -> Element {
                 let wear = wear.clone();
                 MenuAction::new(
                     IconType::Plus,
-                    t("oneclient.wardrobe.action.wear"),
+                    t("solace.wardrobe.action.wear"),
                     !active,
                     move |()| wear.call(()),
                 )
@@ -3009,9 +3009,9 @@ fn outfit_card(ctx: &GridCtx, outfit: &OutfitInfo) -> Element {
                     IconType::Check
                 },
                 if outfit.favorite {
-                    t("oneclient.wardrobe.action.unfavourite")
+                    t("solace.wardrobe.action.unfavourite")
                 } else {
-                    t("oneclient.wardrobe.action.favourite")
+                    t("solace.wardrobe.action.favourite")
                 },
                 true,
                 move |()| favorite.call(()),
@@ -3020,7 +3020,7 @@ fn outfit_card(ctx: &GridCtx, outfit: &OutfitInfo) -> Element {
                 let name = outfit.name.clone();
                 MenuAction::danger(
                     IconType::Trash01,
-                    t("oneclient.common.delete"),
+                    t("solace.common.delete"),
                     true,
                     move |()| {
                         deleting.set(Some((Selection::Outfit(id), name.clone(), delete.clone())));
@@ -3046,7 +3046,7 @@ fn skins_content(ctx: &GridCtx) -> Vec<Block> {
     let Some(list) = &data.skins else {
         return vec![match &data.skins_error {
             Some(error) => Block::notice(error.clone()),
-            None => Block::notice(t("oneclient.wardrobe.skins.loading")),
+            None => Block::notice(t("solace.wardrobe.skins.loading")),
         }];
     };
 
@@ -3056,7 +3056,7 @@ fn skins_content(ctx: &GridCtx) -> Vec<Block> {
     let busy = ctx.data.busy;
     let mut out = vec![Block::intro(
         tf(
-            "oneclient.wardrobe.skins.intro",
+            "solace.wardrobe.skins.intro",
             &[&list.skins.len(), &list.limit],
         ),
         Some(
@@ -3070,7 +3070,7 @@ fn skins_content(ctx: &GridCtx) -> Vec<Block> {
                     adding_skin.set(true);
                 })
                 .child(Icon::new(IconType::Plus).size(14.))
-                .text(t("oneclient.wardrobe.skins.add"))
+                .text(t("solace.wardrobe.skins.add"))
                 .into_element(),
         ),
     )];
@@ -3080,11 +3080,11 @@ fn skins_content(ctx: &GridCtx) -> Vec<Block> {
         .filter(|skin| data.matches(&skin.name))
         .collect();
     if list.skins.is_empty() {
-        out.push(Block::notice(t("oneclient.wardrobe.skins.empty")));
+        out.push(Block::notice(t("solace.wardrobe.skins.empty")));
         return out;
     }
     if skins.is_empty() {
-        out.push(Block::notice(t("oneclient.wardrobe.skins.no_match")));
+        out.push(Block::notice(t("solace.wardrobe.skins.no_match")));
         return out;
     }
 
@@ -3145,14 +3145,14 @@ fn skin_card(ctx: &GridCtx, skin: &SkinInfo) -> Element {
     WardrobeCard {
         name: skin.name.clone(),
         detail: detail_text(if slim {
-            t("oneclient.wardrobe.skins.slim")
+            t("solace.wardrobe.skins.slim")
         } else {
-            t("oneclient.wardrobe.skins.classic")
+            t("solace.wardrobe.skins.classic")
         }),
         action_label: if wearing {
-            t("oneclient.wardrobe.action.wearing")
+            t("solace.wardrobe.action.wearing")
         } else {
-            t("oneclient.wardrobe.action.wear")
+            t("solace.wardrobe.action.wear")
         },
         action_icon: if wearing {
             IconType::Check
@@ -3182,7 +3182,7 @@ fn skin_card(ctx: &GridCtx, skin: &SkinInfo) -> Element {
                 let wear = wear.clone();
                 MenuAction::new(
                     IconType::Plus,
-                    t("oneclient.wardrobe.action.wear"),
+                    t("solace.wardrobe.action.wear"),
                     !wearing,
                     move |()| wear.call(()),
                 )
@@ -3194,9 +3194,9 @@ fn skin_card(ctx: &GridCtx, skin: &SkinInfo) -> Element {
                     IconType::Check
                 },
                 if skin.favorite {
-                    t("oneclient.wardrobe.action.unfavourite")
+                    t("solace.wardrobe.action.unfavourite")
                 } else {
-                    t("oneclient.wardrobe.action.favourite")
+                    t("solace.wardrobe.action.favourite")
                 },
                 true,
                 move |()| favorite.call(()),
@@ -3204,9 +3204,9 @@ fn skin_card(ctx: &GridCtx, skin: &SkinInfo) -> Element {
             MenuAction::new(
                 IconType::Users01,
                 if slim {
-                    t("oneclient.wardrobe.skins.switch_classic")
+                    t("solace.wardrobe.skins.switch_classic")
                 } else {
-                    t("oneclient.wardrobe.skins.switch_slim")
+                    t("solace.wardrobe.skins.switch_slim")
                 },
                 true,
                 move |()| arms.call(()),
@@ -3215,7 +3215,7 @@ fn skin_card(ctx: &GridCtx, skin: &SkinInfo) -> Element {
                 let name = skin.name.clone();
                 MenuAction::danger(
                     IconType::Trash01,
-                    t("oneclient.common.delete"),
+                    t("solace.common.delete"),
                     true,
                     move |()| {
                         deleting.set(Some((Selection::Skin(id), name.clone(), delete.clone())));

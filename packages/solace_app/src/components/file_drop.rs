@@ -51,10 +51,10 @@ fn importable(mod_loader: bool) -> Vec<ContentType> {
 
 fn content_label(content_type: ContentType) -> &'static str {
     match content_type {
-        ContentType::ResourcePack => t("oneclient.components.file_drop.content.textures"),
-        ContentType::Shader => t("oneclient.components.file_drop.content.shaders"),
-        ContentType::DataPack => t("oneclient.components.file_drop.content.data_packs"),
-        _ => t("oneclient.components.file_drop.content.mods"),
+        ContentType::ResourcePack => t("solace.components.file_drop.content.textures"),
+        ContentType::Shader => t("solace.components.file_drop.content.shaders"),
+        ContentType::DataPack => t("solace.components.file_drop.content.data_packs"),
+        _ => t("solace.components.file_drop.content.mods"),
     }
 }
 
@@ -231,14 +231,14 @@ impl Component for DropVeil {
                     .child(icon_badge(IconType::FolderDownload, 52., 22.))
                     .child(
                         label()
-                            .text(t("oneclient.components.file_drop.drop_title"))
+                            .text(t("solace.components.file_drop.drop_title"))
                             .font_size(text_size(15.))
                             .font_weight(FontWeight::SEMI_BOLD)
                             .color(colors::fg_primary()),
                     )
                     .child(
                         label()
-                            .text(t("oneclient.components.file_drop.drop_subtitle"))
+                            .text(t("solace.components.file_drop.drop_subtitle"))
                             .font_size(text_size(12.5))
                             .color(colors::fg_secondary()),
                     ),
@@ -379,8 +379,8 @@ fn no_clusters_body(mut pending: State<Vec<PathBuf>>) -> Element {
         .width(Size::fill())
         .spacing(16.)
         .child(dialog_header(
-            t("oneclient.components.file_drop.no_cluster.title").to_string(),
-            t("oneclient.components.file_drop.no_cluster.body").to_string(),
+            t("solace.components.file_drop.no_cluster.title").to_string(),
+            t("solace.components.file_drop.no_cluster.body").to_string(),
         ))
         .child(
             rect()
@@ -391,7 +391,7 @@ fn no_clusters_body(mut pending: State<Vec<PathBuf>>) -> Element {
                     Button::new()
                         .primary()
                         .on_press(move |_| pending.set(Vec::new()))
-                        .text(t("oneclient.common.close")),
+                        .text(t("solace.common.close")),
                 ),
         )
         .into_element()
@@ -465,7 +465,7 @@ fn prompt_body(
         {
             spawn_world_task(
                 dispatch.clone(),
-                t("oneclient.components.file_drop.datapacks_failed"),
+                t("solace.components.file_drop.datapacks_failed"),
                 add_world_datapacks(
                     cluster_id,
                     world,
@@ -475,15 +475,15 @@ fn prompt_body(
         }
         if skipped > 0 {
             dispatch
-                .notify(t("oneclient.components.file_drop.skipped.title"))
+                .notify(t("solace.components.file_drop.skipped.title"))
                 .body(if skipped == 1 {
                     tf(
-                        "oneclient.components.file_drop.skipped.body.one",
+                        "solace.components.file_drop.skipped.body.one",
                         &[&destination_name],
                     )
                 } else {
                     tf(
-                        "oneclient.components.file_drop.skipped.body.other",
+                        "solace.components.file_drop.skipped.body.other",
                         &[&destination_name, &skipped],
                     )
                 })
@@ -498,14 +498,14 @@ fn prompt_body(
         .spacing(16.)
         .child(dialog_header(
             if files.len() == 1 {
-                t("oneclient.components.file_drop.add.title.one").to_string()
+                t("solace.components.file_drop.add.title.one").to_string()
             } else {
                 tf(
-                    "oneclient.components.file_drop.add.title.other",
+                    "solace.components.file_drop.add.title.other",
                     &[&files.len()],
                 )
             },
-            t("oneclient.components.file_drop.add.subtitle").to_string(),
+            t("solace.components.file_drop.add.subtitle").to_string(),
         ))
         .child(cluster_field(clusters, cluster_idx, selected_cluster))
         .maybe_child(
@@ -524,7 +524,7 @@ fn prompt_body(
                     Button::new()
                         .ghost()
                         .on_press(move |_| pending.set(Vec::new()))
-                        .text(t("oneclient.common.cancel")),
+                        .text(t("solace.common.cancel")),
                 )
                 .child(
                     Button::new()
@@ -533,8 +533,8 @@ fn prompt_body(
                         .on_press(import)
                         .child(Icon::new(IconType::Plus).size(15.))
                         .text(match files.len() {
-                            1 => t("oneclient.components.file_drop.add.confirm.one").to_string(),
-                            n => tf("oneclient.components.file_drop.add.confirm.other", &[&n]),
+                            1 => t("solace.components.file_drop.add.confirm.one").to_string(),
+                            n => tf("solace.components.file_drop.add.confirm.other", &[&n]),
                         }),
                 ),
         )
@@ -564,7 +564,7 @@ fn cluster_field(
     let current = &clusters[selected_idx];
 
     field(
-        t("oneclient.components.file_drop.destination_cluster"),
+        t("solace.components.file_drop.destination_cluster"),
         ClusterPickerButton {
             label: format!("{} · {}", current.name, current.mc_version),
             selected: Some(current.id),
@@ -585,9 +585,9 @@ fn world_field(
 ) -> Element {
     let Some(current) = current else {
         return field(
-            t("oneclient.components.file_drop.destination_world"),
+            t("solace.components.file_drop.destination_world"),
             label()
-                .text(t("oneclient.components.file_drop.no_worlds"))
+                .text(t("solace.components.file_drop.no_worlds"))
                 .font_size(text_size(12.))
                 .color(colors::fg_secondary()),
         )
@@ -596,7 +596,7 @@ fn world_field(
 
     let names = worlds.to_vec();
     field(
-        t("oneclient.components.file_drop.destination_world"),
+        t("solace.components.file_drop.destination_world"),
         Dropdown::new(current.to_string(), worlds.to_vec())
             .width(Size::fill())
             .height(Size::px(32.))
@@ -629,7 +629,7 @@ fn file_field(
         .collect::<Vec<_>>();
 
     field(
-        t("oneclient.components.file_drop.files"),
+        t("solace.components.file_drop.files"),
         rect()
             .width(Size::fill())
             .padding(Gaps::new_all(6.))
@@ -668,7 +668,7 @@ fn file_row(
             })
             .into_element(),
         None => label()
-            .text(t("oneclient.components.file_drop.needs_loader"))
+            .text(t("solace.components.file_drop.needs_loader"))
             .font_size(text_size(12.))
             .max_lines(1)
             .color(colors::fg_secondary())

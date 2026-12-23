@@ -73,7 +73,7 @@ fn links_carry_the_code() {
         Some(code.clone())
     );
     assert_eq!(
-        ShareCode::parse("https://share.polyfrost.org/ABCD-EFGH/"),
+        ShareCode::parse("https://solace.auracloud.dpdns.org/ABCD-EFGH/"),
         Some(code.clone())
     );
     assert_eq!(ShareCode::parse("SOLACE://share/abcdefgh"), Some(code));
@@ -83,7 +83,7 @@ fn links_carry_the_code() {
 fn foreign_links_are_not_codes() {
     assert_eq!(ShareCode::parse("https://example.com/share/ABCDEFGH"), None);
     assert_eq!(
-        ShareCode::parse("http://polyfrost.org/share/ABCDEFGH"),
+        ShareCode::parse("http://solace.auracloud.dpdns.org/share/ABCDEFGH"),
         None
     );
     assert_eq!(ShareCode::parse("solace://launch/ABCDEFGH"), None);

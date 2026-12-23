@@ -18,12 +18,12 @@ pub(crate) fn summary(search_override: &SearchOverride, uses_loader: bool) -> St
     let version = search_override
         .version
         .clone()
-        .unwrap_or_else(|| t("oneclient.browser.override.any_version").to_string());
+        .unwrap_or_else(|| t("solace.browser.override.any_version").to_string());
     if !uses_loader {
         return version;
     }
     let loader = search_override.loader.map_or_else(
-        || t("oneclient.browser.index.loader.any").to_string(),
+        || t("solace.browser.index.loader.any").to_string(),
         |l| l.to_string(),
     );
     format!("{version} · {loader}")
@@ -57,7 +57,7 @@ impl Component for OverrideButton {
             Some(o) => button.primary().text(summary(o, uses_loader)),
             None => button
                 .secondary()
-                .text(t("oneclient.browser.override.button")),
+                .text(t("solace.browser.override.button")),
         };
 
         let initial = current.unwrap_or_else(|| SearchOverride {
@@ -106,7 +106,7 @@ impl Component for OverrideModal {
             .unwrap_or_default();
 
         let loader_rows =
-            std::iter::once((None, t("oneclient.browser.index.loader.any").to_string()))
+            std::iter::once((None, t("solace.browser.index.loader.any").to_string()))
                 .chain(LOADERS.iter().map(|l| (Some(*l), l.to_string())))
                 .map(move |(value, name)| {
                     let mut draft = draft;
@@ -122,7 +122,7 @@ impl Component for OverrideModal {
 
         let version_rows = std::iter::once((
             None,
-            t("oneclient.browser.override.any_version").to_string(),
+            t("solace.browser.override.any_version").to_string(),
         ))
         .chain(versions.into_iter().map(|v| (Some(v.clone()), v)))
         .map(move |(value, name)| {
@@ -145,19 +145,19 @@ impl Component for OverrideModal {
             .spacing(12.)
             .maybe_child(self.uses_loader.then(|| {
                 column(
-                    t("oneclient.browser.override.loaders"),
+                    t("solace.browser.override.loaders"),
                     loader_rows.collect(),
                 )
             }))
             .child(column(
-                t("oneclient.browser.override.versions"),
+                t("solace.browser.override.versions"),
                 version_rows.collect(),
             ))
             .into_element();
 
         dialog(
-            t("oneclient.browser.override.title").to_string(),
-            t("oneclient.browser.override.description").to_string(),
+            t("solace.browser.override.title").to_string(),
+            t("solace.browser.override.description").to_string(),
             Some(control),
             move || open.set(false),
             [
@@ -167,7 +167,7 @@ impl Component for OverrideModal {
                         search_override.set(None);
                         open.set(false);
                     })
-                    .text(t("oneclient.common.reset"))
+                    .text(t("solace.common.reset"))
                     .into_element(),
                 Button::new()
                     .primary()
@@ -175,7 +175,7 @@ impl Component for OverrideModal {
                         search_override.set(Some(draft.read().clone()));
                         open.set(false);
                     })
-                    .text(t("oneclient.common.apply"))
+                    .text(t("solace.common.apply"))
                     .into_element(),
             ],
         )

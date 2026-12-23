@@ -202,7 +202,7 @@ impl Component for ThreadView {
             })
             .child(match (empty, &thread.status) {
                 (true, ThreadStatus::Loading) => thread_notice(
-                    t("oneclient.chat.thread.loading"),
+                    t("solace.chat.thread.loading"),
                     colors::fg_secondary(),
                     None,
                 ),
@@ -214,7 +214,7 @@ impl Component for ThreadView {
                     })),
                 ),
                 (true, _) => thread_notice(
-                    t("oneclient.chat.thread.empty"),
+                    t("solace.chat.thread.empty"),
                     colors::fg_secondary(),
                     None,
                 ),
@@ -331,7 +331,7 @@ fn thread_notice(
             Button::new()
                 .secondary()
                 .small()
-                .text(t("oneclient.chat.common.try_again"))
+                .text(t("solace.chat.common.try_again"))
                 .on_press(on_retry)
         }))
         .into_element()
@@ -357,7 +357,7 @@ fn thread_banner(message: String, on_retry: EventHandler<Event<PressEventData>>)
             Button::new()
                 .ghost()
                 .small()
-                .text(t("oneclient.chat.common.try_again"))
+                .text(t("solace.chat.common.try_again"))
                 .on_press(on_retry),
         )
         .into_element()
@@ -389,7 +389,7 @@ impl Component for ThreadHeader {
                 .on_close(move |_| menu.set(None))
                 .action(
                     IconType::Plus,
-                    t("oneclient.chat.groups.add_members"),
+                    t("solace.chat.groups.add_members"),
                     move |()| add.call(()),
                 );
 
@@ -399,13 +399,13 @@ impl Component for ThreadHeader {
                 options
                     .action(
                         IconType::Pencil01,
-                        t("oneclient.chat.groups.rename"),
+                        t("solace.chat.groups.rename"),
                         move |()| rename.call(()),
                     )
                     .separator()
                     .danger_action(
                         IconType::LogOut01,
-                        t("oneclient.chat.groups.leave"),
+                        t("solace.chat.groups.leave"),
                         move |()| leave.call(()),
                     )
                     .into_element()
@@ -420,11 +420,11 @@ impl Component for ThreadHeader {
 
         let sub = match (self.conversation.kind, counterpart) {
             (kind, _) if kind.is_shared() => tf(
-                "oneclient.chat.groups.members_online",
+                "solace.chat.groups.members_online",
                 &[&online_members, &self.conversation.members.len()],
             ),
-            (_, Some(_)) if online => t("oneclient.chat.status.online").to_string(),
-            (_, Some(_)) => t("oneclient.chat.status.offline").to_string(),
+            (_, Some(_)) if online => t("solace.chat.status.online").to_string(),
+            (_, Some(_)) => t("solace.chat.status.offline").to_string(),
             _ => String::new(),
         };
 
@@ -443,7 +443,7 @@ impl Component for ThreadHeader {
             .border(edge_border(colors::component_border(), 0., 0., 1.))
             .maybe_child(self.show_back.then(|| HeaderButton {
                 icon: IconType::ArrowLeft,
-                tooltip: t("oneclient.chat.common.back"),
+                tooltip: t("solace.chat.common.back"),
                 on_press: self.on_back.clone(),
             }))
             .child(match counterpart {
@@ -485,7 +485,7 @@ impl Component for ThreadHeader {
                     })
                     .child(HeaderButton {
                         icon: IconType::DotsVertical,
-                        tooltip: t("oneclient.chat.groups.options"),
+                        tooltip: t("solace.chat.groups.options"),
                         on_press: EventHandler::new(|_| {}),
                     })
             }))
@@ -534,7 +534,7 @@ fn sender_line(name: String, time: Option<String>, edited: bool) -> impl IntoEle
         }))
         .maybe_child(edited.then(|| {
             label()
-                .text(t("oneclient.chat.thread.edited"))
+                .text(t("solace.chat.thread.edited"))
                 .font_size(text_size(10.))
                 .color(colors::fg_secondary())
         }))
@@ -573,13 +573,13 @@ impl Component for MessageRow {
                 .on_close(move |_| menu.set(None))
                 .action(
                     IconType::Pencil01,
-                    t("oneclient.chat.thread.edit"),
+                    t("solace.chat.thread.edit"),
                     move |()| editing.set(Some((message_id, content.clone()))),
                 )
                 .separator()
                 .danger_action(
                     IconType::Trash01,
-                    t("oneclient.chat.thread.delete"),
+                    t("solace.chat.thread.delete"),
                     move |()| dispatch.delete_chat_message(group_id, message_id),
                 )
                 .into_element()
@@ -622,7 +622,7 @@ impl Component for MessageRow {
                 })
                 .maybe_child((!self.show_head && self.message.edited).then(|| {
                     label()
-                        .text(t("oneclient.chat.thread.edited"))
+                        .text(t("solace.chat.thread.edited"))
                         .font_size(text_size(10.))
                         .color(colors::fg_secondary())
                 }));
@@ -675,7 +675,7 @@ impl Component for InviteCard {
         let mut footer_height = use_state(|| 0f32);
         let facts = (self.invite.is_open() || game.is_some()).then(|| {
             let game = game.unwrap_or_default();
-            let unknown = || t("oneclient.chat.invites.unknown").to_string();
+            let unknown = || t("solace.chat.invites.unknown").to_string();
             let facts = if self.windowed {
                 rect().horizontal().spacing(20.)
             } else {
@@ -683,12 +683,12 @@ impl Component for InviteCard {
             };
             facts
                 .child(invite_fact(
-                    t("oneclient.chat.invites.version"),
+                    t("solace.chat.invites.version"),
                     game.version.unwrap_or_else(unknown),
                     self.windowed,
                 ))
                 .child(invite_fact(
-                    t("oneclient.chat.invites.loader"),
+                    t("solace.chat.invites.loader"),
                     game.loader
                         .map_or_else(unknown, |loader| loader.real_name()),
                     self.windowed,
@@ -699,7 +699,7 @@ impl Component for InviteCard {
         let footer = if self.invite.is_open() && blocked {
             rect().into_element()
         } else if self.invite.is_open() && !self.own {
-            let join = accent_button(t("oneclient.chat.invites.join"), move |_| {
+            let join = accent_button(t("solace.chat.invites.join"), move |_| {
                 dispatch.join_invite(invite_id)
             });
             if self.windowed {
@@ -710,29 +710,29 @@ impl Component for InviteCard {
         } else if self.invite.is_open() {
             status_line(
                 None,
-                t("oneclient.chat.invites.join_in_game"),
+                t("solace.chat.invites.join_in_game"),
                 colors::fg_secondary(),
             )
         } else {
             match self.invite.status.to_ascii_lowercase().as_str() {
                 "accepted" => status_line(
                     Some(IconType::Check),
-                    t("oneclient.chat.invites.running"),
+                    t("solace.chat.invites.running"),
                     colors::success(),
                 ),
                 "declined" => status_line(
                     None,
-                    t("oneclient.chat.invites.declined"),
+                    t("solace.chat.invites.declined"),
                     colors::fg_secondary(),
                 ),
                 "expired" => status_line(
                     None,
-                    t("oneclient.chat.invites.expired"),
+                    t("solace.chat.invites.expired"),
                     colors::fg_secondary(),
                 ),
                 _ => status_line(
                     None,
-                    t("oneclient.chat.invites.cancelled"),
+                    t("solace.chat.invites.cancelled"),
                     colors::fg_secondary(),
                 ),
             }
@@ -787,7 +787,7 @@ impl Component for InviteCard {
                 .spacing(5.)
                 .child(
                     label()
-                        .text(t("oneclient.chat.invites.card_label"))
+                        .text(t("solace.chat.invites.card_label"))
                         .font_size(text_size(10.))
                         .font_weight(FontWeight::MEDIUM)
                         .letter_spacing(0.6)
@@ -795,7 +795,7 @@ impl Component for InviteCard {
                 )
                 .child(
                     label()
-                        .text(t("oneclient.chat.invites.shared_session"))
+                        .text(t("solace.chat.invites.shared_session"))
                         .font_size(text_size(14.))
                         .font_weight(FontWeight::MEDIUM)
                         .color(colors::fg_primary()),
@@ -894,9 +894,9 @@ impl Component for PendingRow {
                     .child(
                         label()
                             .text(if failed {
-                                t("oneclient.chat.thread.not_sent")
+                                t("solace.chat.thread.not_sent")
                             } else {
-                                t("oneclient.chat.thread.sending")
+                                t("solace.chat.thread.sending")
                             })
                             .font_size(text_size(10.))
                             .color(if failed {
@@ -909,14 +909,14 @@ impl Component for PendingRow {
                         Button::new()
                             .ghost()
                             .small()
-                            .text(t("oneclient.chat.common.retry"))
+                            .text(t("solace.chat.common.retry"))
                             .on_press(move |_| dispatch.retry_chat_message(group_id, key))
                     }))
                     .maybe_child(failed.then(|| {
                         Button::new()
                             .ghost()
                             .small()
-                            .text(t("oneclient.chat.thread.discard"))
+                            .text(t("solace.chat.thread.discard"))
                             .on_press(move |_| discard.discard_chat_message(group_id, key))
                     })),
             );
@@ -972,13 +972,13 @@ fn seconds_until(until: Option<chrono::DateTime<chrono::FixedOffset>>) -> i64 {
 
 fn format_cooldown(seconds: i64) -> String {
     let (hours, minutes) = (seconds / 3600, seconds % 3600 / 60);
-    let min = t("oneclient.ui.duration.minutes");
+    let min = t("solace.ui.duration.minutes");
     if hours > 0 {
-        format!("{hours}{} {minutes}{min}", t("oneclient.ui.duration.hours"))
+        format!("{hours}{} {minutes}{min}", t("solace.ui.duration.hours"))
     } else if minutes > 0 {
         format!("{minutes}{min}")
     } else {
-        format!("{seconds}{}", t("oneclient.ui.duration.seconds"))
+        format!("{seconds}{}", t("solace.ui.duration.seconds"))
     }
 }
 
@@ -1114,7 +1114,7 @@ impl Component for Composer {
                         .cross_align(Alignment::Center)
                         .child(
                             label()
-                                .text(t("oneclient.chat.thread.emoji_heading"))
+                                .text(t("solace.chat.thread.emoji_heading"))
                                 .font_size(text_size(11.))
                                 .font_weight(FontWeight::MEDIUM)
                                 .letter_spacing(0.44)
@@ -1126,9 +1126,9 @@ impl Component for Composer {
                                 .ghost()
                                 .small()
                                 .text(t(if show_all {
-                                    "oneclient.chat.thread.emoji_show_less"
+                                    "solace.chat.thread.emoji_show_less"
                                 } else {
-                                    "oneclient.chat.thread.emoji_show_all"
+                                    "solace.chat.thread.emoji_show_all"
                                 }))
                                 .on_press(move |_| emoji_show_all.set(!show_all))
                         })),
@@ -1139,7 +1139,7 @@ impl Component for Composer {
                         .width(Size::fill())
                         .height(Size::px(32.))
                         .font_size(text_size(12.))
-                        .placeholder(t("oneclient.chat.thread.emoji_search_placeholder"))
+                        .placeholder(t("solace.chat.thread.emoji_search_placeholder"))
                         .leading(
                             Icon::new(IconType::SearchMd)
                                 .size(14.)
@@ -1149,7 +1149,7 @@ impl Component for Composer {
                 )
                 .maybe_child(results.is_empty().then(|| {
                     label()
-                        .text(t("oneclient.chat.thread.emoji_no_results"))
+                        .text(t("solace.chat.thread.emoji_no_results"))
                         .font_size(text_size(12.))
                         .color(colors::fg_secondary())
                 }))
@@ -1199,7 +1199,7 @@ impl Component for Composer {
                     )
                     .child(
                         label()
-                            .text(t("oneclient.chat.thread.editing"))
+                            .text(t("solace.chat.thread.editing"))
                             .font_size(text_size(11.))
                             .width(Size::flex(1.0))
                             .color(colors::fg_secondary()),
@@ -1208,7 +1208,7 @@ impl Component for Composer {
                         Button::new()
                             .ghost()
                             .small()
-                            .text(t("oneclient.chat.common.cancel"))
+                            .text(t("solace.chat.common.cancel"))
                             .on_press(move |_| cancel_edit.set(None)),
                     )
             }))
@@ -1234,7 +1234,7 @@ impl Component for Composer {
                             .center()
                             .corner_radius(rounded(CHIP_RADIUS_PX))
                             .cursor(CursorIcon::Pointer)
-                            .a11y_alt(t("oneclient.chat.thread.emoji"))
+                            .a11y_alt(t("solace.chat.thread.emoji"))
                             .on_sized(move |e: Event<SizedEventData>| {
                                 toggle_area.set_if_modified(e.area)
                             })
@@ -1253,7 +1253,7 @@ impl Component for Composer {
                             .font_size(text_size(14.))
                             .auto_grow(6. * text_size(19.))
                             .auto_focus(*edit_ended.peek())
-                            .placeholder(tf("oneclient.chat.thread.message_placeholder", &[&title]))
+                            .placeholder(tf("solace.chat.thread.message_placeholder", &[&title]))
                             .on_pre_key_down(submit_on_enter(
                                 draft.into(),
                                 EventHandler::new(move |_| {
@@ -1272,7 +1272,7 @@ impl Component for Composer {
                             .corner_radius(rounded(CHIP_RADIUS_PX))
                             .background(colors::brand())
                             .cursor(CursorIcon::Pointer)
-                            .a11y_alt(t("oneclient.chat.common.send"))
+                            .a11y_alt(t("solace.chat.common.send"))
                             .on_press(move |_| {
                                 emoji_open.set(false);
                                 submit_draft(&dispatch, draft, editing, group_id, cooling, &sent_by_press);
@@ -1286,14 +1286,14 @@ impl Component for Composer {
             )
             .maybe_child(too_long.then(|| {
                 label()
-                    .text(t("oneclient.chat.thread.too_long"))
+                    .text(t("solace.chat.thread.too_long"))
                     .font_size(text_size(11.))
                     .color(colors::danger())
             }))
             .maybe_child(cooling.then(|| {
                 label()
                     .text(tf(
-                        "oneclient.chat.thread.special_cooldown",
+                        "solace.chat.thread.special_cooldown",
                         &[&format_cooldown(left())],
                     ))
                     .font_size(text_size(11.))

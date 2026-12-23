@@ -86,7 +86,7 @@ pub fn request(
                     state
                         .services
                         .events
-                        .notify(t("oneclient.disable.failed"))
+                        .notify(t("solace.disable.failed"))
                         .body(err.to_string())
                         .error()
                         .send();
@@ -183,11 +183,11 @@ async fn apply_now(
 /// "Sodium is needed by other packages"
 pub fn title(pending: &PendingDisable) -> String {
     if pending.required.is_empty() {
-        tf("oneclient.disable.title.optional", &[&pending.request.name])
+        tf("solace.disable.title.optional", &[&pending.request.name])
     } else if pending.request.roots.len() > 1 {
-        tf("oneclient.disable.title.other", &[&pending.request.name])
+        tf("solace.disable.title.other", &[&pending.request.name])
     } else {
-        tf("oneclient.disable.title.one", &[&pending.request.name])
+        tf("solace.disable.title.one", &[&pending.request.name])
     }
 }
 
@@ -196,21 +196,21 @@ pub fn summary(pending: &PendingDisable) -> String {
 
     if pending.required.is_empty() {
         return match pending.optional.len() {
-            1 => tf("oneclient.disable.summary.optional.one", &[&name]),
-            count => tf("oneclient.disable.summary.optional.other", &[&count, &name]),
+            1 => tf("solace.disable.summary.optional.one", &[&name]),
+            count => tf("solace.disable.summary.optional.other", &[&count, &name]),
         };
     }
 
     match pending.required.len() {
-        1 => tf("oneclient.disable.summary.required.one", &[&name]),
-        count => tf("oneclient.disable.summary.required.other", &[&count, &name]),
+        1 => tf("solace.disable.summary.required.one", &[&name]),
+        count => tf("solace.disable.summary.required.other", &[&count, &name]),
     }
 }
 
 /// The heading over the packages that go off with it.
 pub fn disabled_heading(pending: &PendingDisable) -> String {
     tf(
-        "oneclient.disable.disabled_heading",
+        "solace.disable.disabled_heading",
         &[&pending.request.name, &pending.required.len()],
     )
 }
@@ -218,7 +218,7 @@ pub fn disabled_heading(pending: &PendingDisable) -> String {
 /// The heading over the packages that are only mentioned.
 pub fn optional_heading(pending: &PendingDisable) -> String {
     tf(
-        "oneclient.disable.optional_heading",
+        "solace.disable.optional_heading",
         &[&pending.request.name, &pending.optional.len()],
     )
 }
@@ -227,11 +227,11 @@ pub fn optional_heading(pending: &PendingDisable) -> String {
 /// because that is what leaves the cluster.
 pub fn confirm_label(pending: &PendingDisable) -> String {
     if pending.required.is_empty() {
-        return t("oneclient.disable.confirm.anyway").to_string();
+        return t("solace.disable.confirm.anyway").to_string();
     }
 
     tf(
-        "oneclient.disable.confirm.all",
+        "solace.disable.confirm.all",
         &[&(pending.required.len() + pending.request.roots.len())],
     )
 }

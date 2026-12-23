@@ -168,28 +168,28 @@ impl Component for ClusterScreenshots {
                 let (icon, text) = if every {
                     (
                         IconType::XClose,
-                        t("oneclient.cluster.package_manager.select.unselect_all"),
+                        t("solace.cluster.package_manager.select.unselect_all"),
                     )
                 } else {
                     (
                         IconType::Check,
-                        t("oneclient.cluster.package_manager.select.select_all"),
+                        t("solace.cluster.package_manager.select.select_all"),
                     )
                 };
                 let own = if selected.contains(&path) {
                     (
                         IconType::XClose,
-                        t("oneclient.cluster.package_manager.select.unselect"),
+                        t("solace.cluster.package_manager.select.unselect"),
                     )
                 } else {
                     (
                         IconType::Check,
-                        t("oneclient.cluster.package_manager.select.select"),
+                        t("solace.cluster.package_manager.select.select"),
                     )
                 };
                 let mut multi = ContextMenu::new(x, y)
                     .title(tf(
-                        "oneclient.cluster.package_manager.select.count",
+                        "solace.cluster.package_manager.select.count",
                         &[&selected.len()],
                     ))
                     .action(own.0, own.1, move |()| selection.toggle(path.clone()))
@@ -198,7 +198,7 @@ impl Component for ClusterScreenshots {
                 if !selected.is_empty() && !every {
                     multi = multi.action(
                         IconType::XClose,
-                        t("oneclient.cluster.package_manager.select.clear"),
+                        t("solace.cluster.package_manager.select.clear"),
                         move |()| selection.clear(),
                     );
                 }
@@ -206,7 +206,7 @@ impl Component for ClusterScreenshots {
                     multi = multi.separator().danger_action(
                         IconType::Trash01,
                         tf(
-                            "oneclient.cluster.package_manager.select.delete_count",
+                            "solace.cluster.package_manager.select.delete_count",
                             &[&selected.len()],
                         ),
                         move |()| confirm_delete.set(true),
@@ -266,7 +266,7 @@ fn toolbar_row(
             .child(
                 label()
                     .text(tf(
-                        "oneclient.cluster.package_manager.select.count",
+                        "solace.cluster.package_manager.select.count",
                         &[&count],
                     ))
                     .font_size(text_size(12.))
@@ -278,9 +278,9 @@ fn toolbar_row(
                     .small()
                     .on_press(move |_| selection.toggle_all(&all_paths))
                     .text(if every {
-                        t("oneclient.cluster.package_manager.select.unselect_all")
+                        t("solace.cluster.package_manager.select.unselect_all")
                     } else {
-                        t("oneclient.cluster.package_manager.select.select_all")
+                        t("solace.cluster.package_manager.select.select_all")
                     }),
             )
             .maybe_child((count > 0 && !every).then(|| {
@@ -289,7 +289,7 @@ fn toolbar_row(
                     .small()
                     .enabled(count > 0)
                     .on_press(move |_| selection.clear())
-                    .text(t("oneclient.cluster.screenshots.deselect_all"))
+                    .text(t("solace.cluster.screenshots.deselect_all"))
                     .into_element()
             }))
             .child(
@@ -300,7 +300,7 @@ fn toolbar_row(
                     .on_press(move |_| confirm_delete.set(true))
                     .child(Icon::new(IconType::Trash01).size(14.))
                     .text(tf(
-                        "oneclient.cluster.package_manager.select.delete",
+                        "solace.cluster.package_manager.select.delete",
                         &[&count],
                     )),
             )
@@ -309,7 +309,7 @@ fn toolbar_row(
                     .ghost()
                     .small()
                     .on_press(move |_| selection.exit())
-                    .text(t("oneclient.common.cancel")),
+                    .text(t("solace.common.cancel")),
             );
     } else {
         right = right
@@ -326,7 +326,7 @@ fn toolbar_row(
                     .enabled(!shots.is_empty())
                     .on_press(move |_| selection.enter())
                     .child(Icon::new(IconType::Pencil01).size(14.))
-                    .text(t("oneclient.cluster.package_manager.select.select")),
+                    .text(t("solace.cluster.package_manager.select.select")),
             );
     }
 
@@ -338,7 +338,7 @@ fn toolbar_row(
         .child(
             rect().width(Size::flex(1.0)).child(
                 label()
-                    .text(t("oneclient.cluster.screenshots.title"))
+                    .text(t("solace.cluster.screenshots.title"))
                     .font_size(text_size(20.))
                     .font_weight(FontWeight::SEMI_BOLD)
                     .color(colors::fg_primary()),
@@ -356,9 +356,9 @@ fn empty_state(loading: bool) -> impl IntoElement {
         .child(
             label()
                 .text(if loading {
-                    t("oneclient.cluster.screenshots.loading")
+                    t("solace.cluster.screenshots.loading")
                 } else {
-                    t("oneclient.cluster.screenshots.empty")
+                    t("solace.cluster.screenshots.empty")
                 })
                 .font_size(text_size(13.))
                 .color(colors::fg_secondary()),
@@ -393,10 +393,10 @@ fn confirm_panel(
                         .child(
                             label()
                                 .text(if count == 1 {
-                                    tf("oneclient.cluster.screenshots.delete.title.one", &[&count])
+                                    tf("solace.cluster.screenshots.delete.title.one", &[&count])
                                 } else {
                                     tf(
-                                        "oneclient.cluster.screenshots.delete.title.other",
+                                        "solace.cluster.screenshots.delete.title.other",
                                         &[&count],
                                     )
                                 })
@@ -406,7 +406,7 @@ fn confirm_panel(
                         )
                         .child(
                             label()
-                                .text(t("oneclient.cluster.screenshots.delete.body"))
+                                .text(t("solace.cluster.screenshots.delete.body"))
                                 .font_size(text_size(12.))
                                 .color(colors::fg_secondary()),
                         )
@@ -420,14 +420,14 @@ fn confirm_panel(
                                     Button::new()
                                         .secondary()
                                         .on_press(move |_| cancel.set(false))
-                                        .text(t("oneclient.common.cancel")),
+                                        .text(t("solace.common.cancel")),
                                 )
                                 .child(
                                     Button::new()
                                         .danger()
                                         .on_press(move |_| on_confirm())
                                         .child(Icon::new(IconType::Trash01).size(14.))
-                                        .text(t("oneclient.common.delete")),
+                                        .text(t("solace.common.delete")),
                                 ),
                         ),
                 ),

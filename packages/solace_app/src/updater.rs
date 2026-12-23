@@ -16,14 +16,14 @@ enum UpdateAnswer {
 
 fn update_prompt(version: &str) -> Prompt<UpdateAnswer> {
     Prompt::new(
-        t("oneclient.updater.available.title"),
-        tf("oneclient.updater.prompt.body", &[&version]),
+        t("solace.updater.available.title"),
+        tf("solace.updater.prompt.body", &[&version]),
     )
     .option(
-        Choice::primary(UPDATE_CHOICE_INSTALL, t("oneclient.updater.prompt.install")),
+        Choice::primary(UPDATE_CHOICE_INSTALL, t("solace.updater.prompt.install")),
         UpdateAnswer::Install,
     )
-    .dismiss(t("oneclient.updater.prompt.not_now"))
+    .dismiss(t("solace.updater.prompt.not_now"))
 }
 
 const PROGRESS_STEP: u64 = 256 * 1024;
@@ -57,7 +57,7 @@ async fn run_simulated_update() -> anyhow::Result<()> {
     }
 
     let progress_id = Uuid::new_v4();
-    let label = tf("oneclient.updater.downloading", &[&FAKE_VERSION]);
+    let label = tf("solace.updater.downloading", &[&FAKE_VERSION]);
 
     let mut downloaded = 0u64;
     events.progress(progress_id, &label, downloaded, FAKE_TOTAL);
@@ -69,8 +69,8 @@ async fn run_simulated_update() -> anyhow::Result<()> {
 
     events.finish_progress(
         progress_id,
-        t("oneclient.updater.finished.title"),
-        tf("oneclient.updater.finished.body", &[&FAKE_VERSION]),
+        t("solace.updater.finished.title"),
+        tf("solace.updater.finished.body", &[&FAKE_VERSION]),
     );
 
     Ok(())
@@ -103,9 +103,9 @@ async fn run_check(auto_install: bool, events: EventBus) -> anyhow::Result<()> {
 
 fn notify_manual_update(events: &EventBus, version: &str) {
     events
-        .notify(t("oneclient.updater.available.title"))
+        .notify(t("solace.updater.available.title"))
         .body(tf(
-            "oneclient.updater.manual.body",
+            "solace.updater.manual.body",
             &[&version, &RELEASES_URL],
         ))
         .link(RELEASES_URL)
@@ -183,7 +183,7 @@ fn native_update_target(built_for: HostTarget, native: HostArch) -> Option<&'sta
 async fn download_and_install(update: Update, events: EventBus) -> anyhow::Result<()> {
     let progress_id = Uuid::new_v4();
     let version = update.version.clone();
-    let label = tf("oneclient.updater.downloading", &[&version]);
+    let label = tf("solace.updater.downloading", &[&version]);
 
     events.progress(progress_id, &label, 0, 0);
 
@@ -214,8 +214,8 @@ async fn download_and_install(update: Update, events: EventBus) -> anyhow::Resul
         if let Err(err) = install(&update, bytes) {
             events.fail_progress(
                 progress_id,
-                t("oneclient.updater.failed.title"),
-                tf("oneclient.updater.manual.body", &[&version, &RELEASES_URL]),
+                t("solace.updater.failed.title"),
+                tf("solace.updater.manual.body", &[&version, &RELEASES_URL]),
             );
             return Err(err);
         }
@@ -223,8 +223,8 @@ async fn download_and_install(update: Update, events: EventBus) -> anyhow::Resul
         // Converts the same download card into its finished state rather than adding a second
         events.finish_progress(
             progress_id,
-            t("oneclient.updater.finished.title"),
-            tf("oneclient.updater.finished.body", &[&version]),
+            t("solace.updater.finished.title"),
+            tf("solace.updater.finished.body", &[&version]),
         );
         Ok(())
     })

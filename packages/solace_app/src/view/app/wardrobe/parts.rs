@@ -104,7 +104,7 @@ pub(super) struct Badge {
 
 impl Badge {
     pub fn favorite() -> Self {
-        Self::text(t("oneclient.wardrobe.badge.favourite"), BadgeStyle::Accent)
+        Self::text(t("solace.wardrobe.badge.favourite"), BadgeStyle::Accent)
     }
 
     pub fn text(label: impl Into<String>, style: BadgeStyle) -> Self {
@@ -180,7 +180,7 @@ pub(super) fn price_label(
         ),
         Some(price) if price <= 0. => row.child(
             label()
-                .text(t("oneclient.wardrobe.price.free"))
+                .text(t("solace.wardrobe.price.free"))
                 .font_size(text_size(14.))
                 .font_weight(FontWeight::MEDIUM)
                 .color(colors::success()),
@@ -451,7 +451,7 @@ impl Component for WardrobeCard {
                     index,
                     MenuAction::new(
                         IconType::Pencil01,
-                        t("oneclient.wardrobe.rename.title"),
+                        t("solace.wardrobe.rename.title"),
                         true,
                         move |()| {
                             rename_at.set(Some((x, y)));
@@ -712,7 +712,7 @@ impl Component for RenamePopup {
                     .border(hairline(colors::component_border()))
                     .child(
                         label()
-                            .text(t("oneclient.wardrobe.rename.title"))
+                            .text(t("solace.wardrobe.rename.title"))
                             .font_size(text_size(12.))
                             .font_weight(FontWeight::MEDIUM)
                             .color(colors::fg_primary()),
@@ -736,14 +736,14 @@ impl Component for RenamePopup {
                                     .secondary()
                                     .small()
                                     .on_press(move |_| cancel.call(()))
-                                    .text(t("oneclient.common.cancel")),
+                                    .text(t("solace.common.cancel")),
                             )
                             .child(
                                 Button::new()
                                     .primary()
                                     .small()
                                     .on_press(move |_| press())
-                                    .text(t("oneclient.common.save")),
+                                    .text(t("solace.common.save")),
                             ),
                     )
                     .into_element(),
@@ -1122,7 +1122,7 @@ fn animated_tag() -> Element {
         .interactive(false)
         .child(
             label()
-                .text(t("oneclient.wardrobe.badge.animated"))
+                .text(t("solace.wardrobe.badge.animated"))
                 .font_size(text_size(9.))
                 .font_weight(FontWeight::SEMI_BOLD)
                 .color(colors::fg_primary()),
