@@ -7,6 +7,16 @@ const path = require('path');
 const zlib = require('zlib');
 const { build } = require('./build');
 
+const SEC = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Cross-Origin-Resource-Policy': 'cross-origin',
+  'Permissions-Policy': 'geolocation=(), camera=(), microphone=()',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+};
+
 const PUBLIC = fs.realpathSync(path.join(__dirname, 'public'));
 const PORT = Number(process.env.SERVER_PORT || process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -40,7 +50,7 @@ function limited(ip) {
 }
 
 function send(res, code, body, headers = {}) {
-  res.writeHead(code, { 'X-Content-Type-Options': 'nosniff', 'Access-Control-Allow-Origin': '*', ...headers });
+  res.writeHead(code, { ...SEC, 'Access-Control-Allow-Origin': '*', ...headers });
   res.end(body);
 }
 const json = (res, code, obj) => send(res, code, JSON.stringify(obj), { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
@@ -90,7 +100,7 @@ const server = http.createServer((req, res) => {
 
   if (gzip) return send(res, 200, zlib.gzipSync(fs.readFileSync(hit.file)), headers);
   headers['Content-Length'] = hit.st.size;
-  res.writeHead(200, { 'X-Content-Type-Options': 'nosniff', 'Access-Control-Allow-Origin': '*', ...headers });
+  res.writeHead(200, { ...SEC, 'Access-Control-Allow-Origin': '*', ...headers });
   fs.createReadStream(hit.file).on('error', () => res.destroy()).pipe(res);
 });
 
