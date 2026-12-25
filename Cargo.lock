@@ -6643,6 +6643,7 @@ version = "2.14.1"
 dependencies = [
  "chrono",
  "discord-rich-presence",
+ "serde_json",
  "solace_common",
  "tokio",
  "tracing",

@@ -177,6 +177,7 @@ async fn readopt(
     state.discord.set_presence(Presence::Playing {
         cluster: cluster.name.clone(),
         mc_version: cluster.mc_version.clone(),
+        game_dir: Some(cwd.clone()),
     });
 
     let Ok(log_path) = solace_cluster::logs::cluster_output_log(&cluster) else {
