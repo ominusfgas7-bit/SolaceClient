@@ -30,10 +30,16 @@ pub fn set_data_dir(dir: PathBuf) {
     let _ = DATA_DIR_OVERRIDE.set(dir);
 }
 
-fn organization_dir() -> PathsResult<PathBuf> {
-    BaseDirs::new()
-        .map(|dirs| dirs.data_dir().join(ORGANIZATION))
-        .ok_or(PathsError::DataDirUnavailable)
+/// The standard Minecraft folder (`.minecraft`), where Solace keeps its files.
+fn minecraft_dir() -> PathsResult<PathBuf> {
+    let dirs = BaseDirs::new().ok_or(PathsError::DataDirUnavailable)?;
+    Ok(if cfg!(target_os = "macos") {
+        dirs.data_dir().join("minecraft")
+    } else if cfg!(target_os = "windows") {
+        dirs.data_dir().join(".minecraft")
+    } else {
+        dirs.home_dir().join(".minecraft")
+    })
 }
 
 #[must_use]
@@ -72,7 +78,7 @@ fn resolve_default_dir() -> PathsResult<PathBuf> {
 }
 
 pub fn standard_dir() -> PathsResult<PathBuf> {
-    Ok(organization_dir()?.join(APPLICATION))
+    Ok(minecraft_dir()?.join(if cfg!(debug_assertions) { "solace-dev" } else { "solace" }))
 }
 
 fn default_dir() -> PathsResult<&'static Path> {
@@ -105,7 +111,7 @@ pub fn data_dir() -> PathsResult<&'static Path> {
 
 #[must_use]
 pub fn picker_start_dir() -> Option<PathBuf> {
-    organization_dir()
+    minecraft_dir()
         .ok()
         .filter(|dir| dir.is_dir())
         .or_else(|| data_dir().ok().map(Path::to_path_buf))
@@ -339,24 +345,20 @@ mod tests {
     }
 
     #[test]
-    fn the_launcher_sits_one_level_under_the_organization_folder() {
-        let organization = organization_dir().expect("a home directory");
-        assert_eq!(organization.file_name(), Some(OsStr::new(ORGANIZATION)));
-
-        let app = organization.join(APPLICATION);
-        let tail: Vec<&OsStr> = app.iter().rev().take(2).collect();
-
-        assert_eq!(
-            tail,
-            vec![OsStr::new(APPLICATION), OsStr::new(ORGANIZATION)],
-            "every Solace Lab product shares one folder and takes a single name inside it"
+    fn the_launcher_keeps_its_files_inside_the_minecraft_folder() {
+        let dir = standard_dir().expect("a home directory");
+        let parent = dir.parent().expect("a parent folder");
+        let name = parent.file_name().and_then(OsStr::to_str).unwrap_or_default();
+        assert!(
+            name == ".minecraft" || name == "minecraft",
+            "Solace data must live in the Minecraft folder, got {dir:?}"
         );
     }
 
     #[cfg(windows)]
     #[test]
     fn a_windows_install_roams_with_the_user() {
-        let organization = organization_dir().expect("a home directory");
+        let organization = minecraft_dir().expect("a home directory");
 
         assert!(
             organization
