@@ -42,7 +42,26 @@ pub fn legacy_dir() -> Option<PathBuf> {
         .map(|dirs| dirs.data_local_dir().to_path_buf())
 }
 
+/// Portable mode: if a file called `portable.txt` sits next to the executable,
+/// every setting, instance and download lives in `SolaceData` beside it, so the
+/// whole client can run from a folder or USB stick without installing.
+fn portable_dir_in(exe_dir: &Path) -> Option<PathBuf> {
+    exe_dir
+        .join("portable.txt")
+        .is_file()
+        .then(|| exe_dir.join("SolaceData"))
+}
+
+fn portable_dir() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    portable_dir_in(exe.parent()?)
+}
+
 fn resolve_default_dir() -> PathsResult<PathBuf> {
+    if let Some(portable) = portable_dir() {
+        return Ok(portable);
+    }
+
     if let Some(legacy) = legacy_dir()
         && legacy.join(SETTINGS_FILE).is_file()
     {
@@ -297,6 +316,16 @@ pub fn package_version_dir(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn portable_mode_needs_the_marker_file() {
+        let dir = std::env::temp_dir().join(format!("solace-portable-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert_eq!(portable_dir_in(&dir), None);
+        std::fs::write(dir.join("portable.txt"), "").unwrap();
+        assert_eq!(portable_dir_in(&dir), Some(dir.join("SolaceData")));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     use super::*;
     use std::ffi::OsStr;
 
