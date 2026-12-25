@@ -525,6 +525,24 @@ async fn start(
         jvm_args.push(arg);
     }
 
+    if crate::game::solace_mod::applies_to(cluster.mc_loader, &cluster.mc_version) {
+        let target = if crate::game::mods_folder_argument(
+            cluster.mc_loader,
+            loader_version_id,
+            &custom_args,
+            &mods_dir,
+        )
+        .is_some()
+        {
+            mods_dir.clone()
+        } else {
+            cwd.join("mods")
+        };
+        if let Err(err) = crate::game::solace_mod::install(&target) {
+            tracing::warn!(cluster_id, error = %err, "could not install the Solace features");
+        }
+    }
+
     jvm_args.push("-Dsolace.discordDetect=net.minecraft.client.main.Main".to_owned());
     #[cfg(target_os = "linux")]
     jvm_args.extend(wayland_only_jvm_args(

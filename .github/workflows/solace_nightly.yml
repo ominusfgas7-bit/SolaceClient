@@ -122,6 +122,22 @@ jobs:
           "LLVM_HOME=$env:ProgramFiles\LLVM" >> $env:GITHUB_ENV
           "$env:ProgramFiles\LLVM\bin" >> $env:GITHUB_PATH
 
+      - name: Fetch Solace in-game features
+        # Embedded into the launcher (see solace_core/src/game/solace_mod.rs).
+        # Soft-fails: without these the launcher still builds, it just does not
+        # auto-install the features.
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          A=packages/solace_core/assets
+          curl -fsSL -o "$A/solace-client.jar" \
+            https://github.com/ominusfgas7-bit/solace/releases/latest/download/solace-client.jar
+          url=$(curl -fsSL 'https://api.modrinth.com/v2/project/fabric-api/version?game_versions=%5B%221.21.4%22%5D&loaders=%5B%22fabric%22%5D' \
+            | python3 -c "import json,sys; v=json.load(sys.stdin)[0]; print([x for x in v['files'] if x['primary']][0]['url'])")
+          curl -fsSL -o "$A/fabric-api.jar" "$url"
+          ls -la "$A"/*.jar
+
       - name: Build release binary
         shell: bash
         run: |

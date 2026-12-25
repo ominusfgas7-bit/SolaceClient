@@ -46,8 +46,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p release
-          find artifacts -type f \( -name '*.dmg' -o -name '*.deb' -o -name '*.rpm' \
-            -o -name '*.AppImage' -o -name '*-setup.exe' \) -exec cp -n {} release/ \;
+          # Single portable exe: no installer, no entry in the installed-apps list.
+          exe=$(find artifacts -type f -name 'solace_app-windows-x86_64.exe' | head -n1)
+          test -n "$exe" || { echo "::error::portable exe not found"; exit 1; }
+          cp "$exe" release/SolaceClient.exe
           ls -la release
           test -n "$(ls -A release)" || { echo "::error::no installers found"; exit 1; }
           (cd release && sha256sum * > SHA256SUMS.txt)

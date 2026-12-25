@@ -12,6 +12,7 @@ mod process;
 mod reattach;
 mod session;
 mod shared_dir;
+pub mod solace_mod;
 mod tail;
 mod thread_dump;
 
