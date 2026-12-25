@@ -664,6 +664,7 @@ async fn start(
     state.discord.set_presence(Presence::Playing {
         cluster: cluster.name.clone(),
         mc_version: cluster.mc_version.clone(),
+        game_dir: Some(cwd.clone()),
     });
 
     let recorder = SessionRecorder::start(

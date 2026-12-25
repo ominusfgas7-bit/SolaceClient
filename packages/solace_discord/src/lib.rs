@@ -1,3 +1,4 @@
+use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
@@ -39,7 +40,39 @@ pub enum Presence {
     Playing {
         cluster: String,
         mc_version: String,
+        /// The instance's game folder. The Solace in-game mod writes
+        /// `solace-status.json` here so Discord can show singleplayer or
+        /// multiplayer. `None` (or no mod) keeps the plain "Playing" text.
+        game_dir: Option<PathBuf>,
     },
+}
+
+/// What the in-game mod reports it is doing.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum GameMode {
+    Menu,
+    Singleplayer,
+    Multiplayer(String),
+}
+
+const STATUS_FILE: &str = "solace-status.json";
+const STATUS_POLL: Duration = Duration::from_secs(5);
+
+fn read_game_mode(game_dir: &std::path::Path) -> Option<GameMode> {
+    let raw = std::fs::read_to_string(game_dir.join(STATUS_FILE)).ok()?;
+    let value: serde_json::Value = serde_json::from_str(&raw).ok()?;
+    match value.get("mode")?.as_str()? {
+        "menu" => Some(GameMode::Menu),
+        "singleplayer" => Some(GameMode::Singleplayer),
+        "multiplayer" => Some(GameMode::Multiplayer(
+            value
+                .get("server")
+                .and_then(|s| s.as_str())
+                .unwrap_or_default()
+                .to_owned(),
+        )),
+        _ => None,
+    }
 }
 
 enum Command {
@@ -98,6 +131,7 @@ struct Worker {
     strings: RpcStrings,
     presence_since: i64,
     next_attempt: Instant,
+    game_mode: Option<GameMode>,
 }
 
 impl Worker {
@@ -111,6 +145,7 @@ impl Worker {
             strings: RpcStrings::default(),
             presence_since: chrono::Utc::now().timestamp(),
             next_attempt: Instant::now(),
+            game_mode: None,
         }
     }
 
@@ -123,7 +158,10 @@ impl Worker {
                 Ok(Command::SetStrings(strings)) => self.set_strings(strings),
                 Ok(Command::SetEnabled(enabled)) => self.set_enabled(enabled),
                 Ok(Command::Shutdown) | Err(RecvTimeoutError::Disconnected) => break,
-                Err(RecvTimeoutError::Timeout) => self.publish(),
+                Err(RecvTimeoutError::Timeout) => {
+                    self.refresh_game_mode();
+                    self.publish();
+                }
             }
         }
 
@@ -131,6 +169,9 @@ impl Worker {
     }
 
     fn poll_interval(&self) -> Duration {
+        if self.enabled && matches!(&self.presence, Presence::Playing { game_dir: Some(_), .. }) {
+            return STATUS_POLL;
+        }
         if !self.enabled || self.connected {
             return IDLE_POLL;
         }
@@ -140,12 +181,30 @@ impl Worker {
             .max(Duration::from_millis(100))
     }
 
+    /// Re-reads the mod's status file. Returns whether the mode changed.
+    fn refresh_game_mode(&mut self) -> bool {
+        let mode = match &self.presence {
+            Presence::Playing {
+                game_dir: Some(dir),
+                ..
+            } => read_game_mode(dir),
+            _ => None,
+        };
+        if mode == self.game_mode {
+            return false;
+        }
+        self.game_mode = mode;
+        true
+    }
+
     fn set_presence(&mut self, presence: Presence) {
         if self.presence == presence {
             return;
         }
 
         self.presence = presence;
+        self.game_mode = None;
+        self.refresh_game_mode();
         self.presence_since = chrono::Utc::now().timestamp();
         self.publish();
     }
@@ -179,26 +238,40 @@ impl Worker {
             return;
         }
 
-        let details = match &self.presence {
-            Presence::Idle => self.strings.idle_details.as_str(),
-            Presence::Playing { .. } => self.strings.playing_details.as_str(),
-        };
-        let state = match &self.presence {
-            Presence::Idle => self.strings.idle_state.clone(),
-            Presence::Playing {
-                cluster,
-                mc_version,
-            } => format!("{cluster} ({mc_version})"),
+        let (details, state): (String, String) = match (&self.presence, &self.game_mode) {
+            (Presence::Idle, _) => (
+                self.strings.idle_details.clone(),
+                self.strings.idle_state.clone(),
+            ),
+            (
+                Presence::Playing {
+                    cluster,
+                    mc_version,
+                    ..
+                },
+                mode,
+            ) => {
+                let version = format!("{cluster} ({mc_version})");
+                match mode {
+                    Some(GameMode::Singleplayer) => ("Playing Singleplayer".into(), version),
+                    Some(GameMode::Multiplayer(server)) if !server.is_empty() => {
+                        ("Playing Multiplayer".into(), format!("on {server}"))
+                    }
+                    Some(GameMode::Multiplayer(_)) => ("Playing Multiplayer".into(), version),
+                    Some(GameMode::Menu) => ("In the main menu".into(), version),
+                    None => (self.strings.playing_details.clone(), version),
+                }
+            }
         };
 
         let activity = Activity::new()
-            .details(details)
+            .details(&details)
             .state(&state)
             .timestamps(Timestamps::new().start(self.presence_since))
             .assets(
                 Assets::new()
                     .large_image(LARGE_IMAGE)
-                    .large_text("SolaceClient"),
+                    .large_text("Solace Client"),
             )
             .buttons(vec![Button::new(
                 self.strings.website_button.as_str(),
